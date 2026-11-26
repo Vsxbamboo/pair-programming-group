@@ -111,6 +111,8 @@ h2 small { font-size: .75rem; color: var(--muted); font-weight: 400; }
 .countdown.urgent b { color: var(--bad); }
 .countdown-bar { width: min(17rem, 62vw); height: .3rem; background: var(--line); border-radius: 1rem; overflow: hidden; margin-top: .5rem; }
 .countdown-bar i { display: block; height: 100%; background: var(--green); transition: width .5s linear; }
+.pay-side { display: flex; flex-direction: column; align-items: center; }
+.pay-cancel { margin-top: 1.2rem; min-width: 11rem; }
 .demo-pay { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; justify-content: center; margin-top: 1rem; font-size: .8rem; color: var(--faint); border: 1px dashed #d8decb; border-radius: .9rem; padding: .6rem .9rem; }
 .demo-pay .btn.small { min-height: 2.4rem; font-size: .8rem; }
 
@@ -177,4 +179,14 @@ h2 small { font-size: .75rem; color: var(--muted); font-weight: 400; }
   .custom-head { grid-column: 1 / -1; }
   .screen { padding-left: 2.5rem; padding-right: 2.5rem; }
   .stage { height: 11rem; }
+  /* 付款页：二维码在左，倒计时和按钮在右，取消按钮不会被挤出屏幕 */
+  #screen-pay:not([hidden]) {
+    display: grid; grid-template-columns: auto minmax(0, 22rem); grid-template-rows: auto 1fr;
+    column-gap: 2.5rem; align-content: center; justify-content: center; text-align: center;
+  }
+  .pay-head { grid-column: 1 / -1; }
+  .pay-head .lead { margin-inline: auto; }
+  #screen-pay .qr-card { grid-row: 2; }
+  #screen-pay .pay-side { grid-row: 2; align-self: center; }
+  #screen-pay .countdown { margin-top: 0; }
 }

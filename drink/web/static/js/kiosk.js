@@ -174,23 +174,15 @@ function renderCustom() {
 function renderBar() {
   const { view, order } = state;
   const bar = $('action-bar');
-  bar.hidden = !['custom', 'submitting', 'paying'].includes(view);
+  // 付款页不显示操作栏：应付金额和取消订单都在付款面板里。
+  // 否则同一个位置的按钮会先是“去付款”、随即变成“取消订单”，快速连点的第二下会误取消刚下的单。
+  bar.hidden = !['custom', 'submitting'].includes(view);
   if (bar.hidden) return;
   const recipe = order?.recipe ?? state.recipe;
   $('sum-name').textContent = itemName(recipe.base_id);
   $('sum-detail').textContent = recipeDetail(recipe);
 
   const btn = $('primary');
-  if (view === 'paying') {
-    $('sum-label').textContent = '应付';
-    $('sum-total').textContent = yuan(order.total_fen);
-    btn.textContent = '取消订单';
-    btn.className = 'btn big ghost primary';
-    btn.disabled = false;
-    btn.onclick = cancelOrder;
-    $('bar-message').textContent = state.message;
-    return;
-  }
   btn.className = 'btn big primary';
   $('sum-label').textContent = '合计';
   $('sum-total').textContent = state.quote ? yuan(state.quote.total_fen) : '—';
@@ -215,7 +207,9 @@ function renderPay() {
   $('pay-lines').replaceChildren(...order.lines.map(l => h('div', {}, h('span', {}, l.label), h('span', {}, yuan(l.price_fen)))));
   const local = /\/\/(127\.0\.0\.1|localhost)(:|\/|$)/.test(state.config.pay_base_url);
   $('pay-hint').textContent = mock ? '用手机扫码，在“一杯 · 演示收银台”里确认付款。' : '请打开支付宝（沙箱版）扫一扫付款。';
-  $('pay-note').textContent = mock && local ? '提示：手机扫码需要用 python run.py --lan 启动，并和电脑连同一个 Wi-Fi。' : '';
+  $('pay-note').textContent = [state.message,
+    mock && local ? '提示：手机扫码需要用 python run.py --lan 启动，并和电脑连同一个 Wi-Fi。' : ''].filter(Boolean).join(' ');
+  $('pay-cancel').disabled = false;
   $('demo-pay').hidden = !(state.config.demo && mock);
 }
 
@@ -369,7 +363,8 @@ async function submitOrder() {
 }
 
 async function cancelOrder() {
-  $('primary').disabled = true;
+  if (state.view !== 'paying' || !state.order) return;
+  $('pay-cancel').disabled = true;
   try {
     state.order = await api.cancelOrder(state.order.order_id);
   } catch (err) {
@@ -401,13 +396,13 @@ async function poll() {
     state.order = await api.getOrder(state.order.order_id);
   } catch (err) {
     state.message = `网络异常，正在重试…（${friendly(err)}）`;
-    renderBar();
+    if (state.view === 'paying') renderPay(); else renderBar();
     schedulePoll();
     return;
   }
   const s = state.order.status;
   if (s === 'AWAITING_PAYMENT') {
-    if (state.view !== 'paying') setView('paying'); else renderBar();
+    if (state.view !== 'paying') setView('paying'); else renderPay();
     schedulePoll();
   } else if (s === 'PAID' || s === 'MAKING') {
     state.progress = await api.getProgress(state.order.order_id).catch(() => state.progress);
@@ -463,6 +458,7 @@ async function init() {
   $('demo-pay-ok').onclick = () => demoPay(true);
   $('demo-pay-fail').onclick = () => demoPay(false);
   $('back').onclick = goMenu;
+  $('pay-cancel').onclick = cancelOrder;
   document.addEventListener('pointerdown', armIdleTimer, { passive: true });
 
   try {

@@ -56,21 +56,27 @@
       </section>
 
       <!-- 3 付款 -->
+      <!-- 竖屏上下排列；横屏时二维码在左，倒计时和按钮在右（见 kiosk.css 横屏一节） -->
       <section id="screen-pay" class="view center" hidden>
-        <h1>请扫码付款</h1>
-        <p id="pay-hint" class="lead"></p>
+        <div class="pay-head">
+          <h1>请扫码付款</h1>
+          <p id="pay-hint" class="lead"></p>
+        </div>
         <div class="qr-card">
           <img id="qr" alt="付款二维码" width="300" height="300">
           <div class="qr-amount"><span>应付</span><strong id="pay-amount"></strong></div>
           <div id="pay-lines" class="pay-lines"></div>
         </div>
-        <div class="countdown" id="countdown">剩余 <b id="countdown-sec">120</b> 秒</div>
-        <div class="countdown-bar"><i id="countdown-bar"></i></div>
-        <p id="pay-note" class="note"></p>
-        <div id="demo-pay" class="demo-pay" hidden>
-          <span>没有手机？</span>
-          <button id="demo-pay-ok" type="button" class="btn ghost small">模拟付款成功</button>
-          <button id="demo-pay-fail" type="button" class="btn ghost small">模拟支付失败</button>
+        <div class="pay-side">
+          <div class="countdown" id="countdown">剩余 <b id="countdown-sec">120</b> 秒</div>
+          <div class="countdown-bar"><i id="countdown-bar"></i></div>
+          <button id="pay-cancel" type="button" class="btn ghost big pay-cancel">取消订单</button>
+          <p id="pay-note" class="note"></p>
+          <div id="demo-pay" class="demo-pay" hidden>
+            <span>没有手机？</span>
+            <button id="demo-pay-ok" type="button" class="btn ghost small">模拟付款成功</button>
+            <button id="demo-pay-fail" type="button" class="btn ghost small">模拟支付失败</button>
+          </div>
         </div>
       </section>
 
@@ -114,7 +120,7 @@
       </section>
     </main>
 
-    <!-- 底部操作栏（定制、付款页） -->
+    <!-- 底部操作栏，只在定制页显示。#primary 只用于“去付款”；取消订单在付款面板里（#pay-cancel） -->
     <footer id="action-bar" class="action-bar" hidden>
       <div class="summary">
         <strong id="sum-name"></strong>
