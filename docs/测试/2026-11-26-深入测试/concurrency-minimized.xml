@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="4" time="0.832" timestamp="2026-11-26T17:09:36.204198+08:00" hostname="LAPTOP-TU9EDRC7"><testcase classname="tests.deep.test_scenarios" name="test_S3_payment_cancel_200_rounds[reference]" time="0.139" /><testcase classname="tests.deep.test_scenarios" name="test_S3_payment_cancel_200_rounds[real]" time="0.138" /><testcase classname="tests.property.test_minimized" name="test_shrink_duplicate_id[reference]" time="0.110"><failure message="AssertionError: ['new', 'restart', 'new']&#10;assert not True&#10; +  where True = &lt;function test_shrink_duplicate_id.&lt;locals&gt;.collision at 0x0000022e85ee1f80&gt;(['new', 'restart', 'new'])">tests\property\test_minimized.py:30: in test_shrink_duplicate_id
+    assert not collision(shortest),shortest
+E   AssertionError: ['new', 'restart', 'new']
+E   assert not True
+E    +  where True = &lt;function test_shrink_duplicate_id.&lt;locals&gt;.collision at 0x0000022e85ee1f80&gt;(['new', 'restart', 'new'])</failure></testcase><testcase classname="tests.property.test_minimized" name="test_shrink_duplicate_id[real]" time="0.082"><failure message="AssertionError: ['new', 'restart', 'new']&#10;assert not True&#10; +  where True = &lt;function test_shrink_duplicate_id.&lt;locals&gt;.collision at 0x0000022e8604bc40&gt;(['new', 'restart', 'new'])">tests\property\test_minimized.py:30: in test_shrink_duplicate_id
+    assert not collision(shortest),shortest
+E   AssertionError: ['new', 'restart', 'new']
+E   assert not True
+E    +  where True = &lt;function test_shrink_duplicate_id.&lt;locals&gt;.collision at 0x0000022e8604bc40&gt;(['new', 'restart', 'new'])</failure></testcase></testsuite></testsuites>

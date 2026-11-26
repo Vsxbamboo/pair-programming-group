@@ -1,0 +1,21 @@
+FF                                                                       [100%]
+================================== FAILURES ===================================
+__________________ test_bounded_model_and_replay[reference] ___________________
+tests\formal\test_model.py:63: in test_bounded_model_and_replay
+    assert not mismatches,report['shortest_mismatch']
+E   AssertionError: {'path': [('new', 0), ('new', 0), ('pay', 1), ('new', 0), ('restart', 0), ('new', 0), ...], 'at': ('new', 0), 'expected': ['X', 'F', 'W'], 'actual': ['W', 'F', 'W'], ...}
+E   assert not [{'path': [('new', 0), ('new', 0), ('pay', 1), ('new', 0), ('restart', 0), ('new', 0), ...], 'at': ('new', 0), 'expect... ('restart', 0), ('new', 0), ...], 'at': ('new', 0), 'expected': ['X', 'F', 'W'], 'actual': ['W', 'F', 'W'], ...}, ...]
+_____________________ test_bounded_model_and_replay[real] _____________________
+tests\formal\test_model.py:63: in test_bounded_model_and_replay
+    assert not mismatches,report['shortest_mismatch']
+E   AssertionError: {'path': [('new', 0), ('new', 0), ('pay', 1), ('new', 0), ('restart', 0), ('new', 0), ...], 'at': ('new', 0), 'expected': ['X', 'F', 'W'], 'actual': ['W', 'F', 'W'], ...}
+E   assert not [{'path': [('new', 0), ('new', 0), ('pay', 1), ('new', 0), ('restart', 0), ('new', 0), ...], 'at': ('new', 0), 'expect... ('restart', 0), ('new', 0), ...], 'at': ('new', 0), 'expected': ['X', 'F', 'W'], 'actual': ['W', 'F', 'W'], ...}, ...]
+================= 各负责人进度（real = 你的正式实现；reference = 参考实现，应全绿） ==================
+负责人            对象         通过  未实现  失败  跳过  合计
+形式化测试        real            0       0     1     0     1
+形式化测试        reference       0       0     1     0     1
+注意：参考实现有失败，说明测试或参考实现有问题，请联系 D 和 A。
+=========================== short test summary info ===========================
+FAILED tests/formal/test_model.py::test_bounded_model_and_replay[reference]
+FAILED tests/formal/test_model.py::test_bounded_model_and_replay[real] - Asse...
+2 failed in 3.23s

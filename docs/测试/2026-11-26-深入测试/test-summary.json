@@ -1,0 +1,577 @@
+{
+  "alipay-contract": {
+    "groups": {
+      "shared": {
+        "passed": 7
+      }
+    },
+    "failures": []
+  },
+  "alipay": {
+    "groups": {
+      "reference": {
+        "passed": 16,
+        "failed": 4
+      },
+      "real": {
+        "passed": 16,
+        "failed": 4
+      }
+    },
+    "failures": [
+      {
+        "test": "test_query_unknown_or_missing_state_not_waiting[reference-UNKNOWN]",
+        "message": "Failed: DID NOT RAISE DrinkError"
+      },
+      {
+        "test": "test_query_unknown_or_missing_state_not_waiting[reference-None]",
+        "message": "Failed: DID NOT RAISE DrinkError"
+      },
+      {
+        "test": "test_query_unknown_or_missing_state_not_waiting[real-UNKNOWN]",
+        "message": "Failed: DID NOT RAISE DrinkError"
+      },
+      {
+        "test": "test_query_unknown_or_missing_state_not_waiting[real-None]",
+        "message": "Failed: DID NOT RAISE DrinkError"
+      },
+      {
+        "test": "test_malformed_gateway_is_payment_error[reference-{\"alipay_trade_METHOD_response\":-query]",
+        "message": "IndexError: string index out of range"
+      },
+      {
+        "test": "test_malformed_gateway_is_payment_error[reference-{\"alipay_trade_METHOD_response\":-close]",
+        "message": "IndexError: string index out of range"
+      },
+      {
+        "test": "test_malformed_gateway_is_payment_error[real-{\"alipay_trade_METHOD_response\":-query]",
+        "message": "IndexError: string index out of range"
+      },
+      {
+        "test": "test_malformed_gateway_is_payment_error[real-{\"alipay_trade_METHOD_response\":-close]",
+        "message": "IndexError: string index out of range"
+      }
+    ]
+  },
+  "all-real-ready": {
+    "groups": {
+      "shared": {
+        "skipped": 1
+      },
+      "reference": {
+        "passed": 102,
+        "failed": 18,
+        "skipped": 14
+      },
+      "real": {
+        "not_implemented": 124,
+        "skipped": 10
+      }
+    },
+    "failures": [
+      {
+        "test": "test_F1_malformed_bodies[reference-not-json-/api/admin/machine/clear-fault]",
+        "message": "AssertionError: (200, '{\"busy\":false,\"faults\":[],\"machine_id\":\"M001\",\"online\":true}\n  ')\nassert 400 <= 200\n +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code"
+      },
+      {
+        "test": "test_F1_malformed_bodies[reference--/api/admin/machine/clear-fault]",
+        "message": "AssertionError: (200, '{\"busy\":false,\"faults\":[],\"machine_id\":\"M001\",\"online\":true}\n  ')\nassert 400 <= 200\n +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code"
+      },
+      {
+        "test": "test_F1_malformed_bodies[reference-null-/api/admin/machine/clear-fault]",
+        "message": "AssertionError: (200, '{\"busy\":false,\"faults\":[],\"machine_id\":\"M001\",\"online\":true}\n  ')\nassert 400 <= 200\n +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code"
+      },
+      {
+        "test": "test_F1_malformed_bodies[reference-[]-/api/admin/machine/clear-fault]",
+        "message": "AssertionError: (200, '{\"busy\":false,\"faults\":[],\"machine_id\":\"M001\",\"online\":true}\n  ')\nassert 400 <= 200\n +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code"
+      },
+      {
+        "test": "test_F1_malformed_bodies[reference-[1]-/api/admin/machine/clear-fault]",
+        "message": "AssertionError: (500, '<!doctype html>\n  <html lang=en>\n  <title>500 Internal Server Error</title>\n  <h1>Internal Server Error</h1>\n  <p>The server encountered an internal error and')\nassert 500 < 500\n +  where 500 = <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]>.status_code"
+      },
+      {
+        "test": "test_F1_malformed_bodies[reference-\"text\"-/api/admin/machine/clear-fault]",
+        "message": "AssertionError: (500, '<!doctype html>\n  <html lang=en>\n  <title>500 Internal Server Error</title>\n  <h1>Internal Server Error</h1>\n  <p>The server encountered an internal error and')\nassert 500 < 500\n +  where 500 = <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]>.status_code"
+      },
+      {
+        "test": "test_F1_malformed_bodies[reference-42-/api/admin/machine/clear-fault]",
+        "message": "AssertionError: (500, '<!doctype html>\n  <html lang=en>\n  <title>500 Internal Server Error</title>\n  <h1>Internal Server Error</h1>\n  <p>The server encountered an internal error and')\nassert 500 < 500\n +  where 500 = <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]>.status_code"
+      },
+      {
+        "test": "test_F2_F6_operator[reference-1]",
+        "message": "AssertionError: (500, '<!doctype html>\n  <html lang=en>\n  <title>500 Internal Server Error</title>\n  <h1>Internal Server Error</h1>\n  <p>The server encountered an internal error and')\nassert 500 < 500\n +  where 500 = <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]>.status_code"
+      },
+      {
+        "test": "test_F2_F6_operator[reference-True]",
+        "message": "AssertionError: (500, '<!doctype html>\n  <html lang=en>\n  <title>500 Internal Server Error</title>\n  <h1>Internal Server Error</h1>\n  <p>The server encountered an internal error and')\nassert 500 < 500\n +  where 500 = <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]>.status_code"
+      },
+      {
+        "test": "test_F2_F6_operator[reference-operator6]",
+        "message": "AssertionError: (500, '<!doctype html>\n  <html lang=en>\n  <title>500 Internal Server Error</title>\n  <h1>Internal Server Error</h1>\n  <p>The server encountered an internal error and')\nassert 500 < 500\n +  where 500 = <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]>.status_code"
+      },
+      {
+        "test": "test_F2_F6_operator[reference-operator7]",
+        "message": "AssertionError: (200, '{\"material\":{\"capacity\":1500,\"id\":\"coconut\",\"name\":\"椰果\",\"unit\":\"g\",\"warn_threshold\":200},\"quantity\":1,\"status\":\"LOW\"}\n  ')\nassert 400 <= 200\n +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code"
+      },
+      {
+        "test": "test_F2_unknown_material[reference-material1]",
+        "message": "AssertionError: (500, '<!doctype html>\n  <html lang=en>\n  <title>500 Internal Server Error</title>\n  <h1>Internal Server Error</h1>\n  <p>The server encountered an internal error and')\nassert 500 < 500\n +  where 500 = <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]>.status_code"
+      },
+      {
+        "test": "test_F2_unknown_material[reference-material2]",
+        "message": "AssertionError: (500, '<!doctype html>\n  <html lang=en>\n  <title>500 Internal Server Error</title>\n  <h1>Internal Server Error</h1>\n  <p>The server encountered an internal error and')\nassert 500 < 500\n +  where 500 = <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]>.status_code"
+      },
+      {
+        "test": "test_F2_refund_operator_type[reference]",
+        "message": "AssertionError: (500, '<!doctype html>\n  <html lang=en>\n  <title>500 Internal Server Error</title>\n  <h1>Internal Server Error</h1>\n  <p>The server encountered an internal error and')\nassert 500 < 500\n +  where 500 = <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]>.status_code"
+      },
+      {
+        "test": "test_S3_forced_payment_between_check_and_close[reference]",
+        "message": "AssertionError: paid money stranded in CANCELLED\nassert not (<OrderStatus....: 'CANCELLED'> == <OrderStatus....: 'CANCELLED'>\n  \n    CANCELLED and <PaymentStatu...SS: 'SUCCESS'> == <PaymentStatu...SS: 'SUCCESS'>\n  \n    SUCCESS)"
+      },
+      {
+        "test": "test_D4_restock_capacity_race[reference]",
+        "message": "AssertionError: assert 5100 <= 5000\n +  where 5100 = StockLevel(material=Material(id='milk', name='牛奶', unit='mL', capacity=5000, warn_threshold=800), quantity=5100).quantity\n +    where StockLevel(material=Material(id='milk', name='牛奶', unit='mL', capacity=5000, warn_threshold=800), quantity=5100) = get_stock('milk')"
+      },
+      {
+        "test": "test_D4_consume_negative_does_not_increase_inventory[reference]",
+        "message": "AssertionError: assert {'black_tea':...k': 5001, ...} == {'black_tea':...k': 5000, ...}\n  \n  Omitting 11 identical items, use -vv to show\n  Differing items:\n  {'milk': 5001} != {'milk': 5000}\n  Use -v to get more diff"
+      },
+      {
+        "test": "test_T2_success_during_expiry_close[reference]",
+        "message": "AssertionError: assert not (<OrderStatus....ED: 'EXPIRED'> == <OrderStatus....ED: 'EXPIRED'>\n  \n    EXPIRED and <PaymentStatu...SS: 'SUCCESS'> == <PaymentStatu...SS: 'SUCCESS'>\n  \n    SUCCESS)"
+      }
+    ]
+  },
+  "baseline": {
+    "groups": {
+      "shared": {
+        "skipped": 1,
+        "passed": 35
+      },
+      "reference": {
+        "passed": 101,
+        "skipped": 1
+      },
+      "real": {
+        "not_implemented": 67,
+        "passed": 35
+      }
+    },
+    "failures": []
+  },
+  "concurrency-minimized": {
+    "groups": {
+      "reference": {
+        "passed": 1,
+        "failed": 1
+      },
+      "real": {
+        "passed": 1,
+        "failed": 1
+      }
+    },
+    "failures": [
+      {
+        "test": "test_shrink_duplicate_id[reference]",
+        "message": "AssertionError: ['new', 'restart', 'new']\nassert not True\n +  where True = <function test_shrink_duplicate_id.<locals>.collision at 0x0000022e85ee1f80>(['new', 'restart', 'new'])"
+      },
+      {
+        "test": "test_shrink_duplicate_id[real]",
+        "message": "AssertionError: ['new', 'restart', 'new']\nassert not True\n +  where True = <function test_shrink_duplicate_id.<locals>.collision at 0x0000022e8604bc40>(['new', 'restart', 'new'])"
+      }
+    ]
+  },
+  "deep-final": {
+    "groups": {
+      "shared": {
+        "skipped": 1
+      },
+      "reference": {
+        "passed": 102,
+        "failed": 18,
+        "skipped": 10
+      },
+      "real": {
+        "passed": 104,
+        "failed": 16,
+        "skipped": 10
+      }
+    },
+    "failures": [
+      {
+        "test": "test_F1_malformed_bodies[reference-not-json-/api/admin/machine/clear-fault]",
+        "message": "AssertionError: (200, '{\"busy\":false,\"faults\":[],\"machine_id\":\"M001\",\"online\":true}\n  ')\nassert 400 <= 200\n +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code"
+      },
+      {
+        "test": "test_F1_malformed_bodies[reference--/api/admin/machine/clear-fault]",
+        "message": "AssertionError: (200, '{\"busy\":false,\"faults\":[],\"machine_id\":\"M001\",\"online\":true}\n  ')\nassert 400 <= 200\n +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code"
+      },
+      {
+        "test": "test_F1_malformed_bodies[reference-null-/api/admin/machine/clear-fault]",
+        "message": "AssertionError: (200, '{\"busy\":false,\"faults\":[],\"machine_id\":\"M001\",\"online\":true}\n  ')\nassert 400 <= 200\n +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code"
+      },
+      {
+        "test": "test_F1_malformed_bodies[reference-[]-/api/admin/machine/clear-fault]",
+        "message": "AssertionError: (200, '{\"busy\":false,\"faults\":[],\"machine_id\":\"M001\",\"online\":true}\n  ')\nassert 400 <= 200\n +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code"
+      },
+      {
+        "test": "test_F1_malformed_bodies[reference-[1]-/api/admin/machine/clear-fault]",
+        "message": "AssertionError: (500, '<!doctype html>\n  <html lang=en>\n  <title>500 Internal Server Error</title>\n  <h1>Internal Server Error</h1>\n  <p>The server encountered an internal error and')\nassert 500 < 500\n +  where 500 = <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]>.status_code"
+      },
+      {
+        "test": "test_F1_malformed_bodies[reference-\"text\"-/api/admin/machine/clear-fault]",
+        "message": "AssertionError: (500, '<!doctype html>\n  <html lang=en>\n  <title>500 Internal Server Error</title>\n  <h1>Internal Server Error</h1>\n  <p>The server encountered an internal error and')\nassert 500 < 500\n +  where 500 = <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]>.status_code"
+      },
+      {
+        "test": "test_F1_malformed_bodies[reference-42-/api/admin/machine/clear-fault]",
+        "message": "AssertionError: (500, '<!doctype html>\n  <html lang=en>\n  <title>500 Internal Server Error</title>\n  <h1>Internal Server Error</h1>\n  <p>The server encountered an internal error and')\nassert 500 < 500\n +  where 500 = <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]>.status_code"
+      },
+      {
+        "test": "test_F1_malformed_bodies[real-not-json-/api/admin/machine/clear-fault]",
+        "message": "AssertionError: (200, '{\"busy\":false,\"faults\":[],\"machine_id\":\"M001\",\"online\":true}\n  ')\nassert 400 <= 200\n +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code"
+      },
+      {
+        "test": "test_F1_malformed_bodies[real--/api/admin/machine/clear-fault]",
+        "message": "AssertionError: (200, '{\"busy\":false,\"faults\":[],\"machine_id\":\"M001\",\"online\":true}\n  ')\nassert 400 <= 200\n +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code"
+      },
+      {
+        "test": "test_F1_malformed_bodies[real-null-/api/admin/machine/clear-fault]",
+        "message": "AssertionError: (200, '{\"busy\":false,\"faults\":[],\"machine_id\":\"M001\",\"online\":true}\n  ')\nassert 400 <= 200\n +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code"
+      },
+      {
+        "test": "test_F1_malformed_bodies[real-[]-/api/admin/machine/clear-fault]",
+        "message": "AssertionError: (200, '{\"busy\":false,\"faults\":[],\"machine_id\":\"M001\",\"online\":true}\n  ')\nassert 400 <= 200\n +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code"
+      },
+      {
+        "test": "test_F1_malformed_bodies[real-[1]-/api/admin/machine/clear-fault]",
+        "message": "AssertionError: (500, '<!doctype html>\n  <html lang=en>\n  <title>500 Internal Server Error</title>\n  <h1>Internal Server Error</h1>\n  <p>The server encountered an internal error and')\nassert 500 < 500\n +  where 500 = <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]>.status_code"
+      },
+      {
+        "test": "test_F1_malformed_bodies[real-\"text\"-/api/admin/machine/clear-fault]",
+        "message": "AssertionError: (500, '<!doctype html>\n  <html lang=en>\n  <title>500 Internal Server Error</title>\n  <h1>Internal Server Error</h1>\n  <p>The server encountered an internal error and')\nassert 500 < 500\n +  where 500 = <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]>.status_code"
+      },
+      {
+        "test": "test_F1_malformed_bodies[real-42-/api/admin/machine/clear-fault]",
+        "message": "AssertionError: (500, '<!doctype html>\n  <html lang=en>\n  <title>500 Internal Server Error</title>\n  <h1>Internal Server Error</h1>\n  <p>The server encountered an internal error and')\nassert 500 < 500\n +  where 500 = <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]>.status_code"
+      },
+      {
+        "test": "test_F2_F6_operator[reference-1]",
+        "message": "AssertionError: (500, '<!doctype html>\n  <html lang=en>\n  <title>500 Internal Server Error</title>\n  <h1>Internal Server Error</h1>\n  <p>The server encountered an internal error and')\nassert 500 < 500\n +  where 500 = <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]>.status_code"
+      },
+      {
+        "test": "test_F2_F6_operator[reference-True]",
+        "message": "AssertionError: (500, '<!doctype html>\n  <html lang=en>\n  <title>500 Internal Server Error</title>\n  <h1>Internal Server Error</h1>\n  <p>The server encountered an internal error and')\nassert 500 < 500\n +  where 500 = <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]>.status_code"
+      },
+      {
+        "test": "test_F2_F6_operator[reference-operator6]",
+        "message": "AssertionError: (500, '<!doctype html>\n  <html lang=en>\n  <title>500 Internal Server Error</title>\n  <h1>Internal Server Error</h1>\n  <p>The server encountered an internal error and')\nassert 500 < 500\n +  where 500 = <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]>.status_code"
+      },
+      {
+        "test": "test_F2_F6_operator[reference-operator7]",
+        "message": "AssertionError: (200, '{\"material\":{\"capacity\":1500,\"id\":\"coconut\",\"name\":\"椰果\",\"unit\":\"g\",\"warn_threshold\":200},\"quantity\":1,\"status\":\"LOW\"}\n  ')\nassert 400 <= 200\n +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code"
+      },
+      {
+        "test": "test_F2_F6_operator[real-operator7]",
+        "message": "AssertionError: (200, '{\"material\":{\"capacity\":1500,\"id\":\"coconut\",\"name\":\"椰果\",\"unit\":\"g\",\"warn_threshold\":200},\"quantity\":1,\"status\":\"LOW\"}\n  ')\nassert 400 <= 200\n +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code"
+      },
+      {
+        "test": "test_F2_unknown_material[reference-material1]",
+        "message": "AssertionError: (500, '<!doctype html>\n  <html lang=en>\n  <title>500 Internal Server Error</title>\n  <h1>Internal Server Error</h1>\n  <p>The server encountered an internal error and')\nassert 500 < 500\n +  where 500 = <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]>.status_code"
+      },
+      {
+        "test": "test_F2_unknown_material[reference-material2]",
+        "message": "AssertionError: (500, '<!doctype html>\n  <html lang=en>\n  <title>500 Internal Server Error</title>\n  <h1>Internal Server Error</h1>\n  <p>The server encountered an internal error and')\nassert 500 < 500\n +  where 500 = <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]>.status_code"
+      },
+      {
+        "test": "test_F2_unknown_material[real-material1]",
+        "message": "AssertionError: (500, '<!doctype html>\n  <html lang=en>\n  <title>500 Internal Server Error</title>\n  <h1>Internal Server Error</h1>\n  <p>The server encountered an internal error and')\nassert 500 < 500\n +  where 500 = <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]>.status_code"
+      },
+      {
+        "test": "test_F2_unknown_material[real-material2]",
+        "message": "AssertionError: (500, '<!doctype html>\n  <html lang=en>\n  <title>500 Internal Server Error</title>\n  <h1>Internal Server Error</h1>\n  <p>The server encountered an internal error and')\nassert 500 < 500\n +  where 500 = <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]>.status_code"
+      },
+      {
+        "test": "test_F2_refund_operator_type[reference]",
+        "message": "AssertionError: (500, '<!doctype html>\n  <html lang=en>\n  <title>500 Internal Server Error</title>\n  <h1>Internal Server Error</h1>\n  <p>The server encountered an internal error and')\nassert 500 < 500\n +  where 500 = <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]>.status_code"
+      },
+      {
+        "test": "test_F2_refund_operator_type[real]",
+        "message": "AssertionError: (500, '<!doctype html>\n  <html lang=en>\n  <title>500 Internal Server Error</title>\n  <h1>Internal Server Error</h1>\n  <p>The server encountered an internal error and')\nassert 500 < 500\n +  where 500 = <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]>.status_code"
+      },
+      {
+        "test": "test_S3_forced_payment_between_check_and_close[reference]",
+        "message": "AssertionError: paid money stranded in CANCELLED\nassert not (<OrderStatus....: 'CANCELLED'> == <OrderStatus....: 'CANCELLED'>\n  \n    CANCELLED and <PaymentStatu...SS: 'SUCCESS'> == <PaymentStatu...SS: 'SUCCESS'>\n  \n    SUCCESS)"
+      },
+      {
+        "test": "test_S3_forced_payment_between_check_and_close[real]",
+        "message": "AssertionError: paid money stranded in CANCELLED\nassert not (<OrderStatus....: 'CANCELLED'> == <OrderStatus....: 'CANCELLED'>\n  \n    CANCELLED and <PaymentStatu...SS: 'SUCCESS'> == <PaymentStatu...SS: 'SUCCESS'>\n  \n    SUCCESS)"
+      },
+      {
+        "test": "test_D4_restock_capacity_race[reference]",
+        "message": "AssertionError: assert 5100 <= 5000\n +  where 5100 = StockLevel(material=Material(id='milk', name='牛奶', unit='mL', capacity=5000, warn_threshold=800), quantity=5100).quantity\n +    where StockLevel(material=Material(id='milk', name='牛奶', unit='mL', capacity=5000, warn_threshold=800), quantity=5100) = get_stock('milk')"
+      },
+      {
+        "test": "test_D4_restock_capacity_race[real]",
+        "message": "AssertionError: assert 5100 <= 5000\n +  where 5100 = StockLevel(material=Material(id='milk', name='牛奶', unit='mL', capacity=5000, warn_threshold=800), quantity=5100).quantity\n +    where StockLevel(material=Material(id='milk', name='牛奶', unit='mL', capacity=5000, warn_threshold=800), quantity=5100) = get_stock('milk')"
+      },
+      {
+        "test": "test_D4_consume_negative_does_not_increase_inventory[reference]",
+        "message": "AssertionError: assert {'black_tea':...k': 5001, ...} == {'black_tea':...k': 5000, ...}\n  \n  Omitting 11 identical items, use -vv to show\n  Differing items:\n  {'milk': 5001} != {'milk': 5000}\n  Use -v to get more diff"
+      },
+      {
+        "test": "test_D4_consume_negative_does_not_increase_inventory[real]",
+        "message": "AssertionError: assert {'black_tea':...k': 5001, ...} == {'black_tea':...k': 5000, ...}\n  \n  Omitting 11 identical items, use -vv to show\n  Differing items:\n  {'milk': 5001} != {'milk': 5000}\n  Use -v to get more diff"
+      },
+      {
+        "test": "test_machine_clear_returns_fresh_busy_state[real]",
+        "message": "AssertionError: assert not True\n +  where True = MachineState(machine_id='M001', online=True, busy=True, faults=()).busy\n +    where MachineState(machine_id='M001', online=True, busy=True, faults=()) = clear_fault()\n +      where clear_fault = <drink.maintenance.machine_simulator.MachineSimulator object at 0x000001f712edb680>.clear_fault\n[+1 more line; full report in element text]"
+      },
+      {
+        "test": "test_T2_success_during_expiry_close[reference]",
+        "message": "AssertionError: assert not (<OrderStatus....ED: 'EXPIRED'> == <OrderStatus....ED: 'EXPIRED'>\n  \n    EXPIRED and <PaymentStatu...SS: 'SUCCESS'> == <PaymentStatu...SS: 'SUCCESS'>\n  \n    SUCCESS)"
+      },
+      {
+        "test": "test_T2_success_during_expiry_close[real]",
+        "message": "AssertionError: assert not (<OrderStatus....ED: 'EXPIRED'> == <OrderStatus....ED: 'EXPIRED'>\n  \n    EXPIRED and <PaymentStatu...SS: 'SUCCESS'> == <PaymentStatu...SS: 'SUCCESS'>\n  \n    SUCCESS)"
+      }
+    ]
+  },
+  "deep": {
+    "groups": {
+      "shared": {
+        "skipped": 1
+      },
+      "reference": {
+        "passed": 110,
+        "failed": 18,
+        "skipped": 5
+      },
+      "real": {
+        "passed": 112,
+        "failed": 16,
+        "skipped": 5
+      }
+    },
+    "failures": [
+      {
+        "test": "test_F1_malformed_bodies[reference-not-json-/api/admin/machine/clear-fault]",
+        "message": "AssertionError: (200, '{\"busy\":false,\"faults\":[],\"machine_id\":\"M001\",\"online\":true}\n  ')\nassert 400 <= 200\n +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code"
+      },
+      {
+        "test": "test_F1_malformed_bodies[reference--/api/admin/machine/clear-fault]",
+        "message": "AssertionError: (200, '{\"busy\":false,\"faults\":[],\"machine_id\":\"M001\",\"online\":true}\n  ')\nassert 400 <= 200\n +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code"
+      },
+      {
+        "test": "test_F1_malformed_bodies[reference-null-/api/admin/machine/clear-fault]",
+        "message": "AssertionError: (200, '{\"busy\":false,\"faults\":[],\"machine_id\":\"M001\",\"online\":true}\n  ')\nassert 400 <= 200\n +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code"
+      },
+      {
+        "test": "test_F1_malformed_bodies[reference-[]-/api/admin/machine/clear-fault]",
+        "message": "AssertionError: (200, '{\"busy\":false,\"faults\":[],\"machine_id\":\"M001\",\"online\":true}\n  ')\nassert 400 <= 200\n +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code"
+      },
+      {
+        "test": "test_F1_malformed_bodies[reference-[1]-/api/admin/machine/clear-fault]",
+        "message": "AssertionError: (500, '<!doctype html>\n  <html lang=en>\n  <title>500 Internal Server Error</title>\n  <h1>Internal Server Error</h1>\n  <p>The server encountered an internal error and')\nassert 500 < 500\n +  where 500 = <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]>.status_code"
+      },
+      {
+        "test": "test_F1_malformed_bodies[reference-\"text\"-/api/admin/machine/clear-fault]",
+        "message": "AssertionError: (500, '<!doctype html>\n  <html lang=en>\n  <title>500 Internal Server Error</title>\n  <h1>Internal Server Error</h1>\n  <p>The server encountered an internal error and')\nassert 500 < 500\n +  where 500 = <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]>.status_code"
+      },
+      {
+        "test": "test_F1_malformed_bodies[reference-42-/api/admin/machine/clear-fault]",
+        "message": "AssertionError: (500, '<!doctype html>\n  <html lang=en>\n  <title>500 Internal Server Error</title>\n  <h1>Internal Server Error</h1>\n  <p>The server encountered an internal error and')\nassert 500 < 500\n +  where 500 = <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]>.status_code"
+      },
+      {
+        "test": "test_F1_malformed_bodies[real-not-json-/api/admin/machine/clear-fault]",
+        "message": "AssertionError: (200, '{\"busy\":false,\"faults\":[],\"machine_id\":\"M001\",\"online\":true}\n  ')\nassert 400 <= 200\n +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code"
+      },
+      {
+        "test": "test_F1_malformed_bodies[real--/api/admin/machine/clear-fault]",
+        "message": "AssertionError: (200, '{\"busy\":false,\"faults\":[],\"machine_id\":\"M001\",\"online\":true}\n  ')\nassert 400 <= 200\n +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code"
+      },
+      {
+        "test": "test_F1_malformed_bodies[real-null-/api/admin/machine/clear-fault]",
+        "message": "AssertionError: (200, '{\"busy\":false,\"faults\":[],\"machine_id\":\"M001\",\"online\":true}\n  ')\nassert 400 <= 200\n +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code"
+      },
+      {
+        "test": "test_F1_malformed_bodies[real-[]-/api/admin/machine/clear-fault]",
+        "message": "AssertionError: (200, '{\"busy\":false,\"faults\":[],\"machine_id\":\"M001\",\"online\":true}\n  ')\nassert 400 <= 200\n +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code"
+      },
+      {
+        "test": "test_F1_malformed_bodies[real-[1]-/api/admin/machine/clear-fault]",
+        "message": "AssertionError: (500, '<!doctype html>\n  <html lang=en>\n  <title>500 Internal Server Error</title>\n  <h1>Internal Server Error</h1>\n  <p>The server encountered an internal error and')\nassert 500 < 500\n +  where 500 = <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]>.status_code"
+      },
+      {
+        "test": "test_F1_malformed_bodies[real-\"text\"-/api/admin/machine/clear-fault]",
+        "message": "AssertionError: (500, '<!doctype html>\n  <html lang=en>\n  <title>500 Internal Server Error</title>\n  <h1>Internal Server Error</h1>\n  <p>The server encountered an internal error and')\nassert 500 < 500\n +  where 500 = <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]>.status_code"
+      },
+      {
+        "test": "test_F1_malformed_bodies[real-42-/api/admin/machine/clear-fault]",
+        "message": "AssertionError: (500, '<!doctype html>\n  <html lang=en>\n  <title>500 Internal Server Error</title>\n  <h1>Internal Server Error</h1>\n  <p>The server encountered an internal error and')\nassert 500 < 500\n +  where 500 = <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]>.status_code"
+      },
+      {
+        "test": "test_F2_F6_operator[reference-1]",
+        "message": "AssertionError: (500, '<!doctype html>\n  <html lang=en>\n  <title>500 Internal Server Error</title>\n  <h1>Internal Server Error</h1>\n  <p>The server encountered an internal error and')\nassert 500 < 500\n +  where 500 = <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]>.status_code"
+      },
+      {
+        "test": "test_F2_F6_operator[reference-True]",
+        "message": "AssertionError: (500, '<!doctype html>\n  <html lang=en>\n  <title>500 Internal Server Error</title>\n  <h1>Internal Server Error</h1>\n  <p>The server encountered an internal error and')\nassert 500 < 500\n +  where 500 = <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]>.status_code"
+      },
+      {
+        "test": "test_F2_F6_operator[reference-operator6]",
+        "message": "AssertionError: (500, '<!doctype html>\n  <html lang=en>\n  <title>500 Internal Server Error</title>\n  <h1>Internal Server Error</h1>\n  <p>The server encountered an internal error and')\nassert 500 < 500\n +  where 500 = <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]>.status_code"
+      },
+      {
+        "test": "test_F2_F6_operator[reference-operator7]",
+        "message": "AssertionError: (200, '{\"material\":{\"capacity\":1500,\"id\":\"coconut\",\"name\":\"椰果\",\"unit\":\"g\",\"warn_threshold\":200},\"quantity\":1,\"status\":\"LOW\"}\n  ')\nassert 400 <= 200\n +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code"
+      },
+      {
+        "test": "test_F2_F6_operator[real-operator7]",
+        "message": "AssertionError: (200, '{\"material\":{\"capacity\":1500,\"id\":\"coconut\",\"name\":\"椰果\",\"unit\":\"g\",\"warn_threshold\":200},\"quantity\":1,\"status\":\"LOW\"}\n  ')\nassert 400 <= 200\n +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code"
+      },
+      {
+        "test": "test_F2_unknown_material[reference-material1]",
+        "message": "AssertionError: (500, '<!doctype html>\n  <html lang=en>\n  <title>500 Internal Server Error</title>\n  <h1>Internal Server Error</h1>\n  <p>The server encountered an internal error and')\nassert 500 < 500\n +  where 500 = <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]>.status_code"
+      },
+      {
+        "test": "test_F2_unknown_material[reference-material2]",
+        "message": "AssertionError: (500, '<!doctype html>\n  <html lang=en>\n  <title>500 Internal Server Error</title>\n  <h1>Internal Server Error</h1>\n  <p>The server encountered an internal error and')\nassert 500 < 500\n +  where 500 = <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]>.status_code"
+      },
+      {
+        "test": "test_F2_unknown_material[real-material1]",
+        "message": "AssertionError: (500, '<!doctype html>\n  <html lang=en>\n  <title>500 Internal Server Error</title>\n  <h1>Internal Server Error</h1>\n  <p>The server encountered an internal error and')\nassert 500 < 500\n +  where 500 = <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]>.status_code"
+      },
+      {
+        "test": "test_F2_unknown_material[real-material2]",
+        "message": "AssertionError: (500, '<!doctype html>\n  <html lang=en>\n  <title>500 Internal Server Error</title>\n  <h1>Internal Server Error</h1>\n  <p>The server encountered an internal error and')\nassert 500 < 500\n +  where 500 = <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]>.status_code"
+      },
+      {
+        "test": "test_F2_refund_operator_type[reference]",
+        "message": "AssertionError: (500, '<!doctype html>\n  <html lang=en>\n  <title>500 Internal Server Error</title>\n  <h1>Internal Server Error</h1>\n  <p>The server encountered an internal error and')\nassert 500 < 500\n +  where 500 = <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]>.status_code"
+      },
+      {
+        "test": "test_F2_refund_operator_type[real]",
+        "message": "AssertionError: (500, '<!doctype html>\n  <html lang=en>\n  <title>500 Internal Server Error</title>\n  <h1>Internal Server Error</h1>\n  <p>The server encountered an internal error and')\nassert 500 < 500\n +  where 500 = <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]>.status_code"
+      },
+      {
+        "test": "test_S3_forced_payment_between_check_and_close[reference]",
+        "message": "AssertionError: paid money stranded in CANCELLED\nassert not (<OrderStatus....: 'CANCELLED'> == <OrderStatus....: 'CANCELLED'>\n  \n    CANCELLED and <PaymentStatu...SS: 'SUCCESS'> == <PaymentStatu...SS: 'SUCCESS'>\n  \n    SUCCESS)"
+      },
+      {
+        "test": "test_S3_forced_payment_between_check_and_close[real]",
+        "message": "AssertionError: paid money stranded in CANCELLED\nassert not (<OrderStatus....: 'CANCELLED'> == <OrderStatus....: 'CANCELLED'>\n  \n    CANCELLED and <PaymentStatu...SS: 'SUCCESS'> == <PaymentStatu...SS: 'SUCCESS'>\n  \n    SUCCESS)"
+      },
+      {
+        "test": "test_D4_restock_capacity_race[reference]",
+        "message": "AssertionError: assert 5100 <= 5000\n +  where 5100 = StockLevel(material=Material(id='milk', name='牛奶', unit='mL', capacity=5000, warn_threshold=800), quantity=5100).quantity\n +    where StockLevel(material=Material(id='milk', name='牛奶', unit='mL', capacity=5000, warn_threshold=800), quantity=5100) = get_stock('milk')"
+      },
+      {
+        "test": "test_D4_restock_capacity_race[real]",
+        "message": "AssertionError: assert 5100 <= 5000\n +  where 5100 = StockLevel(material=Material(id='milk', name='牛奶', unit='mL', capacity=5000, warn_threshold=800), quantity=5100).quantity\n +    where StockLevel(material=Material(id='milk', name='牛奶', unit='mL', capacity=5000, warn_threshold=800), quantity=5100) = get_stock('milk')"
+      },
+      {
+        "test": "test_D4_consume_negative_does_not_increase_inventory[reference]",
+        "message": "AssertionError: assert {'black_tea':...k': 5001, ...} == {'black_tea':...k': 5000, ...}\n  \n  Omitting 11 identical items, use -vv to show\n  Differing items:\n  {'milk': 5001} != {'milk': 5000}\n  Use -v to get more diff"
+      },
+      {
+        "test": "test_D4_consume_negative_does_not_increase_inventory[real]",
+        "message": "AssertionError: assert {'black_tea':...k': 5001, ...} == {'black_tea':...k': 5000, ...}\n  \n  Omitting 11 identical items, use -vv to show\n  Differing items:\n  {'milk': 5001} != {'milk': 5000}\n  Use -v to get more diff"
+      },
+      {
+        "test": "test_machine_clear_returns_fresh_busy_state[real]",
+        "message": "AssertionError: assert not True\n +  where True = MachineState(machine_id='M001', online=True, busy=True, faults=()).busy\n +    where MachineState(machine_id='M001', online=True, busy=True, faults=()) = clear_fault()\n +      where clear_fault = <drink.maintenance.machine_simulator.MachineSimulator object at 0x000001c56e046000>.clear_fault\n[+1 more line; full report in element text]"
+      },
+      {
+        "test": "test_T2_success_during_expiry_close[reference]",
+        "message": "AssertionError: assert not (<OrderStatus....ED: 'EXPIRED'> == <OrderStatus....ED: 'EXPIRED'>\n  \n    EXPIRED and <PaymentStatu...SS: 'SUCCESS'> == <PaymentStatu...SS: 'SUCCESS'>\n  \n    SUCCESS)"
+      },
+      {
+        "test": "test_T2_success_during_expiry_close[real]",
+        "message": "AssertionError: assert not (<OrderStatus....ED: 'EXPIRED'> == <OrderStatus....ED: 'EXPIRED'>\n  \n    EXPIRED and <PaymentStatu...SS: 'SUCCESS'> == <PaymentStatu...SS: 'SUCCESS'>\n  \n    SUCCESS)"
+      }
+    ]
+  },
+  "formal": {
+    "groups": {
+      "reference": {
+        "failed": 1
+      },
+      "real": {
+        "failed": 1
+      }
+    },
+    "failures": [
+      {
+        "test": "test_bounded_model_and_replay[reference]",
+        "message": "AssertionError: {'path': [('new', 0), ('new', 0), ('pay', 1), ('new', 0), ('restart', 0), ('new', 0), ...], 'at': ('new', 0), 'expected': ['X', 'F', 'W'], 'actual': ['W', 'F', 'W'], ...}\nassert not [{'path': [('new', 0), ('new', 0), ('pay', 1), ('new', 0), ('restart', 0), ('new', 0), ...], 'at': ('new', 0), 'expect... ('restart', 0), ('new', 0), ...], 'at': ('new', 0), 'expected': ['X', 'F', 'W'],"
+      },
+      {
+        "test": "test_bounded_model_and_replay[real]",
+        "message": "AssertionError: {'path': [('new', 0), ('new', 0), ('pay', 1), ('new', 0), ('restart', 0), ('new', 0), ...], 'at': ('new', 0), 'expected': ['X', 'F', 'W'], 'actual': ['W', 'F', 'W'], ...}\nassert not [{'path': [('new', 0), ('new', 0), ('pay', 1), ('new', 0), ('restart', 0), ('new', 0), ...], 'at': ('new', 0), 'expect... ('restart', 0), ('new', 0), ...], 'at': ('new', 0), 'expected': ['X', 'F', 'W'],"
+      }
+    ]
+  },
+  "property": {
+    "groups": {
+      "reference": {
+        "failed": 1,
+        "passed": 1
+      },
+      "real": {
+        "failed": 1,
+        "passed": 1
+      }
+    },
+    "failures": [
+      {
+        "test": "test_2000_sequences_50_steps[reference]",
+        "message": "AssertionError: {'I6': {'trace': [['restock', 191728], ['create', 186777], ['close', 105197], ['close', 193458], ['close', 124532], ['... ['restart', 24558], ['clear', 168120], ['query', 164515], ['pay', 176540], ...], 'detail': 'closed order with money'}}\nassert not {'I6': 2204, 'I2': 738, 'I3': 230}"
+      },
+      {
+        "test": "test_2000_sequences_50_steps[real]",
+        "message": "AssertionError: {'I6': {'trace': [['restock', 191728], ['create', 186777], ['close', 105197], ['close', 193458], ['close', 124532], ['...', 'online': True, 'busy': False, 'faults': []}, {'machine_id': 'M001', 'online': True, 'busy': True, 'faults': []}]\"}}\nassert not {'I6': 2204, 'I2': 738, 'I3': 230, 'differential-return': 44}"
+      }
+    ]
+  },
+  "scenarios": {
+    "groups": {
+      "reference": {
+        "passed": 23,
+        "skipped": 1,
+        "failed": 3
+      },
+      "real": {
+        "passed": 23,
+        "skipped": 1,
+        "failed": 3
+      }
+    },
+    "failures": [
+      {
+        "test": "test_S3_forced_payment_between_check_and_close[reference]",
+        "message": "AssertionError: paid money stranded in CANCELLED\nassert not (<OrderStatus....: 'CANCELLED'> == <OrderStatus....: 'CANCELLED'>\n  \n    CANCELLED and <PaymentStatu...SS: 'SUCCESS'> == <PaymentStatu...SS: 'SUCCESS'>\n  \n    SUCCESS)"
+      },
+      {
+        "test": "test_S3_forced_payment_between_check_and_close[real]",
+        "message": "AssertionError: paid money stranded in CANCELLED\nassert not (<OrderStatus....: 'CANCELLED'> == <OrderStatus....: 'CANCELLED'>\n  \n    CANCELLED and <PaymentStatu...SS: 'SUCCESS'> == <PaymentStatu...SS: 'SUCCESS'>\n  \n    SUCCESS)"
+      },
+      {
+        "test": "test_D4_restock_capacity_race[reference]",
+        "message": "AssertionError: assert 5100 <= 5000\n +  where 5100 = StockLevel(material=Material(id='milk', name='牛奶', unit='mL', capacity=5000, warn_threshold=800), quantity=5100).quantity\n +    where StockLevel(material=Material(id='milk', name='牛奶', unit='mL', capacity=5000, warn_threshold=800), quantity=5100) = get_stock('milk')"
+      },
+      {
+        "test": "test_D4_restock_capacity_race[real]",
+        "message": "AssertionError: assert 5100 <= 5000\n +  where 5100 = StockLevel(material=Material(id='milk', name='牛奶', unit='mL', capacity=5000, warn_threshold=800), quantity=5100).quantity\n +    where StockLevel(material=Material(id='milk', name='牛奶', unit='mL', capacity=5000, warn_threshold=800), quantity=5100) = get_stock('milk')"
+      },
+      {
+        "test": "test_D4_consume_negative_does_not_increase_inventory[reference]",
+        "message": "AssertionError: assert {'black_tea':...k': 5001, ...} == {'black_tea':...k': 5000, ...}\n  \n  Omitting 11 identical items, use -vv to show\n  Differing items:\n  {'milk': 5001} != {'milk': 5000}\n  Use -v to get more diff"
+      },
+      {
+        "test": "test_D4_consume_negative_does_not_increase_inventory[real]",
+        "message": "AssertionError: assert {'black_tea':...k': 5001, ...} == {'black_tea':...k': 5000, ...}\n  \n  Omitting 11 identical items, use -vv to show\n  Differing items:\n  {'milk': 5001} != {'milk': 5000}\n  Use -v to get more diff"
+      }
+    ]
+  }
+}

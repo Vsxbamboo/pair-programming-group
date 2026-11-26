@@ -1,0 +1,63 @@
+....ssFF........................................FFFF..                   [100%]
+================================== FAILURES ===================================
+__________ test_S3_forced_payment_between_check_and_close[reference] __________
+tests\deep\test_scenarios.py:68: in test_S3_forced_payment_between_check_and_close
+    assert not (final.status==O.CANCELLED and s.payment.query(o.order_id)==P.SUCCESS), 'paid money stranded in CANCELLED'
+E   AssertionError: paid money stranded in CANCELLED
+E   assert not (<OrderStatus....: 'CANCELLED'> == <OrderStatus....: 'CANCELLED'>
+E     
+E       CANCELLED and <PaymentStatu...SS: 'SUCCESS'> == <PaymentStatu...SS: 'SUCCESS'>
+E     
+E       SUCCESS)
+____________ test_S3_forced_payment_between_check_and_close[real] _____________
+tests\deep\test_scenarios.py:68: in test_S3_forced_payment_between_check_and_close
+    assert not (final.status==O.CANCELLED and s.payment.query(o.order_id)==P.SUCCESS), 'paid money stranded in CANCELLED'
+E   AssertionError: paid money stranded in CANCELLED
+E   assert not (<OrderStatus....: 'CANCELLED'> == <OrderStatus....: 'CANCELLED'>
+E     
+E       CANCELLED and <PaymentStatu...SS: 'SUCCESS'> == <PaymentStatu...SS: 'SUCCESS'>
+E     
+E       SUCCESS)
+__________________ test_D4_restock_capacity_race[reference] ___________________
+tests\deep\test_scenarios.py:172: in test_D4_restock_capacity_race
+    assert original('milk').quantity<=5000
+E   AssertionError: assert 5100 <= 5000
+E    +  where 5100 = StockLevel(material=Material(id='milk', name='ţ��', unit='mL', capacity=5000, warn_threshold=800), quantity=5100).quantity
+E    +    where StockLevel(material=Material(id='milk', name='ţ��', unit='mL', capacity=5000, warn_threshold=800), quantity=5100) = get_stock('milk')
+_____________________ test_D4_restock_capacity_race[real] _____________________
+tests\deep\test_scenarios.py:172: in test_D4_restock_capacity_race
+    assert original('milk').quantity<=5000
+E   AssertionError: assert 5100 <= 5000
+E    +  where 5100 = StockLevel(material=Material(id='milk', name='ţ��', unit='mL', capacity=5000, warn_threshold=800), quantity=5100).quantity
+E    +    where StockLevel(material=Material(id='milk', name='ţ��', unit='mL', capacity=5000, warn_threshold=800), quantity=5100) = get_stock('milk')
+_______ test_D4_consume_negative_does_not_increase_inventory[reference] _______
+tests\deep\test_scenarios.py:178: in test_D4_consume_negative_does_not_increase_inventory
+    assert stock(system)==before
+E   AssertionError: assert {'black_tea':...k': 5001, ...} == {'black_tea':...k': 5000, ...}
+E     
+E     Omitting 11 identical items, use -vv to show
+E     Differing items:
+E     {'milk': 5001} != {'milk': 5000}
+E     Use -v to get more diff
+_________ test_D4_consume_negative_does_not_increase_inventory[real] __________
+tests\deep\test_scenarios.py:178: in test_D4_consume_negative_does_not_increase_inventory
+    assert stock(system)==before
+E   AssertionError: assert {'black_tea':...k': 5001, ...} == {'black_tea':...k': 5000, ...}
+E     
+E     Omitting 11 identical items, use -vv to show
+E     Differing items:
+E     {'milk': 5001} != {'milk': 5000}
+E     Use -v to get more diff
+================= �������˽��ȣ�real = �����ʽʵ�֣�reference = �ο�ʵ�֣�Ӧȫ�̣� ==================
+������            ����         ͨ��  δʵ��  ʧ��  ����  �ϼ�
+�������          real           23       0     3     1    27
+�������          reference      23       0     3     1    27
+ע�⣺�ο�ʵ����ʧ�ܣ�˵�����Ի�ο�ʵ�������⣬����ϵ D �� A��
+=========================== short test summary info ===========================
+FAILED tests/deep/test_scenarios.py::test_S3_forced_payment_between_check_and_close[reference]
+FAILED tests/deep/test_scenarios.py::test_S3_forced_payment_between_check_and_close[real]
+FAILED tests/deep/test_scenarios.py::test_D4_restock_capacity_race[reference]
+FAILED tests/deep/test_scenarios.py::test_D4_restock_capacity_race[real] - As...
+FAILED tests/deep/test_scenarios.py::test_D4_consume_negative_does_not_increase_inventory[reference]
+FAILED tests/deep/test_scenarios.py::test_D4_consume_negative_does_not_increase_inventory[real]
+6 failed, 46 passed, 2 skipped in 1.71s

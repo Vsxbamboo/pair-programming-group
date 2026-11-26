@@ -1,0 +1,12 @@
+Looking in indexes: https://mirrors.aliyun.com/pypi/simple
+Collecting hypothesis==6.112.2
+  Downloading https://mirrors.aliyun.com/pypi/packages/c5/91/c0a154a9fed82c01ac1490f7be112dbf1fb03f3a062158b0e4be7edfa66d/hypothesis-6.112.2-py3-none-any.whl (467 kB)
+Collecting attrs>=22.2.0 (from hypothesis==6.112.2)
+  Downloading https://mirrors.aliyun.com/pypi/packages/64/b4/17d4b0b2a2dc85a6df63d1157e028ed19f90d4cd97c36717afef2bc2f395/attrs-26.1.0-py3-none-any.whl (67 kB)
+Collecting sortedcontainers<3.0.0,>=2.1.0 (from hypothesis==6.112.2)
+  Downloading https://mirrors.aliyun.com/pypi/packages/32/46/9cb0e58b2deb7f82b84065f37f3bffeb12413f947f9388e4cac22c4621ce/sortedcontainers-2.4.0-py2.py3-none-any.whl (29 kB)
+Installing collected packages: sortedcontainers, attrs, hypothesis
+Successfully installed attrs-26.1.0 hypothesis-6.112.2 sortedcontainers-2.4.0
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3
+[notice] To update, run: C:\E\projects\pair-programming-group\.venv\bin\python.exe -m pip install --upgrade pip

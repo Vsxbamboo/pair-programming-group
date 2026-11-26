@@ -1,0 +1,70 @@
+{
+  "states": 14697,
+  "edges": 301467,
+  "seconds": 1.4353323000250384,
+  "invariant_failures": [],
+  "replays": 564,
+  "mismatch_count": 184,
+  "shortest_mismatch": {
+    "path": [
+      [
+        "new",
+        0
+      ],
+      [
+        "new",
+        0
+      ],
+      [
+        "pay",
+        1
+      ],
+      [
+        "new",
+        0
+      ],
+      [
+        "restart",
+        0
+      ],
+      [
+        "new",
+        0
+      ],
+      [
+        "restock",
+        0
+      ]
+    ],
+    "at": [
+      "new",
+      0
+    ],
+    "expected": [
+      "X",
+      "F",
+      "W"
+    ],
+    "actual": [
+      "W",
+      "F",
+      "W"
+    ],
+    "unique_ids": 2,
+    "orders": 3
+  },
+  "real": [
+    "inventory",
+    "machine",
+    "stats"
+  ],
+  "limits": {
+    "orders": 3,
+    "stock": 3,
+    "time": "120s tick; per-order expired flag"
+  },
+  "I8": "derived accounting only; checked independently against implementation in property test",
+  "I9": "safety only; no unconditional liveness claim without fair polling/working machine",
+  "recoverability_failures": 0,
+  "recoverability_scope": "For every successful-payment state, clear/get/tick/get/refund reaches completed or refunded; existential recovery, not universal liveness."
+}

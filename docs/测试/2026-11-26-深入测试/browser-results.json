@@ -1,0 +1,221 @@
+{
+  "results": [
+    {
+      "id": "B2-30-0",
+      "status": "通过",
+      "detail": {
+        "posts": 1,
+        "active": 1
+      }
+    },
+    {
+      "id": "B2-30-1",
+      "status": "通过",
+      "detail": {
+        "posts": 1,
+        "active": 1
+      }
+    },
+    {
+      "id": "B2-30-2",
+      "status": "通过",
+      "detail": {
+        "posts": 1,
+        "active": 1
+      }
+    },
+    {
+      "id": "B2-120-0",
+      "status": "通过",
+      "detail": {
+        "posts": 1,
+        "active": 1
+      }
+    },
+    {
+      "id": "B2-120-1",
+      "status": "通过",
+      "detail": {
+        "posts": 1,
+        "active": 1
+      }
+    },
+    {
+      "id": "B2-120-2",
+      "status": "通过",
+      "detail": {
+        "posts": 1,
+        "active": 1
+      }
+    },
+    {
+      "id": "B2-400-0",
+      "status": "通过",
+      "detail": {
+        "posts": 1,
+        "active": 1
+      }
+    },
+    {
+      "id": "B2-400-1",
+      "status": "通过",
+      "detail": {
+        "posts": 1,
+        "active": 1
+      }
+    },
+    {
+      "id": "B2-400-2",
+      "status": "通过",
+      "detail": {
+        "posts": 1,
+        "active": 1
+      }
+    },
+    {
+      "id": "B3-800x1280",
+      "status": "通过",
+      "detail": {
+        "x": 305.390625,
+        "y": 929.6875,
+        "width": 189.1875,
+        "height": 61.90625
+      }
+    },
+    {
+      "id": "B3-1080x1920",
+      "status": "通过",
+      "detail": {
+        "x": 412.296875,
+        "y": 1350.65625,
+        "width": 255.40625,
+        "height": 83.578125
+      }
+    },
+    {
+      "id": "B3-1280x800",
+      "status": "通过",
+      "detail": {
+        "x": 734.71875,
+        "y": 449.859375,
+        "width": 189.1875,
+        "height": 61.90625
+      }
+    },
+    {
+      "id": "B4-low-milk",
+      "status": "通过",
+      "detail": [
+        {
+          "text": "奶经典奶茶醇厚茶底 · 丝滑奶香¥12.00 起售罄",
+          "disabled": true
+        },
+        {
+          "text": "绿茉莉绿茶清新花香 · 轻盈回甘¥8.00 起",
+          "disabled": false
+        },
+        {
+          "text": "拿醇香拿铁浓郁烘焙 · 香气满杯¥15.00 起售罄",
+          "disabled": true
+        },
+        {
+          "text": "气鲜柠气泡清爽果香 · 细密气泡¥10.00 起",
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "id": "S1-two-tabs",
+      "status": "通过"
+    },
+    {
+      "id": "T4-clock-drift",
+      "status": "不通过",
+      "error": "Error: {\"initial\":120,\"fast\":60,\"slow\":180,\"expires_at\":1795684151200}"
+    },
+    {
+      "id": "T5-menu",
+      "status": "通过",
+      "detail": {
+        "visible": "screen-menu",
+        "browser_time_advanced_ms": 91000
+      }
+    },
+    {
+      "id": "T5-custom",
+      "status": "通过",
+      "detail": {
+        "visible": "screen-menu",
+        "browser_time_advanced_ms": 91000
+      }
+    },
+    {
+      "id": "T5-paying",
+      "status": "通过",
+      "detail": {
+        "visible": "screen-pay",
+        "browser_time_advanced_ms": 91000
+      }
+    },
+    {
+      "id": "T5-done",
+      "status": "通过",
+      "detail": {
+        "visible": "screen-menu",
+        "browser_time_advanced_ms": 91000
+      }
+    },
+    {
+      "id": "T5-cancelled",
+      "status": "不通过",
+      "error": "Error: screen-result"
+    },
+    {
+      "id": "T5-failed",
+      "status": "不通过",
+      "error": "Error: screen-result"
+    },
+    {
+      "id": "D2-XSS-restock",
+      "status": "不通过",
+      "error": "TimeoutError: locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#restocks').filter({ hasText: '<img src=x onerror=alert(1)>' }) to be visible\u001b[22m\n"
+    },
+    {
+      "id": "D10-no-demo-ui",
+      "status": "通过"
+    },
+    {
+      "id": "F8-network-offline-recover",
+      "status": "通过",
+      "detail": {
+        "offline_message": "网络异常，正在重试…（网络连接中断，请稍后再试。） 提示：手机扫码需要用 python run.py --lan 启动，并和电脑连同一个 Wi-Fi。"
+      }
+    },
+    {
+      "id": "F8-api-error",
+      "status": "通过"
+    }
+  ],
+  "errors": [
+    {
+      "type": "console",
+      "text": "Failed to load resource: the server responded with a status of 404 (NOT FOUND)"
+    },
+    {
+      "type": "console",
+      "text": "Failed to load resource: the server responded with a status of 404 (NOT FOUND)"
+    },
+    {
+      "type": "console",
+      "text": "Failed to load resource: the server responded with a status of 404 (NOT FOUND)"
+    },
+    {
+      "type": "console",
+      "text": "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "type": "console",
+      "text": "Failed to load resource: the server responded with a status of 502 (Bad Gateway)"
+    }
+  ]
+}

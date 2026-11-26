@@ -1,0 +1,29 @@
+INFO add_decision: Id::<PubGrubPackage>(0) @ 0a0.dev0 without checking dependencies
+INFO add_decision: Id::<PubGrubPackage>(1) @ 9.2.0 without checking dependencies
+INFO add_decision: Id::<PubGrubPackage>(2) @ 50.0.2 without checking dependencies
+INFO add_decision: Id::<PubGrubPackage>(3) @ 3.1.3 without checking dependencies
+INFO add_decision: Id::<PubGrubPackage>(4) @ 1.6.6 without checking dependencies
+INFO add_decision: Id::<PubGrubPackage>(5) @ 0.4.6 without checking dependencies
+INFO add_decision: Id::<PubGrubPackage>(6) @ 0.4.6 without checking dependencies
+INFO add_decision: Id::<PubGrubPackage>(19) @ 0.4.6 without checking dependencies
+INFO add_decision: Id::<PubGrubPackage>(7) @ 2.3.1 without checking dependencies
+INFO add_decision: Id::<PubGrubPackage>(8) @ 26.4 without checking dependencies
+INFO add_decision: Id::<PubGrubPackage>(9) @ 1.7.0 without checking dependencies
+INFO add_decision: Id::<PubGrubPackage>(10) @ 2.21.0 without checking dependencies
+INFO add_decision: Id::<PubGrubPackage>(11) @ 2.1.1 without checking dependencies
+INFO add_decision: Id::<PubGrubPackage>(12) @ 2.1.1 without checking dependencies
+INFO add_decision: Id::<PubGrubPackage>(20) @ 2.1.1 without checking dependencies
+INFO add_decision: Id::<PubGrubPackage>(13) @ 1.9.0 without checking dependencies
+INFO add_decision: Id::<PubGrubPackage>(14) @ 8.5.1 without checking dependencies
+INFO add_decision: Id::<PubGrubPackage>(15) @ 2.2.0 without checking dependencies
+INFO add_decision: Id::<PubGrubPackage>(16) @ 3.1.6 without checking dependencies
+INFO add_decision: Id::<PubGrubPackage>(17) @ 3.0.4 without checking dependencies
+INFO add_decision: Id::<PubGrubPackage>(18) @ 3.1.9 without checking dependencies
+INFO add_decision: Id::<PubGrubPackage>(21) @ 3.12 without checking dependencies
+INFO add_decision: Id::<PubGrubPackage>(22) @ 3.12 without checking dependencies
+INFO add_decision: Id::<PubGrubPackage>(23) @ 3.12 without checking dependencies
+.......                                                                  [100%]
+================= 各负责人进度（real = 你的正式实现；reference = 参考实现，应全绿） ==================
+负责人            对象         通过  未实现  失败  跳过  合计
+B 销售+食材       real            7       0     0     0     7  √ 完成
+7 passed, 1 deselected in 0.44s

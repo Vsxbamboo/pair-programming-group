@@ -1,0 +1,36 @@
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:3103
+ * Running on http://198.18.0.1:3103
+Press CTRL+C to quit
+127.0.0.1 - - [26/Nov/2026 17:07:51] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [26/Nov/2026 17:07:51] "GET /static/css/theme.css HTTP/1.1" 200 -
+127.0.0.1 - - [26/Nov/2026 17:07:51] "GET /static/css/kiosk.css HTTP/1.1" 200 -
+127.0.0.1 - - [26/Nov/2026 17:07:51] "GET /static/js/kiosk.js HTTP/1.1" 200 -
+127.0.0.1 - - [26/Nov/2026 17:07:51] "GET /static/js/api.js HTTP/1.1" 200 -
+127.0.0.1 - - [26/Nov/2026 17:07:51] "GET /static/js/ui.js HTTP/1.1" 200 -
+127.0.0.1 - - [26/Nov/2026 17:07:51] "GET /api/config HTTP/1.1" 200 -
+127.0.0.1 - - [26/Nov/2026 17:07:51] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [26/Nov/2026 17:07:51] "GET /api/menu HTTP/1.1" 200 -
+127.0.0.1 - - [26/Nov/2026 17:07:51] "GET /api/machine HTTP/1.1" 200 -
+127.0.0.1 - - [26/Nov/2026 17:07:51] "GET /api/recommendations?limit=3 HTTP/1.1" 200 -
+127.0.0.1 - - [26/Nov/2026 17:07:52] "POST /api/quotes HTTP/1.1" 200 -
+127.0.0.1 - - [26/Nov/2026 17:07:52] "POST /api/orders HTTP/1.1" 201 -
+127.0.0.1 - - [26/Nov/2026 17:07:52] "GET /api/orders/M001-1795684072033-1 HTTP/1.1" 200 -
+127.0.0.1 - - [26/Nov/2026 17:07:52] "GET /api/machine HTTP/1.1" 200 -
+127.0.0.1 - - [26/Nov/2026 17:07:52] "GET /api/qr.svg?text=http://127.0.0.1:3103/pay/M001-1795684072033-1 HTTP/1.1" 200 -
+127.0.0.1 - - [26/Nov/2026 17:07:52] "GET /admin HTTP/1.1" 200 -
+127.0.0.1 - - [26/Nov/2026 17:07:52] "GET /static/css/theme.css HTTP/1.1" 304 -
+127.0.0.1 - - [26/Nov/2026 17:07:52] "GET /static/css/admin.css HTTP/1.1" 200 -
+127.0.0.1 - - [26/Nov/2026 17:07:52] "GET /static/js/admin.js HTTP/1.1" 200 -
+127.0.0.1 - - [26/Nov/2026 17:07:52] "GET /static/js/api.js HTTP/1.1" 304 -
+127.0.0.1 - - [26/Nov/2026 17:07:52] "GET /static/js/ui.js HTTP/1.1" 304 -
+127.0.0.1 - - [26/Nov/2026 17:07:52] "GET /api/config HTTP/1.1" 200 -
+127.0.0.1 - - [26/Nov/2026 17:07:52] "GET /api/menu HTTP/1.1" 200 -
+127.0.0.1 - - [26/Nov/2026 17:07:52] "GET /api/machine HTTP/1.1" 200 -
+127.0.0.1 - - [26/Nov/2026 17:07:52] "GET /api/admin/stock HTTP/1.1" 200 -
+127.0.0.1 - - [26/Nov/2026 17:07:52] "GET /api/admin/orders?status=PRODUCTION_FAILED&limit=50 HTTP/1.1" 200 -
+127.0.0.1 - - [26/Nov/2026 17:07:52] "GET /api/admin/orders?limit=12 HTTP/1.1" 200 -
+127.0.0.1 - - [26/Nov/2026 17:07:52] "GET /api/admin/restocks?limit=6 HTTP/1.1" 200 -
+127.0.0.1 - - [26/Nov/2026 17:07:52] "GET /api/admin/stats?machine_id=M001&since_ms=1795622400000 HTTP/1.1" 200 -
+127.0.0.1 - - [26/Nov/2026 17:07:52] "GET /api/admin/stats?machine_id=M001&since_ms=1795622400000 HTTP/1.1" 200 -

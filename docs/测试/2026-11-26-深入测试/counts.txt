@@ -1,0 +1,115 @@
+{
+  "alipay-contract": {
+    "shared": {
+      "passed": 7
+    }
+  },
+  "alipay": {
+    "reference": {
+      "passed": 16,
+      "failed": 4
+    },
+    "real": {
+      "passed": 16,
+      "failed": 4
+    }
+  },
+  "all-real-ready": {
+    "shared": {
+      "skipped": 1
+    },
+    "reference": {
+      "passed": 102,
+      "failed": 18,
+      "skipped": 14
+    },
+    "real": {
+      "not_implemented": 124,
+      "skipped": 10
+    }
+  },
+  "baseline": {
+    "shared": {
+      "skipped": 1,
+      "passed": 35
+    },
+    "reference": {
+      "passed": 101,
+      "skipped": 1
+    },
+    "real": {
+      "not_implemented": 67,
+      "passed": 35
+    }
+  },
+  "concurrency-minimized": {
+    "reference": {
+      "passed": 1,
+      "failed": 1
+    },
+    "real": {
+      "passed": 1,
+      "failed": 1
+    }
+  },
+  "deep-final": {
+    "shared": {
+      "skipped": 1
+    },
+    "reference": {
+      "passed": 102,
+      "failed": 18,
+      "skipped": 10
+    },
+    "real": {
+      "passed": 104,
+      "failed": 16,
+      "skipped": 10
+    }
+  },
+  "deep": {
+    "shared": {
+      "skipped": 1
+    },
+    "reference": {
+      "passed": 110,
+      "failed": 18,
+      "skipped": 5
+    },
+    "real": {
+      "passed": 112,
+      "failed": 16,
+      "skipped": 5
+    }
+  },
+  "formal": {
+    "reference": {
+      "failed": 1
+    },
+    "real": {
+      "failed": 1
+    }
+  },
+  "property": {
+    "reference": {
+      "failed": 1,
+      "passed": 1
+    },
+    "real": {
+      "failed": 1,
+      "passed": 1
+    }
+  },
+  "scenarios": {
+    "reference": {
+      "passed": 23,
+      "skipped": 1,
+      "failed": 3
+    },
+    "real": {
+      "passed": 23,
+      "skipped": 1,
+      "failed": 3
+    }
+  }
+}

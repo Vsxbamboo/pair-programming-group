@@ -1,0 +1,1661 @@
+.....F.....F.....F.....F.....F.....F.....FEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE [ 26%]
+EEEEEEEEEEEE.........EEEEEEEEE..FF..FFEEEEEEEE.FF.EEEE.........EEEEEEEEE [ 53%]
+..EE.E............EEEEEEEEEEEE.E.Essssssss.EssFE.EssssEEEE.E.EssFE.E.E.. [ 80%]
+..EEEE.E.E.E....EEEE.E.E.E.E..EE.EFEFE.E.EFEssssssss                     [100%]
+=================================== ERRORS ====================================
+____ ERROR at setup of test_F1_malformed_bodies[real-not-json-/api/quotes] ____
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+____ ERROR at setup of test_F1_malformed_bodies[real-not-json-/api/orders] ____
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+_ ERROR at setup of test_F1_malformed_bodies[real-not-json-/api/admin/restock] _
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+_ ERROR at setup of test_F1_malformed_bodies[real-not-json-/api/admin/orders/missing/refund] _
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+_ ERROR at setup of test_F1_malformed_bodies[real-not-json-/api/dev/machine/faults] _
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+_ ERROR at setup of test_F1_malformed_bodies[real-not-json-/api/admin/machine/clear-fault] _
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+________ ERROR at setup of test_F1_malformed_bodies[real--/api/quotes] ________
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+________ ERROR at setup of test_F1_malformed_bodies[real--/api/orders] ________
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+____ ERROR at setup of test_F1_malformed_bodies[real--/api/admin/restock] _____
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+_ ERROR at setup of test_F1_malformed_bodies[real--/api/admin/orders/missing/refund] _
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+__ ERROR at setup of test_F1_malformed_bodies[real--/api/dev/machine/faults] __
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+_ ERROR at setup of test_F1_malformed_bodies[real--/api/admin/machine/clear-fault] _
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+______ ERROR at setup of test_F1_malformed_bodies[real-null-/api/quotes] ______
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+______ ERROR at setup of test_F1_malformed_bodies[real-null-/api/orders] ______
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+__ ERROR at setup of test_F1_malformed_bodies[real-null-/api/admin/restock] ___
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+_ ERROR at setup of test_F1_malformed_bodies[real-null-/api/admin/orders/missing/refund] _
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+_ ERROR at setup of test_F1_malformed_bodies[real-null-/api/dev/machine/faults] _
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+_ ERROR at setup of test_F1_malformed_bodies[real-null-/api/admin/machine/clear-fault] _
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+_______ ERROR at setup of test_F1_malformed_bodies[real-[]-/api/quotes] _______
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+_______ ERROR at setup of test_F1_malformed_bodies[real-[]-/api/orders] _______
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+___ ERROR at setup of test_F1_malformed_bodies[real-[]-/api/admin/restock] ____
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+_ ERROR at setup of test_F1_malformed_bodies[real-[]-/api/admin/orders/missing/refund] _
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+_ ERROR at setup of test_F1_malformed_bodies[real-[]-/api/dev/machine/faults] _
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+_ ERROR at setup of test_F1_malformed_bodies[real-[]-/api/admin/machine/clear-fault] _
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+______ ERROR at setup of test_F1_malformed_bodies[real-[1]-/api/quotes] _______
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+______ ERROR at setup of test_F1_malformed_bodies[real-[1]-/api/orders] _______
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+___ ERROR at setup of test_F1_malformed_bodies[real-[1]-/api/admin/restock] ___
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+_ ERROR at setup of test_F1_malformed_bodies[real-[1]-/api/admin/orders/missing/refund] _
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+_ ERROR at setup of test_F1_malformed_bodies[real-[1]-/api/dev/machine/faults] _
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+_ ERROR at setup of test_F1_malformed_bodies[real-[1]-/api/admin/machine/clear-fault] _
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+_____ ERROR at setup of test_F1_malformed_bodies[real-"text"-/api/quotes] _____
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+_____ ERROR at setup of test_F1_malformed_bodies[real-"text"-/api/orders] _____
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+_ ERROR at setup of test_F1_malformed_bodies[real-"text"-/api/admin/restock] __
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+_ ERROR at setup of test_F1_malformed_bodies[real-"text"-/api/admin/orders/missing/refund] _
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+_ ERROR at setup of test_F1_malformed_bodies[real-"text"-/api/dev/machine/faults] _
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+_ ERROR at setup of test_F1_malformed_bodies[real-"text"-/api/admin/machine/clear-fault] _
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+_______ ERROR at setup of test_F1_malformed_bodies[real-42-/api/quotes] _______
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+_______ ERROR at setup of test_F1_malformed_bodies[real-42-/api/orders] _______
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+___ ERROR at setup of test_F1_malformed_bodies[real-42-/api/admin/restock] ____
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+_ ERROR at setup of test_F1_malformed_bodies[real-42-/api/admin/orders/missing/refund] _
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+_ ERROR at setup of test_F1_malformed_bodies[real-42-/api/dev/machine/faults] _
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+_ ERROR at setup of test_F1_malformed_bodies[real-42-/api/admin/machine/clear-fault] _
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+________________ ERROR at setup of test_F2_F6_quantity[real-0] ________________
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+_______________ ERROR at setup of test_F2_F6_quantity[real--1] ________________
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+______________ ERROR at setup of test_F2_F6_quantity[real-True] _______________
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+_______________ ERROR at setup of test_F2_F6_quantity[real-1.5] _______________
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+________________ ERROR at setup of test_F2_F6_quantity[real-1] ________________
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+_______________ ERROR at setup of test_F2_F6_quantity[real-1e3] _______________
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+_______________ ERROR at setup of test_F2_F6_quantity[real-nan] _______________
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+_ ERROR at setup of test_F2_F6_quantity[real-1000000000000000000000000000000] _
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+______________ ERROR at setup of test_F2_F6_quantity[real-None] _______________
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+________________ ERROR at setup of test_F2_F6_operator[real-] _________________
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+_______________ ERROR at setup of test_F2_F6_operator[real-   ] _______________
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+________________ ERROR at setup of test_F2_F6_operator[real-1] ________________
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+______________ ERROR at setup of test_F2_F6_operator[real-True] _______________
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+____________ ERROR at setup of test_F2_F6_operator[real-operator4] ____________
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+____________ ERROR at setup of test_F2_F6_operator[real-operator5] ____________
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+____________ ERROR at setup of test_F2_F6_operator[real-operator6] ____________
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+____________ ERROR at setup of test_F2_F6_operator[real-operator7] ____________
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+__________ ERROR at setup of test_F2_unknown_material[real-unknown] ___________
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+_________ ERROR at setup of test_F2_unknown_material[real-material1] __________
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+_________ ERROR at setup of test_F2_unknown_material[real-material2] __________
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+____________ ERROR at setup of test_F2_unknown_material[real-True] ____________
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+__________ ERROR at setup of test_F3_recipe_validation[real-size-XL] __________
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+__________ ERROR at setup of test_F3_recipe_validation[real-size-m] ___________
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+___________ ERROR at setup of test_F3_recipe_validation[real-size-] ___________
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+_________ ERROR at setup of test_F3_recipe_validation[real-size-1.5] __________
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+_____ ERROR at setup of test_F3_recipe_validation[real-temperature-wrong] _____
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+________ ERROR at setup of test_F3_recipe_validation[real-sugar-True] _________
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+_____ ERROR at setup of test_F3_recipe_validation[real-addon_ids-value6] ______
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+_____ ERROR at setup of test_F3_recipe_validation[real-addon_ids-value7] ______
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+______ ERROR at setup of test_F3_recipe_validation[real-base_id-unknown] ______
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+____________ ERROR at setup of test_F4_unknown_order[real-missing] ____________
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+_________ ERROR at setup of test_F4_unknown_order[real-\u4e2d\u6587] __________
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+__________ ERROR at setup of test_F5_every_route_wrong_method[real] ___________
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+____ ERROR at setup of test_F7_limits_no_500[real--1-/api/recommendations] ____
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+____ ERROR at setup of test_F7_limits_no_500[real--1-/api/admin/restocks] _____
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+_____ ERROR at setup of test_F7_limits_no_500[real--1-/api/admin/orders] ______
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+____ ERROR at setup of test_F7_limits_no_500[real-0-/api/recommendations] _____
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+_____ ERROR at setup of test_F7_limits_no_500[real-0-/api/admin/restocks] _____
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+______ ERROR at setup of test_F7_limits_no_500[real-0-/api/admin/orders] ______
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+___ ERROR at setup of test_F7_limits_no_500[real-abc-/api/recommendations] ____
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+____ ERROR at setup of test_F7_limits_no_500[real-abc-/api/admin/restocks] ____
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+_____ ERROR at setup of test_F7_limits_no_500[real-abc-/api/admin/orders] _____
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+_ ERROR at setup of test_F7_limits_no_500[real-1000000000000000000000000000000-/api/recommendations] _
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+_ ERROR at setup of test_F7_limits_no_500[real-1000000000000000000000000000000-/api/admin/restocks] _
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+_ ERROR at setup of test_F7_limits_no_500[real-1000000000000000000000000000000-/api/admin/orders] _
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+__________ ERROR at setup of test_F1_defaults_and_extra_fields[real] __________
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+_______________ ERROR at setup of test_D1_integer_prices[real] ________________
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+__________________ ERROR at setup of test_D10_no_demo[real] ___________________
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+____________ ERROR at setup of test_F2_refund_operator_type[real] _____________
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+________ ERROR at setup of test_D8_reopen_keeps_order_stock_log[real] _________
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+_ ERROR at setup of test_D9_corruption_explicit_error_or_no_data_loss[real-drop_table] _
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+_ ERROR at setup of test_D9_corruption_explicit_error_or_no_data_loss[real-invalid_stock] _
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+_ ERROR at setup of test_D9_corruption_explicit_error_or_no_data_loss[real-bad_file] _
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+_ ERROR at setup of test_D9_corruption_explicit_error_or_no_data_loss[real-readonly] _
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+_______________ ERROR at setup of test_S1_replace_unpaid[real] ________________
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+_______________ ERROR at setup of test_S2_paid_blocks_new[real] _______________
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+___ ERROR at setup of test_S3_forced_payment_between_check_and_close[real] ____
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+_____________ ERROR at setup of test_S4_cancel_concurrently[real] _____________
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+_____________ ERROR at setup of test_S5_create_concurrently[real] _____________
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+______ ERROR at setup of test_S6_S7_terminal_operations[real-COMPLETED] _______
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+______ ERROR at setup of test_S6_S7_terminal_operations[real-CANCELLED] _______
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+_______ ERROR at setup of test_S6_S7_terminal_operations[real-EXPIRED] ________
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+_______ ERROR at setup of test_S6_S7_terminal_operations[real-REFUNDED] _______
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+____________ ERROR at setup of test_S7_blank_refund_operator[real] ____________
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+__________ ERROR at setup of test_S8_stock_lost_after_payment[real] ___________
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+_______________ ERROR at setup of test_S9_restart_machine[real] _______________
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+_______________ ERROR at setup of test_S10_faults[real-CUP_JAM] _______________
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+_____________ ERROR at setup of test_S10_faults[real-OUT_OF_CUPS] _____________
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+___________ ERROR at setup of test_S10_faults[real-WATER_TEMP_LOW] ____________
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+_____________ ERROR at setup of test_S10_faults[real-PUMP_ERROR] ______________
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+_______ ERROR at setup of test_S11_offline_queries_cancel_refund[real] ________
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+________________ ERROR at setup of test_T1_exact_timeout[real] ________________
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+_________ ERROR at setup of test_T2_late_mock_payment_rejected[real] __________
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+___________ ERROR at setup of test_T3_no_poll_then_new_order[real] ____________
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+__________ ERROR at setup of test_D5_atomic_consumption[real-delta0] __________
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+__________ ERROR at setup of test_D5_atomic_consumption[real-delta1] __________
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+__________ ERROR at setup of test_D6_D7_single_debit_and_stats[real] __________
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+____________ ERROR at setup of test_D4_restock_capacity_race[real] ____________
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+_ ERROR at setup of test_D4_consume_negative_does_not_increase_inventory[real] _
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+__________________ ERROR at setup of test_B4_low_milk[real] ___________________
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+_____ ERROR at setup of test_machine_clear_returns_fresh_busy_state[real] _____
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+_________ ERROR at setup of test_T2_success_during_expiry_close[real] _________
+tests\conftest.py:39: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError
+================================== FAILURES ===================================
+_ test_F1_malformed_bodies[reference-not-json-/api/admin/machine/clear-fault] _
+tests\deep\test_http.py:23: in test_F1_malformed_bodies
+    check_error(client.post(path,data=raw,content_type='application/json'))
+tests\deep\test_http.py:16: in check_error
+    assert 400<=response.status_code<500, (response.status_code,response.get_data(as_text=True)[:150])
+E   AssertionError: (200, '{"busy":false,"faults":[],"machine_id":"M001","online":true}
+E     ')
+E   assert 400 <= 200
+E    +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code
+_____ test_F1_malformed_bodies[reference--/api/admin/machine/clear-fault] _____
+tests\deep\test_http.py:23: in test_F1_malformed_bodies
+    check_error(client.post(path,data=raw,content_type='application/json'))
+tests\deep\test_http.py:16: in check_error
+    assert 400<=response.status_code<500, (response.status_code,response.get_data(as_text=True)[:150])
+E   AssertionError: (200, '{"busy":false,"faults":[],"machine_id":"M001","online":true}
+E     ')
+E   assert 400 <= 200
+E    +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code
+___ test_F1_malformed_bodies[reference-null-/api/admin/machine/clear-fault] ___
+tests\deep\test_http.py:23: in test_F1_malformed_bodies
+    check_error(client.post(path,data=raw,content_type='application/json'))
+tests\deep\test_http.py:16: in check_error
+    assert 400<=response.status_code<500, (response.status_code,response.get_data(as_text=True)[:150])
+E   AssertionError: (200, '{"busy":false,"faults":[],"machine_id":"M001","online":true}
+E     ')
+E   assert 400 <= 200
+E    +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code
+____ test_F1_malformed_bodies[reference-[]-/api/admin/machine/clear-fault] ____
+tests\deep\test_http.py:23: in test_F1_malformed_bodies
+    check_error(client.post(path,data=raw,content_type='application/json'))
+tests\deep\test_http.py:16: in check_error
+    assert 400<=response.status_code<500, (response.status_code,response.get_data(as_text=True)[:150])
+E   AssertionError: (200, '{"busy":false,"faults":[],"machine_id":"M001","online":true}
+E     ')
+E   assert 400 <= 200
+E    +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code
+___ test_F1_malformed_bodies[reference-[1]-/api/admin/machine/clear-fault] ____
+tests\deep\test_http.py:23: in test_F1_malformed_bodies
+    check_error(client.post(path,data=raw,content_type='application/json'))
+tests\deep\test_http.py:16: in check_error
+    assert 400<=response.status_code<500, (response.status_code,response.get_data(as_text=True)[:150])
+E   AssertionError: (500, '<!doctype html>
+E     <html lang=en>
+E     <title>500 Internal Server Error</title>
+E     <h1>Internal Server Error</h1>
+E     <p>The server encountered an internal error and')
+E   assert 500 < 500
+E    +  where 500 = <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]>.status_code
+------------------------------ Captured log call ------------------------------
+ERROR    drink.web.api:app.py:875 Exception on /api/admin/machine/clear-fault [POST]
+Traceback (most recent call last):
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-deep-test\drink\web\api.py", line 166, in clear_fault
+    raw = (request.get_json(silent=True) or {}).get("code")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'list' object has no attribute 'get'
+__ test_F1_malformed_bodies[reference-"text"-/api/admin/machine/clear-fault] __
+tests\deep\test_http.py:23: in test_F1_malformed_bodies
+    check_error(client.post(path,data=raw,content_type='application/json'))
+tests\deep\test_http.py:16: in check_error
+    assert 400<=response.status_code<500, (response.status_code,response.get_data(as_text=True)[:150])
+E   AssertionError: (500, '<!doctype html>
+E     <html lang=en>
+E     <title>500 Internal Server Error</title>
+E     <h1>Internal Server Error</h1>
+E     <p>The server encountered an internal error and')
+E   assert 500 < 500
+E    +  where 500 = <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]>.status_code
+------------------------------ Captured log call ------------------------------
+ERROR    drink.web.api:app.py:875 Exception on /api/admin/machine/clear-fault [POST]
+Traceback (most recent call last):
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-deep-test\drink\web\api.py", line 166, in clear_fault
+    raw = (request.get_json(silent=True) or {}).get("code")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'str' object has no attribute 'get'
+____ test_F1_malformed_bodies[reference-42-/api/admin/machine/clear-fault] ____
+tests\deep\test_http.py:23: in test_F1_malformed_bodies
+    check_error(client.post(path,data=raw,content_type='application/json'))
+tests\deep\test_http.py:16: in check_error
+    assert 400<=response.status_code<500, (response.status_code,response.get_data(as_text=True)[:150])
+E   AssertionError: (500, '<!doctype html>
+E     <html lang=en>
+E     <title>500 Internal Server Error</title>
+E     <h1>Internal Server Error</h1>
+E     <p>The server encountered an internal error and')
+E   assert 500 < 500
+E    +  where 500 = <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]>.status_code
+------------------------------ Captured log call ------------------------------
+ERROR    drink.web.api:app.py:875 Exception on /api/admin/machine/clear-fault [POST]
+Traceback (most recent call last):
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-deep-test\drink\web\api.py", line 166, in clear_fault
+    raw = (request.get_json(silent=True) or {}).get("code")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'int' object has no attribute 'get'
+______________________ test_F2_F6_operator[reference-1] _______________________
+tests\deep\test_http.py:34: in test_F2_F6_operator
+    check_error(client.post('/api/admin/restock',json={'material_id':'coconut','quantity':1,'operator':operator}))
+tests\deep\test_http.py:16: in check_error
+    assert 400<=response.status_code<500, (response.status_code,response.get_data(as_text=True)[:150])
+E   AssertionError: (500, '<!doctype html>
+E     <html lang=en>
+E     <title>500 Internal Server Error</title>
+E     <h1>Internal Server Error</h1>
+E     <p>The server encountered an internal error and')
+E   assert 500 < 500
+E    +  where 500 = <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]>.status_code
+------------------------------ Captured log call ------------------------------
+ERROR    drink.web.api:app.py:875 Exception on /api/admin/restock [POST]
+Traceback (most recent call last):
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-deep-test\drink\web\api.py", line 147, in restock
+    return ok(s.inventory.restock(data.get("material_id", ""), data.get("quantity"),
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-deep-test\drink\testing\reference.py", line 132, in restock
+    if not operator or not operator.strip():
+                           ^^^^^^^^^^^^^^
+AttributeError: 'int' object has no attribute 'strip'
+_____________________ test_F2_F6_operator[reference-True] _____________________
+tests\deep\test_http.py:34: in test_F2_F6_operator
+    check_error(client.post('/api/admin/restock',json={'material_id':'coconut','quantity':1,'operator':operator}))
+tests\deep\test_http.py:16: in check_error
+    assert 400<=response.status_code<500, (response.status_code,response.get_data(as_text=True)[:150])
+E   AssertionError: (500, '<!doctype html>
+E     <html lang=en>
+E     <title>500 Internal Server Error</title>
+E     <h1>Internal Server Error</h1>
+E     <p>The server encountered an internal error and')
+E   assert 500 < 500
+E    +  where 500 = <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]>.status_code
+------------------------------ Captured log call ------------------------------
+ERROR    drink.web.api:app.py:875 Exception on /api/admin/restock [POST]
+Traceback (most recent call last):
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-deep-test\drink\web\api.py", line 147, in restock
+    return ok(s.inventory.restock(data.get("material_id", ""), data.get("quantity"),
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-deep-test\drink\testing\reference.py", line 132, in restock
+    if not operator or not operator.strip():
+                           ^^^^^^^^^^^^^^
+AttributeError: 'bool' object has no attribute 'strip'
+__________________ test_F2_F6_operator[reference-operator6] ___________________
+tests\deep\test_http.py:34: in test_F2_F6_operator
+    check_error(client.post('/api/admin/restock',json={'material_id':'coconut','quantity':1,'operator':operator}))
+tests\deep\test_http.py:16: in check_error
+    assert 400<=response.status_code<500, (response.status_code,response.get_data(as_text=True)[:150])
+E   AssertionError: (500, '<!doctype html>
+E     <html lang=en>
+E     <title>500 Internal Server Error</title>
+E     <h1>Internal Server Error</h1>
+E     <p>The server encountered an internal error and')
+E   assert 500 < 500
+E    +  where 500 = <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]>.status_code
+------------------------------ Captured log call ------------------------------
+ERROR    drink.web.api:app.py:875 Exception on /api/admin/restock [POST]
+Traceback (most recent call last):
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-deep-test\drink\web\api.py", line 147, in restock
+    return ok(s.inventory.restock(data.get("material_id", ""), data.get("quantity"),
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-deep-test\drink\testing\reference.py", line 132, in restock
+    if not operator or not operator.strip():
+                           ^^^^^^^^^^^^^^
+AttributeError: 'list' object has no attribute 'strip'
+__________________ test_F2_F6_operator[reference-operator7] ___________________
+tests\deep\test_http.py:34: in test_F2_F6_operator
+    check_error(client.post('/api/admin/restock',json={'material_id':'coconut','quantity':1,'operator':operator}))
+tests\deep\test_http.py:16: in check_error
+    assert 400<=response.status_code<500, (response.status_code,response.get_data(as_text=True)[:150])
+E   AssertionError: (200, '{"material":{"capacity":1500,"id":"coconut","name":"椰果","unit":"g","warn_threshold":200},"quantity":1,"status":"LOW"}
+E     ')
+E   assert 400 <= 200
+E    +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code
+________________ test_F2_unknown_material[reference-material1] ________________
+tests\deep\test_http.py:39: in test_F2_unknown_material
+    check_error(client.post('/api/admin/restock',json={'material_id':material,'quantity':1,'operator':'tester'}))
+tests\deep\test_http.py:16: in check_error
+    assert 400<=response.status_code<500, (response.status_code,response.get_data(as_text=True)[:150])
+E   AssertionError: (500, '<!doctype html>
+E     <html lang=en>
+E     <title>500 Internal Server Error</title>
+E     <h1>Internal Server Error</h1>
+E     <p>The server encountered an internal error and')
+E   assert 500 < 500
+E    +  where 500 = <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]>.status_code
+------------------------------ Captured log call ------------------------------
+ERROR    drink.web.api:app.py:875 Exception on /api/admin/restock [POST]
+Traceback (most recent call last):
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-deep-test\drink\web\api.py", line 147, in restock
+    return ok(s.inventory.restock(data.get("material_id", ""), data.get("quantity"),
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-deep-test\drink\testing\reference.py", line 134, in restock
+    current = self.repo.get_stock(material_id)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-deep-test\drink\testing\reference.py", line 63, in get_stock
+    if material_id not in self._materials:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: unhashable type: 'list'
+________________ test_F2_unknown_material[reference-material2] ________________
+tests\deep\test_http.py:39: in test_F2_unknown_material
+    check_error(client.post('/api/admin/restock',json={'material_id':material,'quantity':1,'operator':'tester'}))
+tests\deep\test_http.py:16: in check_error
+    assert 400<=response.status_code<500, (response.status_code,response.get_data(as_text=True)[:150])
+E   AssertionError: (500, '<!doctype html>
+E     <html lang=en>
+E     <title>500 Internal Server Error</title>
+E     <h1>Internal Server Error</h1>
+E     <p>The server encountered an internal error and')
+E   assert 500 < 500
+E    +  where 500 = <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]>.status_code
+------------------------------ Captured log call ------------------------------
+ERROR    drink.web.api:app.py:875 Exception on /api/admin/restock [POST]
+Traceback (most recent call last):
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-deep-test\drink\web\api.py", line 147, in restock
+    return ok(s.inventory.restock(data.get("material_id", ""), data.get("quantity"),
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-deep-test\drink\testing\reference.py", line 134, in restock
+    current = self.repo.get_stock(material_id)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-deep-test\drink\testing\reference.py", line 63, in get_stock
+    if material_id not in self._materials:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: unhashable type: 'dict'
+___________________ test_F2_refund_operator_type[reference] ___________________
+tests\deep\test_http.py:110: in test_F2_refund_operator_type
+    check_error(client.post(f'/api/admin/orders/{o.order_id}/refund',json={'operator':123}))
+tests\deep\test_http.py:16: in check_error
+    assert 400<=response.status_code<500, (response.status_code,response.get_data(as_text=True)[:150])
+E   AssertionError: (500, '<!doctype html>
+E     <html lang=en>
+E     <title>500 Internal Server Error</title>
+E     <h1>Internal Server Error</h1>
+E     <p>The server encountered an internal error and')
+E   assert 500 < 500
+E    +  where 500 = <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]>.status_code
+------------------------------ Captured log call ------------------------------
+ERROR    drink.web.api:app.py:875 Exception on /api/admin/orders/M001-1762000000000-1/refund [POST]
+Traceback (most recent call last):
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-deep-test\drink\web\api.py", line 162, in refund
+    return ok(s.orders.refund_order(order_id, body().get("operator", "")))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-deep-test\drink\testing\reference.py", line 484, in refund_order
+    if not operator or not operator.strip():
+                           ^^^^^^^^^^^^^^
+AttributeError: 'int' object has no attribute 'strip'
+__________ test_S3_forced_payment_between_check_and_close[reference] __________
+tests\deep\test_scenarios.py:68: in test_S3_forced_payment_between_check_and_close
+    assert not (final.status==O.CANCELLED and s.payment.query(o.order_id)==P.SUCCESS), 'paid money stranded in CANCELLED'
+E   AssertionError: paid money stranded in CANCELLED
+E   assert not (<OrderStatus....: 'CANCELLED'> == <OrderStatus....: 'CANCELLED'>
+E     
+E       CANCELLED and <PaymentStatu...SS: 'SUCCESS'> == <PaymentStatu...SS: 'SUCCESS'>
+E     
+E       SUCCESS)
+__________________ test_D4_restock_capacity_race[reference] ___________________
+tests\deep\test_scenarios.py:172: in test_D4_restock_capacity_race
+    assert original('milk').quantity<=5000
+E   AssertionError: assert 5100 <= 5000
+E    +  where 5100 = StockLevel(material=Material(id='milk', name='牛奶', unit='mL', capacity=5000, warn_threshold=800), quantity=5100).quantity
+E    +    where StockLevel(material=Material(id='milk', name='牛奶', unit='mL', capacity=5000, warn_threshold=800), quantity=5100) = get_stock('milk')
+_______ test_D4_consume_negative_does_not_increase_inventory[reference] _______
+tests\deep\test_scenarios.py:178: in test_D4_consume_negative_does_not_increase_inventory
+    assert stock(system)==before
+E   AssertionError: assert {'black_tea':...k': 5001, ...} == {'black_tea':...k': 5000, ...}
+E     
+E     Omitting 11 identical items, use -vv to show
+E     Differing items:
+E     {'milk': 5001} != {'milk': 5000}
+E     Use -v to get more diff
+_______________ test_T2_success_during_expiry_close[reference] ________________
+tests\deep\test_scenarios.py:195: in test_T2_success_during_expiry_close
+    assert not(final.status==O.EXPIRED and s.payment.query(o.order_id)==P.SUCCESS)
+E   AssertionError: assert not (<OrderStatus....ED: 'EXPIRED'> == <OrderStatus....ED: 'EXPIRED'>
+E     
+E       EXPIRED and <PaymentStatu...SS: 'SUCCESS'> == <PaymentStatu...SS: 'SUCCESS'>
+E     
+E       SUCCESS)
+================= 各负责人进度（real = 你的正式实现；reference = 参考实现，应全绿） ==================
+负责人            对象         通过  未实现  失败  跳过  合计
+D 数据结构        real            0       5     0     0     5
+D 数据结构        reference       1       0     0     4     5  √ 完成
+形式化测试        real            0       0     0     1     1  √ 完成
+形式化测试        reference       0       0     0     1     1  √ 完成
+性质反例          real            0       0     0     1     1  √ 完成
+性质反例          reference       0       0     0     1     1  √ 完成
+性质测试          real            0       0     0     2     2  √ 完成
+性质测试          reference       0       0     0     2     2  √ 完成
+深入测试          real            0      28     0     1    29
+深入测试          reference      24       0     4     1    29
+深入测试 HTTP     real            0      91     0     5    96
+深入测试 HTTP     reference      77       0    14     5    96
+注意：参考实现有失败，说明测试或参考实现有问题，请联系 D 和 A。
+=========================== short test summary info ===========================
+FAILED tests/deep/test_http.py::test_F1_malformed_bodies[reference-not-json-/api/admin/machine/clear-fault]
+FAILED tests/deep/test_http.py::test_F1_malformed_bodies[reference--/api/admin/machine/clear-fault]
+FAILED tests/deep/test_http.py::test_F1_malformed_bodies[reference-null-/api/admin/machine/clear-fault]
+FAILED tests/deep/test_http.py::test_F1_malformed_bodies[reference-[]-/api/admin/machine/clear-fault]
+FAILED tests/deep/test_http.py::test_F1_malformed_bodies[reference-[1]-/api/admin/machine/clear-fault]
+FAILED tests/deep/test_http.py::test_F1_malformed_bodies[reference-"text"-/api/admin/machine/clear-fault]
+FAILED tests/deep/test_http.py::test_F1_malformed_bodies[reference-42-/api/admin/machine/clear-fault]
+FAILED tests/deep/test_http.py::test_F2_F6_operator[reference-1] - AssertionE...
+FAILED tests/deep/test_http.py::test_F2_F6_operator[reference-True] - Asserti...
+FAILED tests/deep/test_http.py::test_F2_F6_operator[reference-operator6] - As...
+FAILED tests/deep/test_http.py::test_F2_F6_operator[reference-operator7] - As...
+FAILED tests/deep/test_http.py::test_F2_unknown_material[reference-material1]
+FAILED tests/deep/test_http.py::test_F2_unknown_material[reference-material2]
+FAILED tests/deep/test_http.py::test_F2_refund_operator_type[reference] - Ass...
+FAILED tests/deep/test_scenarios.py::test_S3_forced_payment_between_check_and_close[reference]
+FAILED tests/deep/test_scenarios.py::test_D4_restock_capacity_race[reference]
+FAILED tests/deep/test_scenarios.py::test_D4_consume_negative_does_not_increase_inventory[reference]
+FAILED tests/deep/test_scenarios.py::test_T2_success_during_expiry_close[reference]
+ERROR tests/deep/test_http.py::test_F1_malformed_bodies[real-not-json-/api/quotes]
+ERROR tests/deep/test_http.py::test_F1_malformed_bodies[real-not-json-/api/orders]
+ERROR tests/deep/test_http.py::test_F1_malformed_bodies[real-not-json-/api/admin/restock]
+ERROR tests/deep/test_http.py::test_F1_malformed_bodies[real-not-json-/api/admin/orders/missing/refund]
+ERROR tests/deep/test_http.py::test_F1_malformed_bodies[real-not-json-/api/dev/machine/faults]
+ERROR tests/deep/test_http.py::test_F1_malformed_bodies[real-not-json-/api/admin/machine/clear-fault]
+ERROR tests/deep/test_http.py::test_F1_malformed_bodies[real--/api/quotes] - ...
+ERROR tests/deep/test_http.py::test_F1_malformed_bodies[real--/api/orders] - ...
+ERROR tests/deep/test_http.py::test_F1_malformed_bodies[real--/api/admin/restock]
+ERROR tests/deep/test_http.py::test_F1_malformed_bodies[real--/api/admin/orders/missing/refund]
+ERROR tests/deep/test_http.py::test_F1_malformed_bodies[real--/api/dev/machine/faults]
+ERROR tests/deep/test_http.py::test_F1_malformed_bodies[real--/api/admin/machine/clear-fault]
+ERROR tests/deep/test_http.py::test_F1_malformed_bodies[real-null-/api/quotes]
+ERROR tests/deep/test_http.py::test_F1_malformed_bodies[real-null-/api/orders]
+ERROR tests/deep/test_http.py::test_F1_malformed_bodies[real-null-/api/admin/restock]
+ERROR tests/deep/test_http.py::test_F1_malformed_bodies[real-null-/api/admin/orders/missing/refund]
+ERROR tests/deep/test_http.py::test_F1_malformed_bodies[real-null-/api/dev/machine/faults]
+ERROR tests/deep/test_http.py::test_F1_malformed_bodies[real-null-/api/admin/machine/clear-fault]
+ERROR tests/deep/test_http.py::test_F1_malformed_bodies[real-[]-/api/quotes]
+ERROR tests/deep/test_http.py::test_F1_malformed_bodies[real-[]-/api/orders]
+ERROR tests/deep/test_http.py::test_F1_malformed_bodies[real-[]-/api/admin/restock]
+ERROR tests/deep/test_http.py::test_F1_malformed_bodies[real-[]-/api/admin/orders/missing/refund]
+ERROR tests/deep/test_http.py::test_F1_malformed_bodies[real-[]-/api/dev/machine/faults]
+ERROR tests/deep/test_http.py::test_F1_malformed_bodies[real-[]-/api/admin/machine/clear-fault]
+ERROR tests/deep/test_http.py::test_F1_malformed_bodies[real-[1]-/api/quotes]
+ERROR tests/deep/test_http.py::test_F1_malformed_bodies[real-[1]-/api/orders]
+ERROR tests/deep/test_http.py::test_F1_malformed_bodies[real-[1]-/api/admin/restock]
+ERROR tests/deep/test_http.py::test_F1_malformed_bodies[real-[1]-/api/admin/orders/missing/refund]
+ERROR tests/deep/test_http.py::test_F1_malformed_bodies[real-[1]-/api/dev/machine/faults]
+ERROR tests/deep/test_http.py::test_F1_malformed_bodies[real-[1]-/api/admin/machine/clear-fault]
+ERROR tests/deep/test_http.py::test_F1_malformed_bodies[real-"text"-/api/quotes]
+ERROR tests/deep/test_http.py::test_F1_malformed_bodies[real-"text"-/api/orders]
+ERROR tests/deep/test_http.py::test_F1_malformed_bodies[real-"text"-/api/admin/restock]
+ERROR tests/deep/test_http.py::test_F1_malformed_bodies[real-"text"-/api/admin/orders/missing/refund]
+ERROR tests/deep/test_http.py::test_F1_malformed_bodies[real-"text"-/api/dev/machine/faults]
+ERROR tests/deep/test_http.py::test_F1_malformed_bodies[real-"text"-/api/admin/machine/clear-fault]
+ERROR tests/deep/test_http.py::test_F1_malformed_bodies[real-42-/api/quotes]
+ERROR tests/deep/test_http.py::test_F1_malformed_bodies[real-42-/api/orders]
+ERROR tests/deep/test_http.py::test_F1_malformed_bodies[real-42-/api/admin/restock]
+ERROR tests/deep/test_http.py::test_F1_malformed_bodies[real-42-/api/admin/orders/missing/refund]
+ERROR tests/deep/test_http.py::test_F1_malformed_bodies[real-42-/api/dev/machine/faults]
+ERROR tests/deep/test_http.py::test_F1_malformed_bodies[real-42-/api/admin/machine/clear-fault]
+ERROR tests/deep/test_http.py::test_F2_F6_quantity[real-0] - NotImplementedError
+ERROR tests/deep/test_http.py::test_F2_F6_quantity[real--1] - NotImplementedE...
+ERROR tests/deep/test_http.py::test_F2_F6_quantity[real-True] - NotImplemente...
+ERROR tests/deep/test_http.py::test_F2_F6_quantity[real-1.5] - NotImplemented...
+ERROR tests/deep/test_http.py::test_F2_F6_quantity[real-1] - NotImplementedError
+ERROR tests/deep/test_http.py::test_F2_F6_quantity[real-1e3] - NotImplemented...
+ERROR tests/deep/test_http.py::test_F2_F6_quantity[real-nan] - NotImplemented...
+ERROR tests/deep/test_http.py::test_F2_F6_quantity[real-1000000000000000000000000000000]
+ERROR tests/deep/test_http.py::test_F2_F6_quantity[real-None] - NotImplemente...
+ERROR tests/deep/test_http.py::test_F2_F6_operator[real-] - NotImplementedError
+ERROR tests/deep/test_http.py::test_F2_F6_operator[real-   ] - NotImplemented...
+ERROR tests/deep/test_http.py::test_F2_F6_operator[real-1] - NotImplementedError
+ERROR tests/deep/test_http.py::test_F2_F6_operator[real-True] - NotImplemente...
+ERROR tests/deep/test_http.py::test_F2_F6_operator[real-operator4] - NotImple...
+ERROR tests/deep/test_http.py::test_F2_F6_operator[real-operator5] - NotImple...
+ERROR tests/deep/test_http.py::test_F2_F6_operator[real-operator6] - NotImple...
+ERROR tests/deep/test_http.py::test_F2_F6_operator[real-operator7] - NotImple...
+ERROR tests/deep/test_http.py::test_F2_unknown_material[real-unknown] - NotIm...
+ERROR tests/deep/test_http.py::test_F2_unknown_material[real-material1] - Not...
+ERROR tests/deep/test_http.py::test_F2_unknown_material[real-material2] - Not...
+ERROR tests/deep/test_http.py::test_F2_unknown_material[real-True] - NotImple...
+ERROR tests/deep/test_http.py::test_F3_recipe_validation[real-size-XL] - NotI...
+ERROR tests/deep/test_http.py::test_F3_recipe_validation[real-size-m] - NotIm...
+ERROR tests/deep/test_http.py::test_F3_recipe_validation[real-size-] - NotImp...
+ERROR tests/deep/test_http.py::test_F3_recipe_validation[real-size-1.5] - Not...
+ERROR tests/deep/test_http.py::test_F3_recipe_validation[real-temperature-wrong]
+ERROR tests/deep/test_http.py::test_F3_recipe_validation[real-sugar-True] - N...
+ERROR tests/deep/test_http.py::test_F3_recipe_validation[real-addon_ids-value6]
+ERROR tests/deep/test_http.py::test_F3_recipe_validation[real-addon_ids-value7]
+ERROR tests/deep/test_http.py::test_F3_recipe_validation[real-base_id-unknown]
+ERROR tests/deep/test_http.py::test_F4_unknown_order[real-missing] - NotImple...
+ERROR tests/deep/test_http.py::test_F4_unknown_order[real-\u4e2d\u6587] - Not...
+ERROR tests/deep/test_http.py::test_F5_every_route_wrong_method[real] - NotIm...
+ERROR tests/deep/test_http.py::test_F7_limits_no_500[real--1-/api/recommendations]
+ERROR tests/deep/test_http.py::test_F7_limits_no_500[real--1-/api/admin/restocks]
+ERROR tests/deep/test_http.py::test_F7_limits_no_500[real--1-/api/admin/orders]
+ERROR tests/deep/test_http.py::test_F7_limits_no_500[real-0-/api/recommendations]
+ERROR tests/deep/test_http.py::test_F7_limits_no_500[real-0-/api/admin/restocks]
+ERROR tests/deep/test_http.py::test_F7_limits_no_500[real-0-/api/admin/orders]
+ERROR tests/deep/test_http.py::test_F7_limits_no_500[real-abc-/api/recommendations]
+ERROR tests/deep/test_http.py::test_F7_limits_no_500[real-abc-/api/admin/restocks]
+ERROR tests/deep/test_http.py::test_F7_limits_no_500[real-abc-/api/admin/orders]
+ERROR tests/deep/test_http.py::test_F7_limits_no_500[real-1000000000000000000000000000000-/api/recommendations]
+ERROR tests/deep/test_http.py::test_F7_limits_no_500[real-1000000000000000000000000000000-/api/admin/restocks]
+ERROR tests/deep/test_http.py::test_F7_limits_no_500[real-1000000000000000000000000000000-/api/admin/orders]
+ERROR tests/deep/test_http.py::test_F1_defaults_and_extra_fields[real] - NotI...
+ERROR tests/deep/test_http.py::test_D1_integer_prices[real] - NotImplementedE...
+ERROR tests/deep/test_http.py::test_D10_no_demo[real] - NotImplementedError
+ERROR tests/deep/test_http.py::test_F2_refund_operator_type[real] - NotImplem...
+ERROR tests/deep/test_persistence.py::test_D8_reopen_keeps_order_stock_log[real]
+ERROR tests/deep/test_persistence.py::test_D9_corruption_explicit_error_or_no_data_loss[real-drop_table]
+ERROR tests/deep/test_persistence.py::test_D9_corruption_explicit_error_or_no_data_loss[real-invalid_stock]
+ERROR tests/deep/test_persistence.py::test_D9_corruption_explicit_error_or_no_data_loss[real-bad_file]
+ERROR tests/deep/test_persistence.py::test_D9_corruption_explicit_error_or_no_data_loss[real-readonly]
+ERROR tests/deep/test_scenarios.py::test_S1_replace_unpaid[real] - NotImpleme...
+ERROR tests/deep/test_scenarios.py::test_S2_paid_blocks_new[real] - NotImplem...
+ERROR tests/deep/test_scenarios.py::test_S3_forced_payment_between_check_and_close[real]
+ERROR tests/deep/test_scenarios.py::test_S4_cancel_concurrently[real] - NotIm...
+ERROR tests/deep/test_scenarios.py::test_S5_create_concurrently[real] - NotIm...
+ERROR tests/deep/test_scenarios.py::test_S6_S7_terminal_operations[real-COMPLETED]
+ERROR tests/deep/test_scenarios.py::test_S6_S7_terminal_operations[real-CANCELLED]
+ERROR tests/deep/test_scenarios.py::test_S6_S7_terminal_operations[real-EXPIRED]
+ERROR tests/deep/test_scenarios.py::test_S6_S7_terminal_operations[real-REFUNDED]
+ERROR tests/deep/test_scenarios.py::test_S7_blank_refund_operator[real] - Not...
+ERROR tests/deep/test_scenarios.py::test_S8_stock_lost_after_payment[real] - ...
+ERROR tests/deep/test_scenarios.py::test_S9_restart_machine[real] - NotImplem...
+ERROR tests/deep/test_scenarios.py::test_S10_faults[real-CUP_JAM] - NotImplem...
+ERROR tests/deep/test_scenarios.py::test_S10_faults[real-OUT_OF_CUPS] - NotIm...
+ERROR tests/deep/test_scenarios.py::test_S10_faults[real-WATER_TEMP_LOW] - No...
+ERROR tests/deep/test_scenarios.py::test_S10_faults[real-PUMP_ERROR] - NotImp...
+ERROR tests/deep/test_scenarios.py::test_S11_offline_queries_cancel_refund[real]
+ERROR tests/deep/test_scenarios.py::test_T1_exact_timeout[real] - NotImplemen...
+ERROR tests/deep/test_scenarios.py::test_T2_late_mock_payment_rejected[real]
+ERROR tests/deep/test_scenarios.py::test_T3_no_poll_then_new_order[real] - No...
+ERROR tests/deep/test_scenarios.py::test_D5_atomic_consumption[real-delta0]
+ERROR tests/deep/test_scenarios.py::test_D5_atomic_consumption[real-delta1]
+ERROR tests/deep/test_scenarios.py::test_D6_D7_single_debit_and_stats[real]
+ERROR tests/deep/test_scenarios.py::test_D4_restock_capacity_race[real] - Not...
+ERROR tests/deep/test_scenarios.py::test_D4_consume_negative_does_not_increase_inventory[real]
+ERROR tests/deep/test_scenarios.py::test_B4_low_milk[real] - NotImplementedError
+ERROR tests/deep/test_scenarios.py::test_machine_clear_returns_fresh_busy_state[real]
+ERROR tests/deep/test_scenarios.py::test_T2_success_during_expiry_close[real]
+18 failed, 102 passed, 25 skipped, 124 errors in 3.61s

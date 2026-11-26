@@ -1,0 +1,1 @@
+{"results":[{"id":"T4-delayed-create-response","status":"不通过","detail":"Error: {\"displayed\":120,\"remaining_server_seconds\":117}"},{"id":"F8-service-restart","status":"不通过","detail":"Error: 网络异常，正在重试…（没有订单 M001-1795684632620-2） 提示：手机扫码需要用 python run.py --lan 启动，并和电脑连同一个 Wi-Fi。"}],"errors":[]}

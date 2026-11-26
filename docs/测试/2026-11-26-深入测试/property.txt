@@ -1,0 +1,21 @@
+FF..                                                                     [100%]
+================================== FAILURES ===================================
+___________________ test_2000_sequences_50_steps[reference] ___________________
+tests\property\test_stateful.py:94: in test_2000_sequences_50_steps
+    assert not report['violations'],report['examples']
+E   AssertionError: {'I6': {'trace': [['restock', 191728], ['create', 186777], ['close', 105197], ['close', 193458], ['close', 124532], ['... ['restart', 24558], ['clear', 168120], ['query', 164515], ['pay', 176540], ...], 'detail': 'closed order with money'}}
+E   assert not {'I6': 2204, 'I2': 738, 'I3': 230}
+_____________________ test_2000_sequences_50_steps[real] ______________________
+tests\property\test_stateful.py:94: in test_2000_sequences_50_steps
+    assert not report['violations'],report['examples']
+E   AssertionError: {'I6': {'trace': [['restock', 191728], ['create', 186777], ['close', 105197], ['close', 193458], ['close', 124532], ['...', 'online': True, 'busy': False, 'faults': []}, {'machine_id': 'M001', 'online': True, 'busy': True, 'faults': []}]"}}
+E   assert not {'I6': 2204, 'I2': 738, 'I3': 230, 'differential-return': 44}
+================= 各负责人进度（real = 你的正式实现；reference = 参考实现，应全绿） ==================
+负责人            对象         通过  未实现  失败  跳过  合计
+性质测试          real            1       0     1     0     2
+性质测试          reference       1       0     1     0     2
+注意：参考实现有失败，说明测试或参考实现有问题，请联系 D 和 A。
+=========================== short test summary info ===========================
+FAILED tests/property/test_stateful.py::test_2000_sequences_50_steps[reference]
+FAILED tests/property/test_stateful.py::test_2000_sequences_50_steps[real] - ...
+2 failed, 2 passed in 118.57s (0:01:58)

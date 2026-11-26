@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="8" skipped="0" tests="40" time="1.800" timestamp="2026-11-26T17:15:57.342097+08:00" hostname="LAPTOP-TU9EDRC7"><testcase classname="tests.deep.test_alipay_extra" name="test_query_known_states[reference-WAIT_BUYER_PAY-WAITING]" time="0.030" /><testcase classname="tests.deep.test_alipay_extra" name="test_query_known_states[reference-TRADE_SUCCESS-SUCCESS]" time="0.030" /><testcase classname="tests.deep.test_alipay_extra" name="test_query_known_states[reference-TRADE_FINISHED-SUCCESS]" time="0.029" /><testcase classname="tests.deep.test_alipay_extra" name="test_query_known_states[reference-TRADE_CLOSED-CLOSED]" time="0.029" /><testcase classname="tests.deep.test_alipay_extra" name="test_query_known_states[real-WAIT_BUYER_PAY-WAITING]" time="0.029" /><testcase classname="tests.deep.test_alipay_extra" name="test_query_known_states[real-TRADE_SUCCESS-SUCCESS]" time="0.029" /><testcase classname="tests.deep.test_alipay_extra" name="test_query_known_states[real-TRADE_FINISHED-SUCCESS]" time="0.029" /><testcase classname="tests.deep.test_alipay_extra" name="test_query_known_states[real-TRADE_CLOSED-CLOSED]" time="0.029" /><testcase classname="tests.deep.test_alipay_extra" name="test_query_unknown_or_missing_state_not_waiting[reference-UNKNOWN]" time="0.029"><failure message="Failed: DID NOT RAISE DrinkError">tests\deep\test_alipay_extra.py:29: in test_query_unknown_or_missing_state_not_waiting
+    with pytest.raises(DrinkError) as e:p.query('O')
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE DrinkError</failure></testcase><testcase classname="tests.deep.test_alipay_extra" name="test_query_unknown_or_missing_state_not_waiting[reference-None]" time="0.028"><failure message="Failed: DID NOT RAISE DrinkError">tests\deep\test_alipay_extra.py:29: in test_query_unknown_or_missing_state_not_waiting
+    with pytest.raises(DrinkError) as e:p.query('O')
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE DrinkError</failure></testcase><testcase classname="tests.deep.test_alipay_extra" name="test_query_unknown_or_missing_state_not_waiting[real-UNKNOWN]" time="0.030"><failure message="Failed: DID NOT RAISE DrinkError">tests\deep\test_alipay_extra.py:29: in test_query_unknown_or_missing_state_not_waiting
+    with pytest.raises(DrinkError) as e:p.query('O')
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE DrinkError</failure></testcase><testcase classname="tests.deep.test_alipay_extra" name="test_query_unknown_or_missing_state_not_waiting[real-None]" time="0.029"><failure message="Failed: DID NOT RAISE DrinkError">tests\deep\test_alipay_extra.py:29: in test_query_unknown_or_missing_state_not_waiting
+    with pytest.raises(DrinkError) as e:p.query('O')
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE DrinkError</failure></testcase><testcase classname="tests.deep.test_alipay_extra" name="test_malformed_gateway_is_payment_error[reference-not json-query]" time="0.028" /><testcase classname="tests.deep.test_alipay_extra" name="test_malformed_gateway_is_payment_error[reference-not json-close]" time="0.029" /><testcase classname="tests.deep.test_alipay_extra" name="test_malformed_gateway_is_payment_error[reference-{&quot;alipay_trade_METHOD_response&quot;:-query]" time="0.028"><failure message="IndexError: string index out of range">tests\deep\test_alipay_extra.py:36: in test_malformed_gateway_is_payment_error
+    with pytest.raises(DrinkError) as e:getattr(p,method)('O')
+                                        ^^^^^^^^^^^^^^^^^^^^^^
+drink\sales\payment_alipay.py:179: in query
+    body = self._call("alipay.trade.query", {"out_trade_no": order_id})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\sales\payment_alipay.py:146: in _call
+    while text[start] in " \t\r\n":
+          ^^^^^^^^^^^
+E   IndexError: string index out of range</failure></testcase><testcase classname="tests.deep.test_alipay_extra" name="test_malformed_gateway_is_payment_error[reference-{&quot;alipay_trade_METHOD_response&quot;:-close]" time="0.029"><failure message="IndexError: string index out of range">tests\deep\test_alipay_extra.py:36: in test_malformed_gateway_is_payment_error
+    with pytest.raises(DrinkError) as e:getattr(p,method)('O')
+                                        ^^^^^^^^^^^^^^^^^^^^^^
+drink\sales\payment_alipay.py:194: in close
+    body = self._call("alipay.trade.close", {"out_trade_no": order_id})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\sales\payment_alipay.py:146: in _call
+    while text[start] in " \t\r\n":
+          ^^^^^^^^^^^
+E   IndexError: string index out of range</failure></testcase><testcase classname="tests.deep.test_alipay_extra" name="test_malformed_gateway_is_payment_error[real-not json-query]" time="0.029" /><testcase classname="tests.deep.test_alipay_extra" name="test_malformed_gateway_is_payment_error[real-not json-close]" time="0.028" /><testcase classname="tests.deep.test_alipay_extra" name="test_malformed_gateway_is_payment_error[real-{&quot;alipay_trade_METHOD_response&quot;:-query]" time="0.028"><failure message="IndexError: string index out of range">tests\deep\test_alipay_extra.py:36: in test_malformed_gateway_is_payment_error
+    with pytest.raises(DrinkError) as e:getattr(p,method)('O')
+                                        ^^^^^^^^^^^^^^^^^^^^^^
+drink\sales\payment_alipay.py:179: in query
+    body = self._call("alipay.trade.query", {"out_trade_no": order_id})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\sales\payment_alipay.py:146: in _call
+    while text[start] in " \t\r\n":
+          ^^^^^^^^^^^
+E   IndexError: string index out of range</failure></testcase><testcase classname="tests.deep.test_alipay_extra" name="test_malformed_gateway_is_payment_error[real-{&quot;alipay_trade_METHOD_response&quot;:-close]" time="0.029"><failure message="IndexError: string index out of range">tests\deep\test_alipay_extra.py:36: in test_malformed_gateway_is_payment_error
+    with pytest.raises(DrinkError) as e:getattr(p,method)('O')
+                                        ^^^^^^^^^^^^^^^^^^^^^^
+drink\sales\payment_alipay.py:194: in close
+    body = self._call("alipay.trade.close", {"out_trade_no": order_id})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\sales\payment_alipay.py:146: in _call
+    while text[start] in " \t\r\n":
+          ^^^^^^^^^^^
+E   IndexError: string index out of range</failure></testcase><testcase classname="tests.deep.test_alipay_extra" name="test_gateway_timeout[reference-query]" time="0.029" /><testcase classname="tests.deep.test_alipay_extra" name="test_gateway_timeout[reference-close]" time="0.030" /><testcase classname="tests.deep.test_alipay_extra" name="test_gateway_timeout[real-query]" time="0.029" /><testcase classname="tests.deep.test_alipay_extra" name="test_gateway_timeout[real-close]" time="0.029" /><testcase classname="tests.deep.test_alipay_extra" name="test_trade_not_exist[reference-query]" time="0.030" /><testcase classname="tests.deep.test_alipay_extra" name="test_trade_not_exist[reference-close]" time="0.029" /><testcase classname="tests.deep.test_alipay_extra" name="test_trade_not_exist[real-query]" time="0.029" /><testcase classname="tests.deep.test_alipay_extra" name="test_trade_not_exist[real-close]" time="0.029" /><testcase classname="tests.deep.test_alipay_extra" name="test_close_gateway_states[reference-WAIT_BUYER_PAY]" time="0.031" /><testcase classname="tests.deep.test_alipay_extra" name="test_close_gateway_states[reference-TRADE_SUCCESS]" time="0.030" /><testcase classname="tests.deep.test_alipay_extra" name="test_close_gateway_states[reference-TRADE_FINISHED]" time="0.031" /><testcase classname="tests.deep.test_alipay_extra" name="test_close_gateway_states[reference-TRADE_CLOSED]" time="0.030" /><testcase classname="tests.deep.test_alipay_extra" name="test_close_gateway_states[reference-UNKNOWN]" time="0.030" /><testcase classname="tests.deep.test_alipay_extra" name="test_close_gateway_states[real-WAIT_BUYER_PAY]" time="0.030" /><testcase classname="tests.deep.test_alipay_extra" name="test_close_gateway_states[real-TRADE_SUCCESS]" time="0.032" /><testcase classname="tests.deep.test_alipay_extra" name="test_close_gateway_states[real-TRADE_FINISHED]" time="0.031" /><testcase classname="tests.deep.test_alipay_extra" name="test_close_gateway_states[real-TRADE_CLOSED]" time="0.030" /><testcase classname="tests.deep.test_alipay_extra" name="test_close_gateway_states[real-UNKNOWN]" time="0.030" /><testcase classname="tests.deep.test_alipay_extra" name="test_local_refund_then_query[reference]" time="0.032" /><testcase classname="tests.deep.test_alipay_extra" name="test_local_refund_then_query[real]" time="0.032" /></testsuite></testsuites>

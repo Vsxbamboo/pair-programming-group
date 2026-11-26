@@ -1,0 +1,25 @@
+..FF                                                                     [100%]
+================================== FAILURES ===================================
+_____________________ test_shrink_duplicate_id[reference] _____________________
+tests\property\test_minimized.py:30: in test_shrink_duplicate_id
+    assert not collision(shortest),shortest
+E   AssertionError: ['new', 'restart', 'new']
+E   assert not True
+E    +  where True = <function test_shrink_duplicate_id.<locals>.collision at 0x0000022e85ee1f80>(['new', 'restart', 'new'])
+_______________________ test_shrink_duplicate_id[real] ________________________
+tests\property\test_minimized.py:30: in test_shrink_duplicate_id
+    assert not collision(shortest),shortest
+E   AssertionError: ['new', 'restart', 'new']
+E   assert not True
+E    +  where True = <function test_shrink_duplicate_id.<locals>.collision at 0x0000022e8604bc40>(['new', 'restart', 'new'])
+================= 各负责人进度（real = 你的正式实现；reference = 参考实现，应全绿） ==================
+负责人            对象         通过  未实现  失败  跳过  合计
+性质反例          real            0       0     1     0     1
+性质反例          reference       0       0     1     0     1
+深入测试          real            1       0     0     0     1  √ 完成
+深入测试          reference       1       0     0     0     1  √ 完成
+注意：参考实现有失败，说明测试或参考实现有问题，请联系 D 和 A。
+=========================== short test summary info ===========================
+FAILED tests/property/test_minimized.py::test_shrink_duplicate_id[reference]
+FAILED tests/property/test_minimized.py::test_shrink_duplicate_id[real] - Ass...
+2 failed, 2 passed, 56 deselected in 0.83s

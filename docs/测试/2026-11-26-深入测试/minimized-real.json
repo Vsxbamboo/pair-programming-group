@@ -1,0 +1,8 @@
+{
+  "counterexample": [
+    "new",
+    "restart",
+    "new"
+  ],
+  "note": "Hypothesis find shrunk result; clock held constant across simulated restart"
+}

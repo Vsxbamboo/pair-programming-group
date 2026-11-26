@@ -34,7 +34,8 @@ def system(request, impl, clock, tmp_path):
     component = getattr(request.module, "COMPONENT", None)
     real = {component} if impl == "real" and component else set()
     if impl == "real" and getattr(request.module, "ALL_REAL", False):
-        real = set(OWNERS)
+        selected = request.config.getoption('--deep-real')
+        real = set(OWNERS) if selected == 'all' else set(filter(None, selected.split(',')))
     return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
 
 
@@ -52,8 +53,21 @@ def _owner_of(item) -> str:
     return OWNERS.get(component, "未分配")
 
 
-def pytest_collection_modifyitems(items):
+def pytest_addoption(parser):
+    parser.addoption('--deep-real', default='all', help='ALL_REAL tests: all or component CSV')
+
+
+def pytest_configure(config):
+    config.addinivalue_line('markers', 'slow: deep tests; explicitly run with -m slow')
+    config.addinivalue_line('markers', 'security: excluded by user scope on 2026-11-26')
+
+
+def pytest_collection_modifyitems(config, items):
     for item in items:
+        if 'security' in item.keywords:
+            item.add_marker(pytest.mark.skip(reason='用户要求本轮不开展安全专项测试'))
+        if 'slow' in item.keywords and 'slow' not in config.option.markexpr:
+            item.add_marker(pytest.mark.skip(reason='耗时测试：使用 -m slow 显式运行'))
         params = getattr(item, "callspec", None)
         impl = params.params.get("impl", "real") if params else "real"
         _meta[item.nodeid] = (_owner_of(item), impl)

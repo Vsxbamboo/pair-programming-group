@@ -1,0 +1,469 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="19" failures="48" skipped="2" tests="240" time="2.203" timestamp="2026-11-26T17:16:24.750183+08:00" hostname="LAPTOP-TU9EDRC7"><testcase classname="" name="tests.contract.test_alipay" time="0.000"><skipped message="collection skipped">('C:\\E\\projects\\pair-programming-group\\tests\\contract\\test_alipay.py', 12, "Skipped: could not import 'cryptography': No module named 'cryptography'")</skipped></testcase><testcase classname="tests.api.test_api.TestCustomer" name="test_pages" time="0.126" /><testcase classname="tests.api.test_api.TestCustomer" name="test_menu" time="0.011" /><testcase classname="tests.api.test_api.TestCustomer" name="test_recommendations" time="0.010" /><testcase classname="tests.api.test_api.TestCustomer" name="test_quote" time="0.024" /><testcase classname="tests.api.test_api.TestCustomer" name="test_quote_defaults" time="0.010" /><testcase classname="tests.api.test_api.TestCustomer" name="test_full_order_flow" time="0.011" /><testcase classname="tests.api.test_api.TestCustomer" name="test_cancel" time="0.010" /><testcase classname="tests.api.test_api.TestCustomer" name="test_config" time="0.019" /><testcase classname="tests.api.test_api.TestCustomer" name="test_config_public_url" time="0.011" /><testcase classname="tests.api.test_api.TestCustomer" name="test_qr_svg" time="0.028" /><testcase classname="tests.api.test_api.TestCustomer" name="test_demo_cashier_page" time="0.015" /><testcase classname="tests.api.test_api.TestCustomer" name="test_machine" time="0.009" /><testcase classname="tests.api.test_api.TestErrors" name="test_create_order_errors[None-400-INVALID_ARGUMENT]" time="0.012" /><testcase classname="tests.api.test_api.TestErrors" name="test_create_order_errors[payload1-400-INVALID_ARGUMENT]" time="0.010" /><testcase classname="tests.api.test_api.TestErrors" name="test_create_order_errors[payload2-400-INVALID_ARGUMENT]" time="0.010" /><testcase classname="tests.api.test_api.TestErrors" name="test_create_order_errors[payload3-400-INVALID_ARGUMENT]" time="0.011" /><testcase classname="tests.api.test_api.TestErrors" name="test_create_order_errors[payload4-400-INVALID_RECIPE]" time="0.009" /><testcase classname="tests.api.test_api.TestErrors" name="test_create_order_errors[payload5-409-OUT_OF_STOCK]" time="0.009" /><testcase classname="tests.api.test_api.TestErrors" name="test_out_of_stock_details" time="0.010" /><testcase classname="tests.api.test_api.TestErrors" name="test_unknown_order" time="0.012" /><testcase classname="tests.api.test_api.TestErrors" name="test_unknown_url" time="0.010" /><testcase classname="tests.api.test_api.TestErrors" name="test_machine_down" time="0.009" /><testcase classname="tests.api.test_api.TestErrors" name="test_bad_query_param" time="0.011" /><testcase classname="tests.api.test_api.TestAdmin" name="test_stock" time="0.009" /><testcase classname="tests.api.test_api.TestAdmin" name="test_restock" time="0.010" /><testcase classname="tests.api.test_api.TestAdmin" name="test_restock_errors" time="0.010" /><testcase classname="tests.api.test_api.TestAdmin" name="test_failed_order_refund_and_clear_fault" time="0.011" /><testcase classname="tests.api.test_api.TestAdmin" name="test_bad_status_filter" time="0.010" /><testcase classname="tests.api.test_api.TestAdmin" name="test_stats" time="0.012" /><testcase classname="tests.api.test_api" name="test_demo_endpoints_can_be_disabled" time="0.008" /><testcase classname="tests.contract.test_ingredient.TestMenu" name="test_structure[reference]" time="0.013" /><testcase classname="tests.contract.test_ingredient.TestMenu" name="test_structure[real]" time="0.002"><failure message="NotImplementedError">tests\contract\test_ingredient.py:25: in test_structure
+    menu = ing.get_menu()
+           ^^^^^^^^^^^^^^
+drink\sales\ingredient_service.py:22: in get_menu
+    raise NotImplementedError  # TODO(B)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NotImplementedError</failure></testcase><testcase classname="tests.contract.test_ingredient.TestMenu" name="test_initial_availability[reference]" time="0.003" /><testcase classname="tests.contract.test_ingredient.TestMenu" name="test_initial_availability[real]" time="0.002"><failure message="NotImplementedError">tests\contract\test_ingredient.py:35: in test_initial_availability
+    menu = ing.get_menu()
+           ^^^^^^^^^^^^^^
+drink\sales\ingredient_service.py:22: in get_menu
+    raise NotImplementedError  # TODO(B)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NotImplementedError</failure></testcase><testcase classname="tests.contract.test_ingredient.TestMenu" name="test_base_needs_a_large_cup[reference]" time="0.002" /><testcase classname="tests.contract.test_ingredient.TestMenu" name="test_base_needs_a_large_cup[real]" time="0.002"><failure message="NotImplementedError">tests\contract\test_ingredient.py:42: in test_base_needs_a_large_cup
+    bases = {e.item.id: e.available for e in ing.get_menu().bases}
+                                             ^^^^^^^^^^^^^^
+drink\sales\ingredient_service.py:22: in get_menu
+    raise NotImplementedError  # TODO(B)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NotImplementedError</failure></testcase><testcase classname="tests.contract.test_ingredient.TestMenu" name="test_no_cups_means_nothing_available[reference]" time="0.003" /><testcase classname="tests.contract.test_ingredient.TestMenu" name="test_no_cups_means_nothing_available[real]" time="0.002"><failure message="NotImplementedError">tests\contract\test_ingredient.py:47: in test_no_cups_means_nothing_available
+    assert not any(e.available for e in ing.get_menu().bases)
+                                        ^^^^^^^^^^^^^^
+drink\sales\ingredient_service.py:22: in get_menu
+    raise NotImplementedError  # TODO(B)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NotImplementedError</failure></testcase><testcase classname="tests.contract.test_ingredient.TestMenu" name="test_shared_material[reference]" time="0.002" /><testcase classname="tests.contract.test_ingredient.TestMenu" name="test_shared_material[real]" time="0.002"><failure message="NotImplementedError">tests\contract\test_ingredient.py:51: in test_shared_material
+    bases = {e.item.id: e.available for e in ing.get_menu().bases}
+                                             ^^^^^^^^^^^^^^
+drink\sales\ingredient_service.py:22: in get_menu
+    raise NotImplementedError  # TODO(B)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NotImplementedError</failure></testcase><testcase classname="tests.contract.test_ingredient.TestValidate" name="test_valid[reference]" time="0.003" /><testcase classname="tests.contract.test_ingredient.TestValidate" name="test_valid[real]" time="0.003"><failure message="NotImplementedError">tests\contract\test_ingredient.py:57: in test_valid
+    ing.validate(Recipe("milk_tea", ("pearl", "pudding", "coconut"), Size.L,
+drink\sales\ingredient_service.py:25: in validate
+    raise NotImplementedError  # TODO(B)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NotImplementedError</failure></testcase><testcase classname="tests.contract.test_ingredient.TestValidate" name="test_unknown_base[reference]" time="0.002" /><testcase classname="tests.contract.test_ingredient.TestValidate" name="test_unknown_base[real]" time="0.003"><failure message="NotImplementedError">tests\contract\test_ingredient.py:61: in test_unknown_base
+    invalid(ing, Recipe("cola"))
+tests\contract\test_ingredient.py:18: in invalid
+    ing.validate(recipe)
+drink\sales\ingredient_service.py:25: in validate
+    raise NotImplementedError  # TODO(B)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NotImplementedError</failure></testcase><testcase classname="tests.contract.test_ingredient.TestValidate" name="test_addon_as_base[reference]" time="0.008" /><testcase classname="tests.contract.test_ingredient.TestValidate" name="test_addon_as_base[real]" time="0.002"><failure message="NotImplementedError">tests\contract\test_ingredient.py:64: in test_addon_as_base
+    invalid(ing, Recipe("pearl"))
+tests\contract\test_ingredient.py:18: in invalid
+    ing.validate(recipe)
+drink\sales\ingredient_service.py:25: in validate
+    raise NotImplementedError  # TODO(B)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NotImplementedError</failure></testcase><testcase classname="tests.contract.test_ingredient.TestValidate" name="test_base_as_addon[reference]" time="0.002" /><testcase classname="tests.contract.test_ingredient.TestValidate" name="test_base_as_addon[real]" time="0.002"><failure message="NotImplementedError">tests\contract\test_ingredient.py:67: in test_base_as_addon
+    invalid(ing, Recipe("milk_tea", ("jasmine",)))
+tests\contract\test_ingredient.py:18: in invalid
+    ing.validate(recipe)
+drink\sales\ingredient_service.py:25: in validate
+    raise NotImplementedError  # TODO(B)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NotImplementedError</failure></testcase><testcase classname="tests.contract.test_ingredient.TestValidate" name="test_unknown_addon[reference]" time="0.002" /><testcase classname="tests.contract.test_ingredient.TestValidate" name="test_unknown_addon[real]" time="0.003"><failure message="NotImplementedError">tests\contract\test_ingredient.py:70: in test_unknown_addon
+    invalid(ing, Recipe("milk_tea", ("gold",)))
+tests\contract\test_ingredient.py:18: in invalid
+    ing.validate(recipe)
+drink\sales\ingredient_service.py:25: in validate
+    raise NotImplementedError  # TODO(B)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NotImplementedError</failure></testcase><testcase classname="tests.contract.test_ingredient.TestValidate" name="test_duplicate_addon[reference]" time="0.003" /><testcase classname="tests.contract.test_ingredient.TestValidate" name="test_duplicate_addon[real]" time="0.003"><failure message="NotImplementedError">tests\contract\test_ingredient.py:73: in test_duplicate_addon
+    invalid(ing, Recipe("milk_tea", ("pearl", "pearl")))
+tests\contract\test_ingredient.py:18: in invalid
+    ing.validate(recipe)
+drink\sales\ingredient_service.py:25: in validate
+    raise NotImplementedError  # TODO(B)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NotImplementedError</failure></testcase><testcase classname="tests.contract.test_ingredient.TestValidate" name="test_hot_lemon_soda[reference]" time="0.002" /><testcase classname="tests.contract.test_ingredient.TestValidate" name="test_hot_lemon_soda[real]" time="0.002"><failure message="NotImplementedError">tests\contract\test_ingredient.py:76: in test_hot_lemon_soda
+    invalid(ing, Recipe("lemon_soda", temperature=Temperature.HOT))
+tests\contract\test_ingredient.py:18: in invalid
+    ing.validate(recipe)
+drink\sales\ingredient_service.py:25: in validate
+    raise NotImplementedError  # TODO(B)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NotImplementedError</failure></testcase><testcase classname="tests.contract.test_ingredient.TestQuote" name="test_medium[reference]" time="0.002" /><testcase classname="tests.contract.test_ingredient.TestQuote" name="test_medium[real]" time="0.003"><failure message="NotImplementedError">tests\contract\test_ingredient.py:82: in test_medium
+    q = ing.quote(Recipe("milk_tea", ("pearl",)))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\sales\ingredient_service.py:28: in quote
+    raise NotImplementedError  # TODO(B)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NotImplementedError</failure></testcase><testcase classname="tests.contract.test_ingredient.TestQuote" name="test_large_keeps_addon_order[reference]" time="0.003" /><testcase classname="tests.contract.test_ingredient.TestQuote" name="test_large_keeps_addon_order[real]" time="0.002"><failure message="NotImplementedError">tests\contract\test_ingredient.py:87: in test_large_keeps_addon_order
+    q = ing.quote(Recipe("jasmine", ("pudding", "pearl"), Size.L))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\sales\ingredient_service.py:28: in quote
+    raise NotImplementedError  # TODO(B)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NotImplementedError</failure></testcase><testcase classname="tests.contract.test_ingredient.TestQuote" name="test_invalid[reference]" time="0.002" /><testcase classname="tests.contract.test_ingredient.TestQuote" name="test_invalid[real]" time="0.002"><failure message="NotImplementedError">tests\contract\test_ingredient.py:93: in test_invalid
+    ing.quote(Recipe("cola"))
+drink\sales\ingredient_service.py:28: in quote
+    raise NotImplementedError  # TODO(B)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NotImplementedError</failure></testcase><testcase classname="tests.contract.test_ingredient.TestConsumption" name="test_medium_iced_half[reference]" time="0.002" /><testcase classname="tests.contract.test_ingredient.TestConsumption" name="test_medium_iced_half[real]" time="0.002"><failure message="NotImplementedError">tests\contract\test_ingredient.py:99: in test_medium_iced_half
+    assert ing.consumption_of(Recipe("milk_tea", ("pearl",))) == {
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\sales\ingredient_service.py:31: in consumption_of
+    raise NotImplementedError  # TODO(B)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NotImplementedError</failure></testcase><testcase classname="tests.contract.test_ingredient.TestConsumption" name="test_large_hot_full[reference]" time="0.002" /><testcase classname="tests.contract.test_ingredient.TestConsumption" name="test_large_hot_full[real]" time="0.003"><failure message="NotImplementedError">tests\contract\test_ingredient.py:103: in test_large_hot_full
+    assert ing.consumption_of(Recipe("jasmine", ("pudding",), Size.L, Temperature.HOT,
+drink\sales\ingredient_service.py:31: in consumption_of
+    raise NotImplementedError  # TODO(B)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NotImplementedError</failure></testcase><testcase classname="tests.contract.test_ingredient.TestConsumption" name="test_large_light_iced_rounding[reference]" time="0.002" /><testcase classname="tests.contract.test_ingredient.TestConsumption" name="test_large_light_iced_rounding[real]" time="0.002"><failure message="NotImplementedError">tests\contract\test_ingredient.py:108: in test_large_light_iced_rounding
+    c = ing.consumption_of(Recipe("latte", (), Size.L, Temperature.ICED, Sugar.LIGHT))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\sales\ingredient_service.py:31: in consumption_of
+    raise NotImplementedError  # TODO(B)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NotImplementedError</failure></testcase><testcase classname="tests.contract.test_ingredient.TestConsumption" name="test_zero_amounts_omitted[reference]" time="0.002" /><testcase classname="tests.contract.test_ingredient.TestConsumption" name="test_zero_amounts_omitted[real]" time="0.003"><failure message="NotImplementedError">tests\contract\test_ingredient.py:112: in test_zero_amounts_omitted
+    c = ing.consumption_of(Recipe("lemon_soda", (), Size.M, Temperature.NORMAL, Sugar.NONE))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\sales\ingredient_service.py:31: in consumption_of
+    raise NotImplementedError  # TODO(B)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NotImplementedError</failure></testcase><testcase classname="tests.contract.test_ingredient.TestRecommend" name="test_presets_when_no_sales[reference]" time="0.002" /><testcase classname="tests.contract.test_ingredient.TestRecommend" name="test_presets_when_no_sales[real]" time="0.002"><failure message="NotImplementedError">tests\contract\test_ingredient.py:118: in test_presets_when_no_sales
+    assert ing.recommend() == list(seed.PRESET_RECOMMENDATIONS)
+           ^^^^^^^^^^^^^^^
+drink\sales\ingredient_service.py:34: in recommend
+    raise NotImplementedError  # TODO(B)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NotImplementedError</failure></testcase><testcase classname="tests.contract.test_ingredient.TestRecommend" name="test_best_sellers_first_and_deduplicated[reference]" time="0.002" /><testcase classname="tests.contract.test_ingredient.TestRecommend" name="test_best_sellers_first_and_deduplicated[real]" time="0.002"><failure message="NotImplementedError">tests\contract\test_ingredient.py:125: in test_best_sellers_first_and_deduplicated
+    recs = ing.recommend(limit=3)
+           ^^^^^^^^^^^^^^^^^^^^^^
+drink\sales\ingredient_service.py:34: in recommend
+    raise NotImplementedError  # TODO(B)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NotImplementedError</failure></testcase><testcase classname="tests.contract.test_ingredient.TestRecommend" name="test_skips_unavailable[reference]" time="0.002" /><testcase classname="tests.contract.test_ingredient.TestRecommend" name="test_skips_unavailable[real]" time="0.002"><failure message="NotImplementedError">tests\contract\test_ingredient.py:131: in test_skips_unavailable
+    recs = ing.recommend()
+           ^^^^^^^^^^^^^^^
+drink\sales\ingredient_service.py:34: in recommend
+    raise NotImplementedError  # TODO(B)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NotImplementedError</failure></testcase><testcase classname="tests.contract.test_inventory" name="test_list_stock_matches_repository[reference]" time="0.002" /><testcase classname="tests.contract.test_inventory" name="test_list_stock_matches_repository[real]" time="0.002" /><testcase classname="tests.contract.test_inventory.TestCheck" name="test_enough[reference]" time="0.002" /><testcase classname="tests.contract.test_inventory.TestCheck" name="test_enough[real]" time="0.002" /><testcase classname="tests.contract.test_inventory.TestCheck" name="test_exactly_enough[reference]" time="0.002" /><testcase classname="tests.contract.test_inventory.TestCheck" name="test_exactly_enough[real]" time="0.003" /><testcase classname="tests.contract.test_inventory.TestCheck" name="test_missing_sorted[reference]" time="0.003" /><testcase classname="tests.contract.test_inventory.TestCheck" name="test_missing_sorted[real]" time="0.002" /><testcase classname="tests.contract.test_inventory.TestCheck" name="test_unknown_material_counts_as_missing[reference]" time="0.002" /><testcase classname="tests.contract.test_inventory.TestCheck" name="test_unknown_material_counts_as_missing[real]" time="0.008" /><testcase classname="tests.contract.test_inventory.TestConsume" name="test_deducts[reference]" time="0.002" /><testcase classname="tests.contract.test_inventory.TestConsume" name="test_deducts[real]" time="0.002" /><testcase classname="tests.contract.test_inventory.TestConsume" name="test_all_or_nothing[reference]" time="0.002" /><testcase classname="tests.contract.test_inventory.TestConsume" name="test_all_or_nothing[real]" time="0.002" /><testcase classname="tests.contract.test_inventory.TestRestock" name="test_restock_adds_and_records[reference]" time="0.002" /><testcase classname="tests.contract.test_inventory.TestRestock" name="test_restock_adds_and_records[real]" time="0.002" /><testcase classname="tests.contract.test_inventory.TestRestock" name="test_fill_to_capacity_exactly[reference]" time="0.002" /><testcase classname="tests.contract.test_inventory.TestRestock" name="test_fill_to_capacity_exactly[real]" time="0.002" /><testcase classname="tests.contract.test_inventory.TestRestock" name="test_quantity_must_be_positive_int[reference-0]" time="0.002" /><testcase classname="tests.contract.test_inventory.TestRestock" name="test_quantity_must_be_positive_int[reference--5]" time="0.002" /><testcase classname="tests.contract.test_inventory.TestRestock" name="test_quantity_must_be_positive_int[reference-1.5]" time="0.002" /><testcase classname="tests.contract.test_inventory.TestRestock" name="test_quantity_must_be_positive_int[reference-10]" time="0.002" /><testcase classname="tests.contract.test_inventory.TestRestock" name="test_quantity_must_be_positive_int[reference-True]" time="0.002" /><testcase classname="tests.contract.test_inventory.TestRestock" name="test_quantity_must_be_positive_int[real-0]" time="0.002" /><testcase classname="tests.contract.test_inventory.TestRestock" name="test_quantity_must_be_positive_int[real--5]" time="0.002" /><testcase classname="tests.contract.test_inventory.TestRestock" name="test_quantity_must_be_positive_int[real-1.5]" time="0.003" /><testcase classname="tests.contract.test_inventory.TestRestock" name="test_quantity_must_be_positive_int[real-10]" time="0.002" /><testcase classname="tests.contract.test_inventory.TestRestock" name="test_quantity_must_be_positive_int[real-True]" time="0.002" /><testcase classname="tests.contract.test_inventory.TestRestock" name="test_operator_required[reference]" time="0.002" /><testcase classname="tests.contract.test_inventory.TestRestock" name="test_operator_required[real]" time="0.002" /><testcase classname="tests.contract.test_inventory.TestRestock" name="test_over_capacity[reference]" time="0.002" /><testcase classname="tests.contract.test_inventory.TestRestock" name="test_over_capacity[real]" time="0.002" /><testcase classname="tests.contract.test_inventory.TestRestock" name="test_unknown_material[reference]" time="0.002" /><testcase classname="tests.contract.test_inventory.TestRestock" name="test_unknown_material[real]" time="0.002" /><testcase classname="tests.contract.test_inventory.TestRestock" name="test_list_newest_first_with_limit[reference]" time="0.002" /><testcase classname="tests.contract.test_inventory.TestRestock" name="test_list_newest_first_with_limit[real]" time="0.003" /><testcase classname="tests.contract.test_machine" name="test_initial_status[reference]" time="0.002" /><testcase classname="tests.contract.test_machine" name="test_initial_status[real]" time="0.003" /><testcase classname="tests.contract.test_machine" name="test_job_runs_to_done[reference]" time="0.002" /><testcase classname="tests.contract.test_machine" name="test_job_runs_to_done[real]" time="0.002" /><testcase classname="tests.contract.test_machine" name="test_not_done_one_ms_early[reference]" time="0.002" /><testcase classname="tests.contract.test_machine" name="test_not_done_one_ms_early[real]" time="0.002" /><testcase classname="tests.contract.test_machine" name="test_progress_never_decreases[reference]" time="0.002" /><testcase classname="tests.contract.test_machine" name="test_progress_never_decreases[real]" time="0.002" /><testcase classname="tests.contract.test_machine" name="test_busy_rejects_second_job_but_same_id_is_idempotent[reference]" time="0.003" /><testcase classname="tests.contract.test_machine" name="test_busy_rejects_second_job_but_same_id_is_idempotent[real]" time="0.003" /><testcase classname="tests.contract.test_machine" name="test_unknown_job[reference]" time="0.002" /><testcase classname="tests.contract.test_machine" name="test_unknown_job[real]" time="0.002" /><testcase classname="tests.contract.test_machine" name="test_fault_during_job[reference]" time="0.002" /><testcase classname="tests.contract.test_machine" name="test_fault_during_job[real]" time="0.002" /><testcase classname="tests.contract.test_machine" name="test_clear_faults[reference]" time="0.002" /><testcase classname="tests.contract.test_machine" name="test_clear_faults[real]" time="0.002" /><testcase classname="tests.contract.test_machine" name="test_fault_when_idle_takes_machine_offline[reference]" time="0.002" /><testcase classname="tests.contract.test_machine" name="test_fault_when_idle_takes_machine_offline[real]" time="0.002" /><testcase classname="tests.contract.test_order.TestCreate" name="test_awaiting_payment[reference]" time="0.002" /><testcase classname="tests.contract.test_order.TestCreate" name="test_awaiting_payment[real]" time="0.003"><failure message="NotImplementedError">tests\contract\test_order.py:40: in test_awaiting_payment
+    o = svc.create_order(TEA)
+        ^^^^^^^^^^^^^^^^^^^^^
+drink\sales\order_service.py:29: in create_order
+    raise NotImplementedError  # TODO(B)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NotImplementedError</failure></testcase><testcase classname="tests.contract.test_order.TestCreate" name="test_ids_are_unique[reference]" time="0.002" /><testcase classname="tests.contract.test_order.TestCreate" name="test_ids_are_unique[real]" time="0.002"><failure message="NotImplementedError">tests\contract\test_order.py:53: in test_ids_are_unique
+    ids = {svc.create_order(TEA).order_id for _ in range(5)}
+           ^^^^^^^^^^^^^^^^^^^^^
+drink\sales\order_service.py:29: in create_order
+    raise NotImplementedError  # TODO(B)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NotImplementedError</failure></testcase><testcase classname="tests.contract.test_order.TestCreate" name="test_does_not_touch_stock[reference]" time="0.002" /><testcase classname="tests.contract.test_order.TestCreate" name="test_does_not_touch_stock[real]" time="0.002"><failure message="NotImplementedError">tests\contract\test_order.py:58: in test_does_not_touch_stock
+    svc.create_order(TEA)
+drink\sales\order_service.py:29: in create_order
+    raise NotImplementedError  # TODO(B)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NotImplementedError</failure></testcase><testcase classname="tests.contract.test_order.TestCreate" name="test_invalid_recipe[reference]" time="0.003" /><testcase classname="tests.contract.test_order.TestCreate" name="test_invalid_recipe[real]" time="0.002"><failure message="NotImplementedError">tests\contract\test_order.py:62: in test_invalid_recipe
+    assert err(svc.create_order, Recipe("cola")).code == ErrorCode.INVALID_RECIPE
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\contract\test_order.py:23: in err
+    fn(*args)
+drink\sales\order_service.py:29: in create_order
+    raise NotImplementedError  # TODO(B)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NotImplementedError</failure></testcase><testcase classname="tests.contract.test_order.TestCreate" name="test_out_of_stock[reference]" time="0.002" /><testcase classname="tests.contract.test_order.TestCreate" name="test_out_of_stock[real]" time="0.002"><failure message="NotImplementedError">tests\contract\test_order.py:66: in test_out_of_stock
+    e = err(svc.create_order, Recipe("milk_tea", ("coconut",)))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\contract\test_order.py:23: in err
+    fn(*args)
+drink\sales\order_service.py:29: in create_order
+    raise NotImplementedError  # TODO(B)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NotImplementedError</failure></testcase><testcase classname="tests.contract.test_order.TestCreate" name="test_machine_fault[reference]" time="0.003" /><testcase classname="tests.contract.test_order.TestCreate" name="test_machine_fault[real]" time="0.002"><failure message="NotImplementedError">tests\contract\test_order.py:73: in test_machine_fault
+    assert err(svc.create_order, TEA).code == ErrorCode.MACHINE_UNAVAILABLE
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\contract\test_order.py:23: in err
+    fn(*args)
+drink\sales\order_service.py:29: in create_order
+    raise NotImplementedError  # TODO(B)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NotImplementedError</failure></testcase><testcase classname="tests.contract.test_order.TestCreate" name="test_new_customer_replaces_unpaid_order[reference]" time="0.002" /><testcase classname="tests.contract.test_order.TestCreate" name="test_new_customer_replaces_unpaid_order[real]" time="0.002"><failure message="NotImplementedError">tests\contract\test_order.py:76: in test_new_customer_replaces_unpaid_order
+    first = svc.create_order(TEA)
+            ^^^^^^^^^^^^^^^^^^^^^
+drink\sales\order_service.py:29: in create_order
+    raise NotImplementedError  # TODO(B)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NotImplementedError</failure></testcase><testcase classname="tests.contract.test_order.TestCreate" name="test_cannot_order_while_making[reference]" time="0.002" /><testcase classname="tests.contract.test_order.TestCreate" name="test_cannot_order_while_making[real]" time="0.002"><failure message="NotImplementedError">tests\contract\test_order.py:83: in test_cannot_order_while_making
+    paid_and_making(system, svc)
+tests\contract\test_order.py:32: in paid_and_making
+    o = svc.create_order(TEA)
+        ^^^^^^^^^^^^^^^^^^^^^
+drink\sales\order_service.py:29: in create_order
+    raise NotImplementedError  # TODO(B)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NotImplementedError</failure></testcase><testcase classname="tests.contract.test_order.TestCreate" name="test_can_order_after_previous_cup_done[reference]" time="0.003" /><testcase classname="tests.contract.test_order.TestCreate" name="test_can_order_after_previous_cup_done[real]" time="0.003"><failure message="NotImplementedError">tests\contract\test_order.py:87: in test_can_order_after_previous_cup_done
+    o = paid_and_making(system, svc)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\contract\test_order.py:32: in paid_and_making
+    o = svc.create_order(TEA)
+        ^^^^^^^^^^^^^^^^^^^^^
+drink\sales\order_service.py:29: in create_order
+    raise NotImplementedError  # TODO(B)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NotImplementedError</failure></testcase><testcase classname="tests.contract.test_order.TestLifecycle" name="test_unknown[reference]" time="0.002" /><testcase classname="tests.contract.test_order.TestLifecycle" name="test_unknown[real]" time="0.002"><failure message="NotImplementedError">tests\contract\test_order.py:95: in test_unknown
+    assert err(svc.get_order, "nope").code == ErrorCode.NOT_FOUND
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\contract\test_order.py:23: in err
+    fn(*args)
+drink\sales\order_service.py:32: in get_order
+    raise NotImplementedError  # TODO(B)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NotImplementedError</failure></testcase><testcase classname="tests.contract.test_order.TestLifecycle" name="test_waiting[reference]" time="0.003" /><testcase classname="tests.contract.test_order.TestLifecycle" name="test_waiting[real]" time="0.002"><failure message="NotImplementedError">tests\contract\test_order.py:98: in test_waiting
+    o = svc.create_order(TEA)
+        ^^^^^^^^^^^^^^^^^^^^^
+drink\sales\order_service.py:29: in create_order
+    raise NotImplementedError  # TODO(B)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NotImplementedError</failure></testcase><testcase classname="tests.contract.test_order.TestLifecycle" name="test_paid_starts_making_and_consumes_stock[reference]" time="0.002" /><testcase classname="tests.contract.test_order.TestLifecycle" name="test_paid_starts_making_and_consumes_stock[real]" time="0.002"><failure message="NotImplementedError">tests\contract\test_order.py:104: in test_paid_starts_making_and_consumes_stock
+    o = paid_and_making(system, svc)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\contract\test_order.py:32: in paid_and_making
+    o = svc.create_order(TEA)
+        ^^^^^^^^^^^^^^^^^^^^^
+drink\sales\order_service.py:29: in create_order
+    raise NotImplementedError  # TODO(B)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NotImplementedError</failure></testcase><testcase classname="tests.contract.test_order.TestLifecycle" name="test_completes[reference]" time="0.003" /><testcase classname="tests.contract.test_order.TestLifecycle" name="test_completes[real]" time="0.003"><failure message="NotImplementedError">tests\contract\test_order.py:111: in test_completes
+    o = paid_and_making(system, svc)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\contract\test_order.py:32: in paid_and_making
+    o = svc.create_order(TEA)
+        ^^^^^^^^^^^^^^^^^^^^^
+drink\sales\order_service.py:29: in create_order
+    raise NotImplementedError  # TODO(B)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NotImplementedError</failure></testcase><testcase classname="tests.contract.test_order.TestLifecycle" name="test_polling_after_completion_is_harmless[reference]" time="0.002" /><testcase classname="tests.contract.test_order.TestLifecycle" name="test_polling_after_completion_is_harmless[real]" time="0.002"><failure message="NotImplementedError">tests\contract\test_order.py:118: in test_polling_after_completion_is_harmless
+    o = paid_and_making(system, svc)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\contract\test_order.py:32: in paid_and_making
+    o = svc.create_order(TEA)
+        ^^^^^^^^^^^^^^^^^^^^^
+drink\sales\order_service.py:29: in create_order
+    raise NotImplementedError  # TODO(B)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NotImplementedError</failure></testcase><testcase classname="tests.contract.test_order.TestLifecycle" name="test_expires[reference]" time="0.002" /><testcase classname="tests.contract.test_order.TestLifecycle" name="test_expires[real]" time="0.002"><failure message="NotImplementedError">tests\contract\test_order.py:125: in test_expires
+    o = svc.create_order(TEA)
+        ^^^^^^^^^^^^^^^^^^^^^
+drink\sales\order_service.py:29: in create_order
+    raise NotImplementedError  # TODO(B)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NotImplementedError</failure></testcase><testcase classname="tests.contract.test_order.TestLifecycle" name="test_payment_closed_by_channel[reference]" time="0.002" /><testcase classname="tests.contract.test_order.TestLifecycle" name="test_payment_closed_by_channel[real]" time="0.002"><failure message="NotImplementedError">tests\contract\test_order.py:131: in test_payment_closed_by_channel
+    o = svc.create_order(TEA)
+        ^^^^^^^^^^^^^^^^^^^^^
+drink\sales\order_service.py:29: in create_order
+    raise NotImplementedError  # TODO(B)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NotImplementedError</failure></testcase><testcase classname="tests.contract.test_order.TestLifecycle" name="test_fault_while_making[reference]" time="0.002" /><testcase classname="tests.contract.test_order.TestLifecycle" name="test_fault_while_making[real]" time="0.002"><failure message="NotImplementedError">tests\contract\test_order.py:136: in test_fault_while_making
+    o = paid_and_making(system, svc)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\contract\test_order.py:32: in paid_and_making
+    o = svc.create_order(TEA)
+        ^^^^^^^^^^^^^^^^^^^^^
+drink\sales\order_service.py:29: in create_order
+    raise NotImplementedError  # TODO(B)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NotImplementedError</failure></testcase><testcase classname="tests.contract.test_order.TestLifecycle" name="test_paid_but_machine_broke_before_start[reference]" time="0.002" /><testcase classname="tests.contract.test_order.TestLifecycle" name="test_paid_but_machine_broke_before_start[real]" time="0.002"><failure message="NotImplementedError">tests\contract\test_order.py:144: in test_paid_but_machine_broke_before_start
+    o = svc.create_order(TEA)
+        ^^^^^^^^^^^^^^^^^^^^^
+drink\sales\order_service.py:29: in create_order
+    raise NotImplementedError  # TODO(B)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NotImplementedError</failure></testcase><testcase classname="tests.contract.test_order.TestCancel" name="test_cancel_unpaid[reference]" time="0.002" /><testcase classname="tests.contract.test_order.TestCancel" name="test_cancel_unpaid[real]" time="0.002"><failure message="NotImplementedError">tests\contract\test_order.py:155: in test_cancel_unpaid
+    o = svc.create_order(TEA)
+        ^^^^^^^^^^^^^^^^^^^^^
+drink\sales\order_service.py:29: in create_order
+    raise NotImplementedError  # TODO(B)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NotImplementedError</failure></testcase><testcase classname="tests.contract.test_order.TestCancel" name="test_cannot_cancel_after_paying[reference]" time="0.002" /><testcase classname="tests.contract.test_order.TestCancel" name="test_cannot_cancel_after_paying[real]" time="0.003"><failure message="NotImplementedError">tests\contract\test_order.py:161: in test_cannot_cancel_after_paying
+    o = svc.create_order(TEA)
+        ^^^^^^^^^^^^^^^^^^^^^
+drink\sales\order_service.py:29: in create_order
+    raise NotImplementedError  # TODO(B)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NotImplementedError</failure></testcase><testcase classname="tests.contract.test_order.TestCancel" name="test_unknown[reference]" time="0.002" /><testcase classname="tests.contract.test_order.TestCancel" name="test_unknown[real]" time="0.003"><failure message="NotImplementedError">tests\contract\test_order.py:167: in test_unknown
+    assert err(svc.cancel_order, "nope").code == ErrorCode.NOT_FOUND
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\contract\test_order.py:23: in err
+    fn(*args)
+drink\sales\order_service.py:35: in cancel_order
+    raise NotImplementedError  # TODO(B)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NotImplementedError</failure></testcase><testcase classname="tests.contract.test_order.TestRefundAndList" name="test_refund_failed_order[reference]" time="0.002" /><testcase classname="tests.contract.test_order.TestRefundAndList" name="test_refund_failed_order[real]" time="0.002"><failure message="NotImplementedError">tests\contract\test_order.py:177: in test_refund_failed_order
+    o = self.failed_order(system, svc, clock)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\contract\test_order.py:172: in failed_order
+    o = paid_and_making(system, svc)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\contract\test_order.py:32: in paid_and_making
+    o = svc.create_order(TEA)
+        ^^^^^^^^^^^^^^^^^^^^^
+drink\sales\order_service.py:29: in create_order
+    raise NotImplementedError  # TODO(B)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NotImplementedError</failure></testcase><testcase classname="tests.contract.test_order.TestRefundAndList" name="test_refund_requires_operator[reference]" time="0.003" /><testcase classname="tests.contract.test_order.TestRefundAndList" name="test_refund_requires_operator[real]" time="0.003"><failure message="NotImplementedError">tests\contract\test_order.py:184: in test_refund_requires_operator
+    o = self.failed_order(system, svc, clock)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\contract\test_order.py:172: in failed_order
+    o = paid_and_making(system, svc)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\contract\test_order.py:32: in paid_and_making
+    o = svc.create_order(TEA)
+        ^^^^^^^^^^^^^^^^^^^^^
+drink\sales\order_service.py:29: in create_order
+    raise NotImplementedError  # TODO(B)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NotImplementedError</failure></testcase><testcase classname="tests.contract.test_order.TestRefundAndList" name="test_cannot_refund_completed[reference]" time="0.002" /><testcase classname="tests.contract.test_order.TestRefundAndList" name="test_cannot_refund_completed[real]" time="0.002"><failure message="NotImplementedError">tests\contract\test_order.py:188: in test_cannot_refund_completed
+    o = paid_and_making(system, svc)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\contract\test_order.py:32: in paid_and_making
+    o = svc.create_order(TEA)
+        ^^^^^^^^^^^^^^^^^^^^^
+drink\sales\order_service.py:29: in create_order
+    raise NotImplementedError  # TODO(B)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NotImplementedError</failure></testcase><testcase classname="tests.contract.test_order.TestRefundAndList" name="test_list[reference]" time="0.003" /><testcase classname="tests.contract.test_order.TestRefundAndList" name="test_list[real]" time="0.002"><failure message="NotImplementedError">tests\contract\test_order.py:194: in test_list
+    a = svc.create_order(TEA)
+        ^^^^^^^^^^^^^^^^^^^^^
+drink\sales\order_service.py:29: in create_order
+    raise NotImplementedError  # TODO(B)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NotImplementedError</failure></testcase><testcase classname="tests.contract.test_order.TestRefundAndList" name="test_list_advances_active_orders[reference]" time="0.002" /><testcase classname="tests.contract.test_order.TestRefundAndList" name="test_list_advances_active_orders[real]" time="0.003"><failure message="NotImplementedError">tests\contract\test_order.py:202: in test_list_advances_active_orders
+    o = paid_and_making(system, svc)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\contract\test_order.py:32: in paid_and_making
+    o = svc.create_order(TEA)
+        ^^^^^^^^^^^^^^^^^^^^^
+drink\sales\order_service.py:29: in create_order
+    raise NotImplementedError  # TODO(B)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   NotImplementedError</failure></testcase><testcase classname="tests.contract.test_payment" name="test_create_is_idempotent[mock]" time="0.001" /><testcase classname="tests.contract.test_payment" name="test_unknown[mock]" time="0.001" /><testcase classname="tests.contract.test_payment" name="test_success_then_refund[mock]" time="0.001" /><testcase classname="tests.contract.test_payment" name="test_close[mock]" time="0.000" /><testcase classname="tests.contract.test_payment" name="test_refund_requires_success[mock]" time="0.000" /><testcase classname="tests.contract.test_repository.TestCatalog" name="test_materials_in_seed_order[reference]" time="0.003" /><testcase classname="tests.contract.test_repository.TestCatalog" name="test_materials_in_seed_order[real]" time="0.002"><error message="failed on setup with &quot;NotImplementedError&quot;">tests\conftest.py:38: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError</error></testcase><testcase classname="tests.contract.test_repository.TestCatalog" name="test_menu_items_in_seed_order_with_consumption[reference]" time="0.002" /><testcase classname="tests.contract.test_repository.TestCatalog" name="test_menu_items_in_seed_order_with_consumption[real]" time="0.002"><error message="failed on setup with &quot;NotImplementedError&quot;">tests\conftest.py:38: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError</error></testcase><testcase classname="tests.contract.test_repository.TestCatalog" name="test_get_menu_item[reference]" time="0.002" /><testcase classname="tests.contract.test_repository.TestCatalog" name="test_get_menu_item[real]" time="0.002"><error message="failed on setup with &quot;NotImplementedError&quot;">tests\conftest.py:38: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError</error></testcase><testcase classname="tests.contract.test_repository.TestCatalog" name="test_initialize_is_idempotent[reference]" time="0.003" /><testcase classname="tests.contract.test_repository.TestCatalog" name="test_initialize_is_idempotent[real]" time="0.002"><error message="failed on setup with &quot;NotImplementedError&quot;">tests\conftest.py:38: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError</error></testcase><testcase classname="tests.contract.test_repository.TestStock" name="test_initial_stock_and_status[reference]" time="0.002" /><testcase classname="tests.contract.test_repository.TestStock" name="test_initial_stock_and_status[real]" time="0.002"><error message="failed on setup with &quot;NotImplementedError&quot;">tests\conftest.py:38: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError</error></testcase><testcase classname="tests.contract.test_repository.TestStock" name="test_get_unknown_stock[reference]" time="0.003" /><testcase classname="tests.contract.test_repository.TestStock" name="test_get_unknown_stock[real]" time="0.002"><error message="failed on setup with &quot;NotImplementedError&quot;">tests\conftest.py:38: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError</error></testcase><testcase classname="tests.contract.test_repository.TestStock" name="test_apply_changes[reference]" time="0.002" /><testcase classname="tests.contract.test_repository.TestStock" name="test_apply_changes[real]" time="0.002"><error message="failed on setup with &quot;NotImplementedError&quot;">tests\conftest.py:38: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError</error></testcase><testcase classname="tests.contract.test_repository.TestStock" name="test_negative_result_is_atomic[reference]" time="0.002" /><testcase classname="tests.contract.test_repository.TestStock" name="test_negative_result_is_atomic[real]" time="0.002"><error message="failed on setup with &quot;NotImplementedError&quot;">tests\conftest.py:38: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError</error></testcase><testcase classname="tests.contract.test_repository.TestStock" name="test_unknown_material_is_atomic[reference]" time="0.002" /><testcase classname="tests.contract.test_repository.TestStock" name="test_unknown_material_is_atomic[real]" time="0.002"><error message="failed on setup with &quot;NotImplementedError&quot;">tests\conftest.py:38: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError</error></testcase><testcase classname="tests.contract.test_repository.TestStock" name="test_can_reach_exactly_zero[reference]" time="0.002" /><testcase classname="tests.contract.test_repository.TestStock" name="test_can_reach_exactly_zero[real]" time="0.002"><error message="failed on setup with &quot;NotImplementedError&quot;">tests\conftest.py:38: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError</error></testcase><testcase classname="tests.contract.test_repository.TestOrders" name="test_round_trip_keeps_every_field[reference]" time="0.003" /><testcase classname="tests.contract.test_repository.TestOrders" name="test_round_trip_keeps_every_field[real]" time="0.002"><error message="failed on setup with &quot;NotImplementedError&quot;">tests\conftest.py:38: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError</error></testcase><testcase classname="tests.contract.test_repository.TestOrders" name="test_round_trip_without_payment[reference]" time="0.002" /><testcase classname="tests.contract.test_repository.TestOrders" name="test_round_trip_without_payment[real]" time="0.002"><error message="failed on setup with &quot;NotImplementedError&quot;">tests\conftest.py:38: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError</error></testcase><testcase classname="tests.contract.test_repository.TestOrders" name="test_save_overwrites[reference]" time="0.002" /><testcase classname="tests.contract.test_repository.TestOrders" name="test_save_overwrites[real]" time="0.002"><error message="failed on setup with &quot;NotImplementedError&quot;">tests\conftest.py:38: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError</error></testcase><testcase classname="tests.contract.test_repository.TestOrders" name="test_unknown_order[reference]" time="0.005" /><testcase classname="tests.contract.test_repository.TestOrders" name="test_unknown_order[real]" time="0.002"><error message="failed on setup with &quot;NotImplementedError&quot;">tests\conftest.py:38: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError</error></testcase><testcase classname="tests.contract.test_repository.TestOrders" name="test_list_filters_and_order[reference]" time="0.002" /><testcase classname="tests.contract.test_repository.TestOrders" name="test_list_filters_and_order[real]" time="0.002"><error message="failed on setup with &quot;NotImplementedError&quot;">tests\conftest.py:38: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError</error></testcase><testcase classname="tests.contract.test_repository.TestRestocks" name="test_add_and_list[reference]" time="0.003" /><testcase classname="tests.contract.test_repository.TestRestocks" name="test_add_and_list[real]" time="0.002"><error message="failed on setup with &quot;NotImplementedError&quot;">tests\conftest.py:38: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError</error></testcase><testcase classname="tests.contract.test_repository.TestRestocks" name="test_add_restock_does_not_change_stock[reference]" time="0.003" /><testcase classname="tests.contract.test_repository.TestRestocks" name="test_add_restock_does_not_change_stock[real]" time="0.002"><error message="failed on setup with &quot;NotImplementedError&quot;">tests\conftest.py:38: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError</error></testcase><testcase classname="tests.contract.test_repository" name="test_data_survives_restart[reference]" time="0.002"><skipped type="pytest.skip" message="内存实现不持久化">C:\E\projects\pair-programming-group\tests\contract\test_repository.py:137: 内存实现不持久化</skipped></testcase><testcase classname="tests.contract.test_repository" name="test_data_survives_restart[real]" time="0.002"><error message="failed on setup with &quot;NotImplementedError&quot;">tests\conftest.py:38: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError</error></testcase><testcase classname="tests.contract.test_stats" name="test_empty[reference]" time="0.002" /><testcase classname="tests.contract.test_stats" name="test_empty[real]" time="0.002" /><testcase classname="tests.contract.test_stats" name="test_only_completed_orders_count[reference]" time="0.003" /><testcase classname="tests.contract.test_stats" name="test_only_completed_orders_count[real]" time="0.002" /><testcase classname="tests.contract.test_stats" name="test_machine_and_time_filters[reference]" time="0.002" /><testcase classname="tests.contract.test_stats" name="test_machine_and_time_filters[real]" time="0.002" /><testcase classname="tests.contract.test_stats" name="test_by_hour_uses_beijing_time[reference]" time="0.002" /><testcase classname="tests.contract.test_stats" name="test_by_hour_uses_beijing_time[real]" time="0.002" /><testcase classname="tests.contract.test_stats" name="test_by_sugar[reference]" time="0.002" /><testcase classname="tests.contract.test_stats" name="test_by_sugar[real]" time="0.002" /><testcase classname="tests.contract.test_stats" name="test_top_combos_grouping_and_labels[reference]" time="0.005" /><testcase classname="tests.contract.test_stats" name="test_top_combos_grouping_and_labels[real]" time="0.002" /><testcase classname="tests.contract.test_stats" name="test_top_combos_ties_by_label_and_max_five[reference]" time="0.002" /><testcase classname="tests.contract.test_stats" name="test_top_combos_ties_by_label_and_max_five[real]" time="0.002" /><testcase classname="tests.contract.test_stats" name="test_top_recipes[reference]" time="0.002" /><testcase classname="tests.contract.test_stats" name="test_top_recipes[real]" time="0.002" /><testcase classname="tests.integration.test_flow" name="test_a_day_at_the_machine[reference]" time="0.002" /><testcase classname="tests.integration.test_flow" name="test_a_day_at_the_machine[real]" time="0.002"><error message="failed on setup with &quot;NotImplementedError&quot;">tests\conftest.py:38: in system
+    return build(real, db_path=str(tmp_path / "test.db"), clock=clock, machine_job_ms=JOB_MS)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\wiring.py:60: in build
+    repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
+drink\model\repository.py:93: in initialize
+    raise NotImplementedError
+E   NotImplementedError</error></testcase></testsuite></testsuites>

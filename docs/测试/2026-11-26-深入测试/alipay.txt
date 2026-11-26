@@ -1,0 +1,106 @@
+INFO add_decision: Id::<PubGrubPackage>(0) @ 0a0.dev0 without checking dependencies
+INFO add_decision: Id::<PubGrubPackage>(1) @ 9.2.0 without checking dependencies
+INFO add_decision: Id::<PubGrubPackage>(2) @ 50.0.2 without checking dependencies
+INFO add_decision: Id::<PubGrubPackage>(3) @ 3.1.3 without checking dependencies
+INFO add_decision: Id::<PubGrubPackage>(4) @ 1.6.6 without checking dependencies
+INFO add_decision: Id::<PubGrubPackage>(5) @ 0.4.6 without checking dependencies
+INFO add_decision: Id::<PubGrubPackage>(6) @ 0.4.6 without checking dependencies
+INFO add_decision: Id::<PubGrubPackage>(19) @ 0.4.6 without checking dependencies
+INFO add_decision: Id::<PubGrubPackage>(7) @ 2.3.1 without checking dependencies
+INFO add_decision: Id::<PubGrubPackage>(8) @ 26.4 without checking dependencies
+INFO add_decision: Id::<PubGrubPackage>(9) @ 1.7.0 without checking dependencies
+INFO add_decision: Id::<PubGrubPackage>(10) @ 2.21.0 without checking dependencies
+INFO add_decision: Id::<PubGrubPackage>(11) @ 2.1.1 without checking dependencies
+INFO add_decision: Id::<PubGrubPackage>(12) @ 2.1.1 without checking dependencies
+INFO add_decision: Id::<PubGrubPackage>(20) @ 2.1.1 without checking dependencies
+INFO add_decision: Id::<PubGrubPackage>(13) @ 1.9.0 without checking dependencies
+INFO add_decision: Id::<PubGrubPackage>(14) @ 8.5.1 without checking dependencies
+INFO add_decision: Id::<PubGrubPackage>(15) @ 2.2.0 without checking dependencies
+INFO add_decision: Id::<PubGrubPackage>(16) @ 3.1.6 without checking dependencies
+INFO add_decision: Id::<PubGrubPackage>(17) @ 3.0.4 without checking dependencies
+INFO add_decision: Id::<PubGrubPackage>(18) @ 3.1.9 without checking dependencies
+INFO add_decision: Id::<PubGrubPackage>(21) @ 3.12 without checking dependencies
+INFO add_decision: Id::<PubGrubPackage>(22) @ 3.12 without checking dependencies
+INFO add_decision: Id::<PubGrubPackage>(23) @ 3.12 without checking dependencies
+Installed 17 packages in 1.54s
+........FFFF..FF..FF....................                                 [100%]
+================================== FAILURES ===================================
+_____ test_query_unknown_or_missing_state_not_waiting[reference-UNKNOWN] ______
+tests\deep\test_alipay_extra.py:29: in test_query_unknown_or_missing_state_not_waiting
+    with pytest.raises(DrinkError) as e:p.query('O')
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE DrinkError
+_______ test_query_unknown_or_missing_state_not_waiting[reference-None] _______
+tests\deep\test_alipay_extra.py:29: in test_query_unknown_or_missing_state_not_waiting
+    with pytest.raises(DrinkError) as e:p.query('O')
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE DrinkError
+________ test_query_unknown_or_missing_state_not_waiting[real-UNKNOWN] ________
+tests\deep\test_alipay_extra.py:29: in test_query_unknown_or_missing_state_not_waiting
+    with pytest.raises(DrinkError) as e:p.query('O')
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE DrinkError
+_________ test_query_unknown_or_missing_state_not_waiting[real-None] __________
+tests\deep\test_alipay_extra.py:29: in test_query_unknown_or_missing_state_not_waiting
+    with pytest.raises(DrinkError) as e:p.query('O')
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE DrinkError
+_ test_malformed_gateway_is_payment_error[reference-{"alipay_trade_METHOD_response":-query] _
+tests\deep\test_alipay_extra.py:36: in test_malformed_gateway_is_payment_error
+    with pytest.raises(DrinkError) as e:getattr(p,method)('O')
+                                        ^^^^^^^^^^^^^^^^^^^^^^
+drink\sales\payment_alipay.py:179: in query
+    body = self._call("alipay.trade.query", {"out_trade_no": order_id})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\sales\payment_alipay.py:146: in _call
+    while text[start] in " \t\r\n":
+          ^^^^^^^^^^^
+E   IndexError: string index out of range
+_ test_malformed_gateway_is_payment_error[reference-{"alipay_trade_METHOD_response":-close] _
+tests\deep\test_alipay_extra.py:36: in test_malformed_gateway_is_payment_error
+    with pytest.raises(DrinkError) as e:getattr(p,method)('O')
+                                        ^^^^^^^^^^^^^^^^^^^^^^
+drink\sales\payment_alipay.py:194: in close
+    body = self._call("alipay.trade.close", {"out_trade_no": order_id})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\sales\payment_alipay.py:146: in _call
+    while text[start] in " \t\r\n":
+          ^^^^^^^^^^^
+E   IndexError: string index out of range
+_ test_malformed_gateway_is_payment_error[real-{"alipay_trade_METHOD_response":-query] _
+tests\deep\test_alipay_extra.py:36: in test_malformed_gateway_is_payment_error
+    with pytest.raises(DrinkError) as e:getattr(p,method)('O')
+                                        ^^^^^^^^^^^^^^^^^^^^^^
+drink\sales\payment_alipay.py:179: in query
+    body = self._call("alipay.trade.query", {"out_trade_no": order_id})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\sales\payment_alipay.py:146: in _call
+    while text[start] in " \t\r\n":
+          ^^^^^^^^^^^
+E   IndexError: string index out of range
+_ test_malformed_gateway_is_payment_error[real-{"alipay_trade_METHOD_response":-close] _
+tests\deep\test_alipay_extra.py:36: in test_malformed_gateway_is_payment_error
+    with pytest.raises(DrinkError) as e:getattr(p,method)('O')
+                                        ^^^^^^^^^^^^^^^^^^^^^^
+drink\sales\payment_alipay.py:194: in close
+    body = self._call("alipay.trade.close", {"out_trade_no": order_id})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+drink\sales\payment_alipay.py:146: in _call
+    while text[start] in " \t\r\n":
+          ^^^^^^^^^^^
+E   IndexError: string index out of range
+================= 各负责人进度（real = 你的正式实现；reference = 参考实现，应全绿） ==================
+负责人            对象         通过  未实现  失败  跳过  合计
+B 支付离线        real           16       0     4     0    20
+B 支付离线        reference      16       0     4     0    20
+注意：参考实现有失败，说明测试或参考实现有问题，请联系 D 和 A。
+=========================== short test summary info ===========================
+FAILED tests/deep/test_alipay_extra.py::test_query_unknown_or_missing_state_not_waiting[reference-UNKNOWN]
+FAILED tests/deep/test_alipay_extra.py::test_query_unknown_or_missing_state_not_waiting[reference-None]
+FAILED tests/deep/test_alipay_extra.py::test_query_unknown_or_missing_state_not_waiting[real-UNKNOWN]
+FAILED tests/deep/test_alipay_extra.py::test_query_unknown_or_missing_state_not_waiting[real-None]
+FAILED tests/deep/test_alipay_extra.py::test_malformed_gateway_is_payment_error[reference-{"alipay_trade_METHOD_response":-query]
+FAILED tests/deep/test_alipay_extra.py::test_malformed_gateway_is_payment_error[reference-{"alipay_trade_METHOD_response":-close]
+FAILED tests/deep/test_alipay_extra.py::test_malformed_gateway_is_payment_error[real-{"alipay_trade_METHOD_response":-query]
+FAILED tests/deep/test_alipay_extra.py::test_malformed_gateway_is_payment_error[real-{"alipay_trade_METHOD_response":-close]
+8 failed, 32 passed in 1.83s

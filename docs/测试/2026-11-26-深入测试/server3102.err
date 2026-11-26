@@ -1,0 +1,16 @@
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:3102
+ * Running on http://198.18.0.1:3102
+Press CTRL+C to quit
+127.0.0.1 - - [26/Nov/2026 17:07:08] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [26/Nov/2026 17:07:08] "GET /static/css/theme.css HTTP/1.1" 200 -
+127.0.0.1 - - [26/Nov/2026 17:07:08] "GET /static/css/kiosk.css HTTP/1.1" 200 -
+127.0.0.1 - - [26/Nov/2026 17:07:08] "GET /static/js/kiosk.js HTTP/1.1" 200 -
+127.0.0.1 - - [26/Nov/2026 17:07:08] "GET /static/js/api.js HTTP/1.1" 200 -
+127.0.0.1 - - [26/Nov/2026 17:07:08] "GET /static/js/ui.js HTTP/1.1" 200 -
+127.0.0.1 - - [26/Nov/2026 17:07:08] "GET /api/config HTTP/1.1" 200 -
+127.0.0.1 - - [26/Nov/2026 17:07:08] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [26/Nov/2026 17:07:08] "GET /api/menu HTTP/1.1" 200 -
+127.0.0.1 - - [26/Nov/2026 17:07:08] "GET /api/machine HTTP/1.1" 200 -
+127.0.0.1 - - [26/Nov/2026 17:07:08] "GET /api/recommendations?limit=3 HTTP/1.1" 200 -

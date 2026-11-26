@@ -1,0 +1,716 @@
+.....F.....F.....F.....F.....F.....F.....F.....F.....F.....F.....F.....F [ 27%]
+.....F.....F....................FF..FF.......F.FF..FF................... [ 55%]
+..................................ssssssss..ssFF..ssssssss....ssFF...... [ 83%]
+..................................FFFF...FFF                             [100%]
+================================== FAILURES ===================================
+_ test_F1_malformed_bodies[reference-not-json-/api/admin/machine/clear-fault] _
+tests\deep\test_http.py:23: in test_F1_malformed_bodies
+    check_error(client.post(path,data=raw,content_type='application/json'))
+tests\deep\test_http.py:16: in check_error
+    assert 400<=response.status_code<500, (response.status_code,response.get_data(as_text=True)[:150])
+E   AssertionError: (200, '{"busy":false,"faults":[],"machine_id":"M001","online":true}
+E     ')
+E   assert 400 <= 200
+E    +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code
+_____ test_F1_malformed_bodies[reference--/api/admin/machine/clear-fault] _____
+tests\deep\test_http.py:23: in test_F1_malformed_bodies
+    check_error(client.post(path,data=raw,content_type='application/json'))
+tests\deep\test_http.py:16: in check_error
+    assert 400<=response.status_code<500, (response.status_code,response.get_data(as_text=True)[:150])
+E   AssertionError: (200, '{"busy":false,"faults":[],"machine_id":"M001","online":true}
+E     ')
+E   assert 400 <= 200
+E    +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code
+___ test_F1_malformed_bodies[reference-null-/api/admin/machine/clear-fault] ___
+tests\deep\test_http.py:23: in test_F1_malformed_bodies
+    check_error(client.post(path,data=raw,content_type='application/json'))
+tests\deep\test_http.py:16: in check_error
+    assert 400<=response.status_code<500, (response.status_code,response.get_data(as_text=True)[:150])
+E   AssertionError: (200, '{"busy":false,"faults":[],"machine_id":"M001","online":true}
+E     ')
+E   assert 400 <= 200
+E    +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code
+____ test_F1_malformed_bodies[reference-[]-/api/admin/machine/clear-fault] ____
+tests\deep\test_http.py:23: in test_F1_malformed_bodies
+    check_error(client.post(path,data=raw,content_type='application/json'))
+tests\deep\test_http.py:16: in check_error
+    assert 400<=response.status_code<500, (response.status_code,response.get_data(as_text=True)[:150])
+E   AssertionError: (200, '{"busy":false,"faults":[],"machine_id":"M001","online":true}
+E     ')
+E   assert 400 <= 200
+E    +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code
+___ test_F1_malformed_bodies[reference-[1]-/api/admin/machine/clear-fault] ____
+tests\deep\test_http.py:23: in test_F1_malformed_bodies
+    check_error(client.post(path,data=raw,content_type='application/json'))
+tests\deep\test_http.py:16: in check_error
+    assert 400<=response.status_code<500, (response.status_code,response.get_data(as_text=True)[:150])
+E   AssertionError: (500, '<!doctype html>
+E     <html lang=en>
+E     <title>500 Internal Server Error</title>
+E     <h1>Internal Server Error</h1>
+E     <p>The server encountered an internal error and')
+E   assert 500 < 500
+E    +  where 500 = <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]>.status_code
+------------------------------ Captured log call ------------------------------
+ERROR    drink.web.api:app.py:875 Exception on /api/admin/machine/clear-fault [POST]
+Traceback (most recent call last):
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-deep-test\drink\web\api.py", line 166, in clear_fault
+    raw = (request.get_json(silent=True) or {}).get("code")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'list' object has no attribute 'get'
+__ test_F1_malformed_bodies[reference-"text"-/api/admin/machine/clear-fault] __
+tests\deep\test_http.py:23: in test_F1_malformed_bodies
+    check_error(client.post(path,data=raw,content_type='application/json'))
+tests\deep\test_http.py:16: in check_error
+    assert 400<=response.status_code<500, (response.status_code,response.get_data(as_text=True)[:150])
+E   AssertionError: (500, '<!doctype html>
+E     <html lang=en>
+E     <title>500 Internal Server Error</title>
+E     <h1>Internal Server Error</h1>
+E     <p>The server encountered an internal error and')
+E   assert 500 < 500
+E    +  where 500 = <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]>.status_code
+------------------------------ Captured log call ------------------------------
+ERROR    drink.web.api:app.py:875 Exception on /api/admin/machine/clear-fault [POST]
+Traceback (most recent call last):
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-deep-test\drink\web\api.py", line 166, in clear_fault
+    raw = (request.get_json(silent=True) or {}).get("code")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'str' object has no attribute 'get'
+____ test_F1_malformed_bodies[reference-42-/api/admin/machine/clear-fault] ____
+tests\deep\test_http.py:23: in test_F1_malformed_bodies
+    check_error(client.post(path,data=raw,content_type='application/json'))
+tests\deep\test_http.py:16: in check_error
+    assert 400<=response.status_code<500, (response.status_code,response.get_data(as_text=True)[:150])
+E   AssertionError: (500, '<!doctype html>
+E     <html lang=en>
+E     <title>500 Internal Server Error</title>
+E     <h1>Internal Server Error</h1>
+E     <p>The server encountered an internal error and')
+E   assert 500 < 500
+E    +  where 500 = <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]>.status_code
+------------------------------ Captured log call ------------------------------
+ERROR    drink.web.api:app.py:875 Exception on /api/admin/machine/clear-fault [POST]
+Traceback (most recent call last):
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-deep-test\drink\web\api.py", line 166, in clear_fault
+    raw = (request.get_json(silent=True) or {}).get("code")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'int' object has no attribute 'get'
+___ test_F1_malformed_bodies[real-not-json-/api/admin/machine/clear-fault] ____
+tests\deep\test_http.py:23: in test_F1_malformed_bodies
+    check_error(client.post(path,data=raw,content_type='application/json'))
+tests\deep\test_http.py:16: in check_error
+    assert 400<=response.status_code<500, (response.status_code,response.get_data(as_text=True)[:150])
+E   AssertionError: (200, '{"busy":false,"faults":[],"machine_id":"M001","online":true}
+E     ')
+E   assert 400 <= 200
+E    +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code
+_______ test_F1_malformed_bodies[real--/api/admin/machine/clear-fault] ________
+tests\deep\test_http.py:23: in test_F1_malformed_bodies
+    check_error(client.post(path,data=raw,content_type='application/json'))
+tests\deep\test_http.py:16: in check_error
+    assert 400<=response.status_code<500, (response.status_code,response.get_data(as_text=True)[:150])
+E   AssertionError: (200, '{"busy":false,"faults":[],"machine_id":"M001","online":true}
+E     ')
+E   assert 400 <= 200
+E    +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code
+_____ test_F1_malformed_bodies[real-null-/api/admin/machine/clear-fault] ______
+tests\deep\test_http.py:23: in test_F1_malformed_bodies
+    check_error(client.post(path,data=raw,content_type='application/json'))
+tests\deep\test_http.py:16: in check_error
+    assert 400<=response.status_code<500, (response.status_code,response.get_data(as_text=True)[:150])
+E   AssertionError: (200, '{"busy":false,"faults":[],"machine_id":"M001","online":true}
+E     ')
+E   assert 400 <= 200
+E    +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code
+______ test_F1_malformed_bodies[real-[]-/api/admin/machine/clear-fault] _______
+tests\deep\test_http.py:23: in test_F1_malformed_bodies
+    check_error(client.post(path,data=raw,content_type='application/json'))
+tests\deep\test_http.py:16: in check_error
+    assert 400<=response.status_code<500, (response.status_code,response.get_data(as_text=True)[:150])
+E   AssertionError: (200, '{"busy":false,"faults":[],"machine_id":"M001","online":true}
+E     ')
+E   assert 400 <= 200
+E    +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code
+______ test_F1_malformed_bodies[real-[1]-/api/admin/machine/clear-fault] ______
+tests\deep\test_http.py:23: in test_F1_malformed_bodies
+    check_error(client.post(path,data=raw,content_type='application/json'))
+tests\deep\test_http.py:16: in check_error
+    assert 400<=response.status_code<500, (response.status_code,response.get_data(as_text=True)[:150])
+E   AssertionError: (500, '<!doctype html>
+E     <html lang=en>
+E     <title>500 Internal Server Error</title>
+E     <h1>Internal Server Error</h1>
+E     <p>The server encountered an internal error and')
+E   assert 500 < 500
+E    +  where 500 = <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]>.status_code
+------------------------------ Captured log call ------------------------------
+ERROR    drink.web.api:app.py:875 Exception on /api/admin/machine/clear-fault [POST]
+Traceback (most recent call last):
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-deep-test\drink\web\api.py", line 166, in clear_fault
+    raw = (request.get_json(silent=True) or {}).get("code")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'list' object has no attribute 'get'
+____ test_F1_malformed_bodies[real-"text"-/api/admin/machine/clear-fault] _____
+tests\deep\test_http.py:23: in test_F1_malformed_bodies
+    check_error(client.post(path,data=raw,content_type='application/json'))
+tests\deep\test_http.py:16: in check_error
+    assert 400<=response.status_code<500, (response.status_code,response.get_data(as_text=True)[:150])
+E   AssertionError: (500, '<!doctype html>
+E     <html lang=en>
+E     <title>500 Internal Server Error</title>
+E     <h1>Internal Server Error</h1>
+E     <p>The server encountered an internal error and')
+E   assert 500 < 500
+E    +  where 500 = <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]>.status_code
+------------------------------ Captured log call ------------------------------
+ERROR    drink.web.api:app.py:875 Exception on /api/admin/machine/clear-fault [POST]
+Traceback (most recent call last):
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-deep-test\drink\web\api.py", line 166, in clear_fault
+    raw = (request.get_json(silent=True) or {}).get("code")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'str' object has no attribute 'get'
+______ test_F1_malformed_bodies[real-42-/api/admin/machine/clear-fault] _______
+tests\deep\test_http.py:23: in test_F1_malformed_bodies
+    check_error(client.post(path,data=raw,content_type='application/json'))
+tests\deep\test_http.py:16: in check_error
+    assert 400<=response.status_code<500, (response.status_code,response.get_data(as_text=True)[:150])
+E   AssertionError: (500, '<!doctype html>
+E     <html lang=en>
+E     <title>500 Internal Server Error</title>
+E     <h1>Internal Server Error</h1>
+E     <p>The server encountered an internal error and')
+E   assert 500 < 500
+E    +  where 500 = <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]>.status_code
+------------------------------ Captured log call ------------------------------
+ERROR    drink.web.api:app.py:875 Exception on /api/admin/machine/clear-fault [POST]
+Traceback (most recent call last):
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-deep-test\drink\web\api.py", line 166, in clear_fault
+    raw = (request.get_json(silent=True) or {}).get("code")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'int' object has no attribute 'get'
+______________________ test_F2_F6_operator[reference-1] _______________________
+tests\deep\test_http.py:34: in test_F2_F6_operator
+    check_error(client.post('/api/admin/restock',json={'material_id':'coconut','quantity':1,'operator':operator}))
+tests\deep\test_http.py:16: in check_error
+    assert 400<=response.status_code<500, (response.status_code,response.get_data(as_text=True)[:150])
+E   AssertionError: (500, '<!doctype html>
+E     <html lang=en>
+E     <title>500 Internal Server Error</title>
+E     <h1>Internal Server Error</h1>
+E     <p>The server encountered an internal error and')
+E   assert 500 < 500
+E    +  where 500 = <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]>.status_code
+------------------------------ Captured log call ------------------------------
+ERROR    drink.web.api:app.py:875 Exception on /api/admin/restock [POST]
+Traceback (most recent call last):
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-deep-test\drink\web\api.py", line 147, in restock
+    return ok(s.inventory.restock(data.get("material_id", ""), data.get("quantity"),
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-deep-test\drink\testing\reference.py", line 132, in restock
+    if not operator or not operator.strip():
+                           ^^^^^^^^^^^^^^
+AttributeError: 'int' object has no attribute 'strip'
+_____________________ test_F2_F6_operator[reference-True] _____________________
+tests\deep\test_http.py:34: in test_F2_F6_operator
+    check_error(client.post('/api/admin/restock',json={'material_id':'coconut','quantity':1,'operator':operator}))
+tests\deep\test_http.py:16: in check_error
+    assert 400<=response.status_code<500, (response.status_code,response.get_data(as_text=True)[:150])
+E   AssertionError: (500, '<!doctype html>
+E     <html lang=en>
+E     <title>500 Internal Server Error</title>
+E     <h1>Internal Server Error</h1>
+E     <p>The server encountered an internal error and')
+E   assert 500 < 500
+E    +  where 500 = <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]>.status_code
+------------------------------ Captured log call ------------------------------
+ERROR    drink.web.api:app.py:875 Exception on /api/admin/restock [POST]
+Traceback (most recent call last):
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-deep-test\drink\web\api.py", line 147, in restock
+    return ok(s.inventory.restock(data.get("material_id", ""), data.get("quantity"),
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-deep-test\drink\testing\reference.py", line 132, in restock
+    if not operator or not operator.strip():
+                           ^^^^^^^^^^^^^^
+AttributeError: 'bool' object has no attribute 'strip'
+__________________ test_F2_F6_operator[reference-operator6] ___________________
+tests\deep\test_http.py:34: in test_F2_F6_operator
+    check_error(client.post('/api/admin/restock',json={'material_id':'coconut','quantity':1,'operator':operator}))
+tests\deep\test_http.py:16: in check_error
+    assert 400<=response.status_code<500, (response.status_code,response.get_data(as_text=True)[:150])
+E   AssertionError: (500, '<!doctype html>
+E     <html lang=en>
+E     <title>500 Internal Server Error</title>
+E     <h1>Internal Server Error</h1>
+E     <p>The server encountered an internal error and')
+E   assert 500 < 500
+E    +  where 500 = <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]>.status_code
+------------------------------ Captured log call ------------------------------
+ERROR    drink.web.api:app.py:875 Exception on /api/admin/restock [POST]
+Traceback (most recent call last):
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-deep-test\drink\web\api.py", line 147, in restock
+    return ok(s.inventory.restock(data.get("material_id", ""), data.get("quantity"),
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-deep-test\drink\testing\reference.py", line 132, in restock
+    if not operator or not operator.strip():
+                           ^^^^^^^^^^^^^^
+AttributeError: 'list' object has no attribute 'strip'
+__________________ test_F2_F6_operator[reference-operator7] ___________________
+tests\deep\test_http.py:34: in test_F2_F6_operator
+    check_error(client.post('/api/admin/restock',json={'material_id':'coconut','quantity':1,'operator':operator}))
+tests\deep\test_http.py:16: in check_error
+    assert 400<=response.status_code<500, (response.status_code,response.get_data(as_text=True)[:150])
+E   AssertionError: (200, '{"material":{"capacity":1500,"id":"coconut","name":"椰果","unit":"g","warn_threshold":200},"quantity":1,"status":"LOW"}
+E     ')
+E   assert 400 <= 200
+E    +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code
+_____________________ test_F2_F6_operator[real-operator7] _____________________
+tests\deep\test_http.py:34: in test_F2_F6_operator
+    check_error(client.post('/api/admin/restock',json={'material_id':'coconut','quantity':1,'operator':operator}))
+tests\deep\test_http.py:16: in check_error
+    assert 400<=response.status_code<500, (response.status_code,response.get_data(as_text=True)[:150])
+E   AssertionError: (200, '{"material":{"capacity":1500,"id":"coconut","name":"椰果","unit":"g","warn_threshold":200},"quantity":1,"status":"LOW"}
+E     ')
+E   assert 400 <= 200
+E    +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code
+________________ test_F2_unknown_material[reference-material1] ________________
+tests\deep\test_http.py:39: in test_F2_unknown_material
+    check_error(client.post('/api/admin/restock',json={'material_id':material,'quantity':1,'operator':'tester'}))
+tests\deep\test_http.py:16: in check_error
+    assert 400<=response.status_code<500, (response.status_code,response.get_data(as_text=True)[:150])
+E   AssertionError: (500, '<!doctype html>
+E     <html lang=en>
+E     <title>500 Internal Server Error</title>
+E     <h1>Internal Server Error</h1>
+E     <p>The server encountered an internal error and')
+E   assert 500 < 500
+E    +  where 500 = <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]>.status_code
+------------------------------ Captured log call ------------------------------
+ERROR    drink.web.api:app.py:875 Exception on /api/admin/restock [POST]
+Traceback (most recent call last):
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-deep-test\drink\web\api.py", line 147, in restock
+    return ok(s.inventory.restock(data.get("material_id", ""), data.get("quantity"),
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-deep-test\drink\testing\reference.py", line 134, in restock
+    current = self.repo.get_stock(material_id)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-deep-test\drink\testing\reference.py", line 63, in get_stock
+    if material_id not in self._materials:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: unhashable type: 'list'
+________________ test_F2_unknown_material[reference-material2] ________________
+tests\deep\test_http.py:39: in test_F2_unknown_material
+    check_error(client.post('/api/admin/restock',json={'material_id':material,'quantity':1,'operator':'tester'}))
+tests\deep\test_http.py:16: in check_error
+    assert 400<=response.status_code<500, (response.status_code,response.get_data(as_text=True)[:150])
+E   AssertionError: (500, '<!doctype html>
+E     <html lang=en>
+E     <title>500 Internal Server Error</title>
+E     <h1>Internal Server Error</h1>
+E     <p>The server encountered an internal error and')
+E   assert 500 < 500
+E    +  where 500 = <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]>.status_code
+------------------------------ Captured log call ------------------------------
+ERROR    drink.web.api:app.py:875 Exception on /api/admin/restock [POST]
+Traceback (most recent call last):
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-deep-test\drink\web\api.py", line 147, in restock
+    return ok(s.inventory.restock(data.get("material_id", ""), data.get("quantity"),
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-deep-test\drink\testing\reference.py", line 134, in restock
+    current = self.repo.get_stock(material_id)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-deep-test\drink\testing\reference.py", line 63, in get_stock
+    if material_id not in self._materials:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: unhashable type: 'dict'
+__________________ test_F2_unknown_material[real-material1] ___________________
+tests\deep\test_http.py:39: in test_F2_unknown_material
+    check_error(client.post('/api/admin/restock',json={'material_id':material,'quantity':1,'operator':'tester'}))
+tests\deep\test_http.py:16: in check_error
+    assert 400<=response.status_code<500, (response.status_code,response.get_data(as_text=True)[:150])
+E   AssertionError: (500, '<!doctype html>
+E     <html lang=en>
+E     <title>500 Internal Server Error</title>
+E     <h1>Internal Server Error</h1>
+E     <p>The server encountered an internal error and')
+E   assert 500 < 500
+E    +  where 500 = <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]>.status_code
+------------------------------ Captured log call ------------------------------
+ERROR    drink.web.api:app.py:875 Exception on /api/admin/restock [POST]
+Traceback (most recent call last):
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-deep-test\drink\web\api.py", line 147, in restock
+    return ok(s.inventory.restock(data.get("material_id", ""), data.get("quantity"),
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-deep-test\drink\maintenance\inventory_service.py", line 44, in restock
+    current = self.repo.get_stock(material_id)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-deep-test\drink\testing\reference.py", line 63, in get_stock
+    if material_id not in self._materials:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: unhashable type: 'list'
+__________________ test_F2_unknown_material[real-material2] ___________________
+tests\deep\test_http.py:39: in test_F2_unknown_material
+    check_error(client.post('/api/admin/restock',json={'material_id':material,'quantity':1,'operator':'tester'}))
+tests\deep\test_http.py:16: in check_error
+    assert 400<=response.status_code<500, (response.status_code,response.get_data(as_text=True)[:150])
+E   AssertionError: (500, '<!doctype html>
+E     <html lang=en>
+E     <title>500 Internal Server Error</title>
+E     <h1>Internal Server Error</h1>
+E     <p>The server encountered an internal error and')
+E   assert 500 < 500
+E    +  where 500 = <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]>.status_code
+------------------------------ Captured log call ------------------------------
+ERROR    drink.web.api:app.py:875 Exception on /api/admin/restock [POST]
+Traceback (most recent call last):
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-deep-test\drink\web\api.py", line 147, in restock
+    return ok(s.inventory.restock(data.get("material_id", ""), data.get("quantity"),
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-deep-test\drink\maintenance\inventory_service.py", line 44, in restock
+    current = self.repo.get_stock(material_id)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-deep-test\drink\testing\reference.py", line 63, in get_stock
+    if material_id not in self._materials:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: unhashable type: 'dict'
+___________________ test_F2_refund_operator_type[reference] ___________________
+tests\deep\test_http.py:110: in test_F2_refund_operator_type
+    check_error(client.post(f'/api/admin/orders/{o.order_id}/refund',json={'operator':123}))
+tests\deep\test_http.py:16: in check_error
+    assert 400<=response.status_code<500, (response.status_code,response.get_data(as_text=True)[:150])
+E   AssertionError: (500, '<!doctype html>
+E     <html lang=en>
+E     <title>500 Internal Server Error</title>
+E     <h1>Internal Server Error</h1>
+E     <p>The server encountered an internal error and')
+E   assert 500 < 500
+E    +  where 500 = <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]>.status_code
+------------------------------ Captured log call ------------------------------
+ERROR    drink.web.api:app.py:875 Exception on /api/admin/orders/M001-1762000000000-1/refund [POST]
+Traceback (most recent call last):
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-deep-test\drink\web\api.py", line 162, in refund
+    return ok(s.orders.refund_order(order_id, body().get("operator", "")))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-deep-test\drink\testing\reference.py", line 484, in refund_order
+    if not operator or not operator.strip():
+                           ^^^^^^^^^^^^^^
+AttributeError: 'int' object has no attribute 'strip'
+_____________________ test_F2_refund_operator_type[real] ______________________
+tests\deep\test_http.py:110: in test_F2_refund_operator_type
+    check_error(client.post(f'/api/admin/orders/{o.order_id}/refund',json={'operator':123}))
+tests\deep\test_http.py:16: in check_error
+    assert 400<=response.status_code<500, (response.status_code,response.get_data(as_text=True)[:150])
+E   AssertionError: (500, '<!doctype html>
+E     <html lang=en>
+E     <title>500 Internal Server Error</title>
+E     <h1>Internal Server Error</h1>
+E     <p>The server encountered an internal error and')
+E   assert 500 < 500
+E    +  where 500 = <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]>.status_code
+------------------------------ Captured log call ------------------------------
+ERROR    drink.web.api:app.py:875 Exception on /api/admin/orders/M001-1762000000000-1/refund [POST]
+Traceback (most recent call last):
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-programming-group\.venv\lib\python3.12\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-deep-test\drink\web\api.py", line 162, in refund
+    return ok(s.orders.refund_order(order_id, body().get("operator", "")))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\E\projects\pair-deep-test\drink\testing\reference.py", line 484, in refund_order
+    if not operator or not operator.strip():
+                           ^^^^^^^^^^^^^^
+AttributeError: 'int' object has no attribute 'strip'
+__________ test_S3_forced_payment_between_check_and_close[reference] __________
+tests\deep\test_scenarios.py:68: in test_S3_forced_payment_between_check_and_close
+    assert not (final.status==O.CANCELLED and s.payment.query(o.order_id)==P.SUCCESS), 'paid money stranded in CANCELLED'
+E   AssertionError: paid money stranded in CANCELLED
+E   assert not (<OrderStatus....: 'CANCELLED'> == <OrderStatus....: 'CANCELLED'>
+E     
+E       CANCELLED and <PaymentStatu...SS: 'SUCCESS'> == <PaymentStatu...SS: 'SUCCESS'>
+E     
+E       SUCCESS)
+____________ test_S3_forced_payment_between_check_and_close[real] _____________
+tests\deep\test_scenarios.py:68: in test_S3_forced_payment_between_check_and_close
+    assert not (final.status==O.CANCELLED and s.payment.query(o.order_id)==P.SUCCESS), 'paid money stranded in CANCELLED'
+E   AssertionError: paid money stranded in CANCELLED
+E   assert not (<OrderStatus....: 'CANCELLED'> == <OrderStatus....: 'CANCELLED'>
+E     
+E       CANCELLED and <PaymentStatu...SS: 'SUCCESS'> == <PaymentStatu...SS: 'SUCCESS'>
+E     
+E       SUCCESS)
+__________________ test_D4_restock_capacity_race[reference] ___________________
+tests\deep\test_scenarios.py:172: in test_D4_restock_capacity_race
+    assert original('milk').quantity<=5000
+E   AssertionError: assert 5100 <= 5000
+E    +  where 5100 = StockLevel(material=Material(id='milk', name='牛奶', unit='mL', capacity=5000, warn_threshold=800), quantity=5100).quantity
+E    +    where StockLevel(material=Material(id='milk', name='牛奶', unit='mL', capacity=5000, warn_threshold=800), quantity=5100) = get_stock('milk')
+_____________________ test_D4_restock_capacity_race[real] _____________________
+tests\deep\test_scenarios.py:172: in test_D4_restock_capacity_race
+    assert original('milk').quantity<=5000
+E   AssertionError: assert 5100 <= 5000
+E    +  where 5100 = StockLevel(material=Material(id='milk', name='牛奶', unit='mL', capacity=5000, warn_threshold=800), quantity=5100).quantity
+E    +    where StockLevel(material=Material(id='milk', name='牛奶', unit='mL', capacity=5000, warn_threshold=800), quantity=5100) = get_stock('milk')
+_______ test_D4_consume_negative_does_not_increase_inventory[reference] _______
+tests\deep\test_scenarios.py:178: in test_D4_consume_negative_does_not_increase_inventory
+    assert stock(system)==before
+E   AssertionError: assert {'black_tea':...k': 5001, ...} == {'black_tea':...k': 5000, ...}
+E     
+E     Omitting 11 identical items, use -vv to show
+E     Differing items:
+E     {'milk': 5001} != {'milk': 5000}
+E     Use -v to get more diff
+_________ test_D4_consume_negative_does_not_increase_inventory[real] __________
+tests\deep\test_scenarios.py:178: in test_D4_consume_negative_does_not_increase_inventory
+    assert stock(system)==before
+E   AssertionError: assert {'black_tea':...k': 5001, ...} == {'black_tea':...k': 5000, ...}
+E     
+E     Omitting 11 identical items, use -vv to show
+E     Differing items:
+E     {'milk': 5001} != {'milk': 5000}
+E     Use -v to get more diff
+______________ test_machine_clear_returns_fresh_busy_state[real] ______________
+tests\deep\test_scenarios.py:188: in test_machine_clear_returns_fresh_busy_state
+    assert not system.machine.clear_fault().busy
+E   AssertionError: assert not True
+E    +  where True = MachineState(machine_id='M001', online=True, busy=True, faults=()).busy
+E    +    where MachineState(machine_id='M001', online=True, busy=True, faults=()) = clear_fault()
+E    +      where clear_fault = <drink.maintenance.machine_simulator.MachineSimulator object at 0x000001f712edb680>.clear_fault
+E    +        where <drink.maintenance.machine_simulator.MachineSimulator object at 0x000001f712edb680> = System(clock=<drink.model.clock.FakeClock object at 0x000001f712eda330>, repo=<drink.testing.reference.MemoryRepositor...ink.testing.reference.RefOrderService object at 0x000001f712ed9d30>, real=frozenset({'inventory', 'stats', 'machine'})).machine
+_______________ test_T2_success_during_expiry_close[reference] ________________
+tests\deep\test_scenarios.py:195: in test_T2_success_during_expiry_close
+    assert not(final.status==O.EXPIRED and s.payment.query(o.order_id)==P.SUCCESS)
+E   AssertionError: assert not (<OrderStatus....ED: 'EXPIRED'> == <OrderStatus....ED: 'EXPIRED'>
+E     
+E       EXPIRED and <PaymentStatu...SS: 'SUCCESS'> == <PaymentStatu...SS: 'SUCCESS'>
+E     
+E       SUCCESS)
+__________________ test_T2_success_during_expiry_close[real] __________________
+tests\deep\test_scenarios.py:195: in test_T2_success_during_expiry_close
+    assert not(final.status==O.EXPIRED and s.payment.query(o.order_id)==P.SUCCESS)
+E   AssertionError: assert not (<OrderStatus....ED: 'EXPIRED'> == <OrderStatus....ED: 'EXPIRED'>
+E     
+E       EXPIRED and <PaymentStatu...SS: 'SUCCESS'> == <PaymentStatu...SS: 'SUCCESS'>
+E     
+E       SUCCESS)
+================= 各负责人进度（real = 你的正式实现；reference = 参考实现，应全绿） ==================
+负责人            对象         通过  未实现  失败  跳过  合计
+D 数据结构        real            1       0     0     4     5  √ 完成
+D 数据结构        reference       1       0     0     4     5  √ 完成
+深入测试          real           23       0     5     1    29
+深入测试          reference      24       0     4     1    29
+深入测试 HTTP     real           80       0    11     5    96
+深入测试 HTTP     reference      77       0    14     5    96
+注意：参考实现有失败，说明测试或参考实现有问题，请联系 D 和 A。
+=========================== short test summary info ===========================
+FAILED tests/deep/test_http.py::test_F1_malformed_bodies[reference-not-json-/api/admin/machine/clear-fault]
+FAILED tests/deep/test_http.py::test_F1_malformed_bodies[reference--/api/admin/machine/clear-fault]
+FAILED tests/deep/test_http.py::test_F1_malformed_bodies[reference-null-/api/admin/machine/clear-fault]
+FAILED tests/deep/test_http.py::test_F1_malformed_bodies[reference-[]-/api/admin/machine/clear-fault]
+FAILED tests/deep/test_http.py::test_F1_malformed_bodies[reference-[1]-/api/admin/machine/clear-fault]
+FAILED tests/deep/test_http.py::test_F1_malformed_bodies[reference-"text"-/api/admin/machine/clear-fault]
+FAILED tests/deep/test_http.py::test_F1_malformed_bodies[reference-42-/api/admin/machine/clear-fault]
+FAILED tests/deep/test_http.py::test_F1_malformed_bodies[real-not-json-/api/admin/machine/clear-fault]
+FAILED tests/deep/test_http.py::test_F1_malformed_bodies[real--/api/admin/machine/clear-fault]
+FAILED tests/deep/test_http.py::test_F1_malformed_bodies[real-null-/api/admin/machine/clear-fault]
+FAILED tests/deep/test_http.py::test_F1_malformed_bodies[real-[]-/api/admin/machine/clear-fault]
+FAILED tests/deep/test_http.py::test_F1_malformed_bodies[real-[1]-/api/admin/machine/clear-fault]
+FAILED tests/deep/test_http.py::test_F1_malformed_bodies[real-"text"-/api/admin/machine/clear-fault]
+FAILED tests/deep/test_http.py::test_F1_malformed_bodies[real-42-/api/admin/machine/clear-fault]
+FAILED tests/deep/test_http.py::test_F2_F6_operator[reference-1] - AssertionE...
+FAILED tests/deep/test_http.py::test_F2_F6_operator[reference-True] - Asserti...
+FAILED tests/deep/test_http.py::test_F2_F6_operator[reference-operator6] - As...
+FAILED tests/deep/test_http.py::test_F2_F6_operator[reference-operator7] - As...
+FAILED tests/deep/test_http.py::test_F2_F6_operator[real-operator7] - Asserti...
+FAILED tests/deep/test_http.py::test_F2_unknown_material[reference-material1]
+FAILED tests/deep/test_http.py::test_F2_unknown_material[reference-material2]
+FAILED tests/deep/test_http.py::test_F2_unknown_material[real-material1] - As...
+FAILED tests/deep/test_http.py::test_F2_unknown_material[real-material2] - As...
+FAILED tests/deep/test_http.py::test_F2_refund_operator_type[reference] - Ass...
+FAILED tests/deep/test_http.py::test_F2_refund_operator_type[real] - Assertio...
+FAILED tests/deep/test_scenarios.py::test_S3_forced_payment_between_check_and_close[reference]
+FAILED tests/deep/test_scenarios.py::test_S3_forced_payment_between_check_and_close[real]
+FAILED tests/deep/test_scenarios.py::test_D4_restock_capacity_race[reference]
+FAILED tests/deep/test_scenarios.py::test_D4_restock_capacity_race[real] - As...
+FAILED tests/deep/test_scenarios.py::test_D4_consume_negative_does_not_increase_inventory[reference]
+FAILED tests/deep/test_scenarios.py::test_D4_consume_negative_does_not_increase_inventory[real]
+FAILED tests/deep/test_scenarios.py::test_machine_clear_returns_fresh_busy_state[real]
+FAILED tests/deep/test_scenarios.py::test_T2_success_during_expiry_close[reference]
+FAILED tests/deep/test_scenarios.py::test_T2_success_during_expiry_close[real]
+34 failed, 206 passed, 21 skipped in 3.41s
