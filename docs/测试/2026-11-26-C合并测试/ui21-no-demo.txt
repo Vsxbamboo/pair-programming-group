@@ -1,0 +1,30 @@
+- banner:
+  - generic: 杯
+  - text: 一杯
+  - generic: YIBEI / DRINK LAB
+  - generic: 可以点单
+- list "点单流程":
+  - generic: "1"
+  - text: 选饮品
+  - generic: "2"
+  - text: 定制
+  - generic: "3"
+  - text: 付款
+  - generic: "4"
+  - text: 取杯
+- main:
+  - heading "请扫码付款" [level=1]
+  - paragraph: 用手机扫码，在“一杯 · 演示收银台”里确认付款。
+  - img "付款二维码"
+  - generic: 应付
+  - strong: ¥12.00
+  - generic: 经典奶茶
+  - generic: ¥12.00
+  - generic: 剩余 120 秒
+  - paragraph: 提示：手机扫码需要用 python run.py --lan 启动，并和电脑连同一个 Wi-Fi。
+- contentinfo:
+  - strong: 经典奶茶
+  - generic: 中杯 · 冰 · 半糖 · 不加料
+  - generic: 应付
+  - strong: ¥12.00
+  - button "取消订单"

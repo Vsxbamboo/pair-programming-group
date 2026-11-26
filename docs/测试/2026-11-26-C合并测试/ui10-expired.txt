@@ -1,0 +1,24 @@
+- banner:
+  - generic: 杯
+  - text: 一杯
+  - generic: YIBEI / DRINK LAB
+  - generic: 演示模式
+  - generic: 可以点单
+- list "点单流程":
+  - generic: "1"
+  - text: 选饮品
+  - generic: "2"
+  - text: 定制
+  - generic: "3"
+  - text: 付款
+  - generic: "4"
+  - text: 取杯
+- main:
+  - generic: ×
+  - heading "付款超时，订单已关闭" [level=1]
+  - paragraph: 没有产生扣款。
+  - paragraph: 订单号 M001-1795674953190-10
+  - button "按原配方重新下单"
+  - button "返回首页"
+- link "维护":
+  - /url: /admin

@@ -1,0 +1,40 @@
+{
+  "by_hour": {
+    "14": 5
+  },
+  "by_sugar": {
+    "HALF": 3,
+    "NONE": 2
+  },
+  "machine_id": null,
+  "order_count": 5,
+  "revenue_fen": 7800,
+  "since_ms": 0,
+  "top_combos": [
+    {
+      "count": 3,
+      "label": "经典奶茶 + 黑糖珍珠",
+      "recipe": {
+        "addon_ids": [
+          "pearl"
+        ],
+        "base_id": "milk_tea",
+        "size": "M",
+        "sugar": "HALF",
+        "temperature": "ICED"
+      }
+    },
+    {
+      "count": 2,
+      "label": "醇香拿铁",
+      "recipe": {
+        "addon_ids": [],
+        "base_id": "latte",
+        "size": "M",
+        "sugar": "HALF",
+        "temperature": "ICED"
+      }
+    }
+  ],
+  "until_ms": 1795675103797
+}

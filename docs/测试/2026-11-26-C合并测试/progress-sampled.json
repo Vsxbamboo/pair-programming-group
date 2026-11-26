@@ -1,0 +1,3088 @@
+[
+  {
+    "t": 1795674833.5974839,
+    "path": "/api/orders",
+    "request": {
+      "base_id": "milk_tea",
+      "addon_ids": [
+        "pearl"
+      ],
+      "size": "L",
+      "temperature": "ICED",
+      "sugar": "HALF"
+    },
+    "response": {
+      "created_at": 1795674833594,
+      "expires_at": 1795674953594,
+      "failure_reason": null,
+      "lines": [
+        {
+          "label": "经典奶茶",
+          "price_fen": 1200
+        },
+        {
+          "label": "黑糖珍珠",
+          "price_fen": 200
+        },
+        {
+          "label": "大杯",
+          "price_fen": 300
+        }
+      ],
+      "machine_id": "M001",
+      "order_id": "M001-1795674833594-6",
+      "payment": {
+        "method": "mock",
+        "qr_content": "mock-pay://M001-1795674833594-6?amount_fen=1700",
+        "status": "WAITING"
+      },
+      "recipe": {
+        "addon_ids": [
+          "pearl"
+        ],
+        "base_id": "milk_tea",
+        "size": "L",
+        "sugar": "HALF",
+        "temperature": "ICED"
+      },
+      "status": "AWAITING_PAYMENT",
+      "total_fen": 1700,
+      "updated_at": 1795674833594
+    }
+  },
+  {
+    "t": 1795674833.6036131,
+    "path": "/api/dev/payments/M001-1795674833594-6/succeed",
+    "request": {},
+    "response": {
+      "created_at": 1795674833594,
+      "expires_at": 1795674953594,
+      "failure_reason": null,
+      "lines": [
+        {
+          "label": "经典奶茶",
+          "price_fen": 1200
+        },
+        {
+          "label": "黑糖珍珠",
+          "price_fen": 200
+        },
+        {
+          "label": "大杯",
+          "price_fen": 300
+        }
+      ],
+      "machine_id": "M001",
+      "order_id": "M001-1795674833594-6",
+      "payment": {
+        "method": "mock",
+        "qr_content": "mock-pay://M001-1795674833594-6?amount_fen=1700",
+        "status": "SUCCESS"
+      },
+      "recipe": {
+        "addon_ids": [
+          "pearl"
+        ],
+        "base_id": "milk_tea",
+        "size": "L",
+        "sugar": "HALF",
+        "temperature": "ICED"
+      },
+      "status": "MAKING",
+      "total_fen": 1700,
+      "updated_at": 1795674833600
+    }
+  },
+  {
+    "t": 1795674833.609159,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 0,
+      "state": "RUNNING",
+      "step": "落杯"
+    }
+  },
+  {
+    "t": 1795674833.7351103,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 2,
+      "state": "RUNNING",
+      "step": "落杯"
+    }
+  },
+  {
+    "t": 1795674833.8594356,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 4,
+      "state": "RUNNING",
+      "step": "落杯"
+    }
+  },
+  {
+    "t": 1795674833.9845715,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 6,
+      "state": "RUNNING",
+      "step": "落杯"
+    }
+  },
+  {
+    "t": 1795674834.1050603,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 8,
+      "state": "RUNNING",
+      "step": "落杯"
+    }
+  },
+  {
+    "t": 1795674834.2357786,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 10,
+      "state": "RUNNING",
+      "step": "落杯"
+    }
+  },
+  {
+    "t": 1795674834.359758,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 12,
+      "state": "RUNNING",
+      "step": "落杯"
+    }
+  },
+  {
+    "t": 1795674834.4852045,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 14,
+      "state": "RUNNING",
+      "step": "落杯"
+    }
+  },
+  {
+    "t": 1795674834.6107666,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 16,
+      "state": "RUNNING",
+      "step": "落杯"
+    }
+  },
+  {
+    "t": 1795674834.7356045,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 18,
+      "state": "RUNNING",
+      "step": "加冰"
+    }
+  },
+  {
+    "t": 1795674834.8604243,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 20,
+      "state": "RUNNING",
+      "step": "加冰"
+    }
+  },
+  {
+    "t": 1795674834.9888797,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 23,
+      "state": "RUNNING",
+      "step": "加冰"
+    }
+  },
+  {
+    "t": 1795674835.114799,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 25,
+      "state": "RUNNING",
+      "step": "加冰"
+    }
+  },
+  {
+    "t": 1795674835.2416193,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 27,
+      "state": "RUNNING",
+      "step": "加冰"
+    }
+  },
+  {
+    "t": 1795674835.3670528,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 29,
+      "state": "RUNNING",
+      "step": "加冰"
+    }
+  },
+  {
+    "t": 1795674835.491627,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 31,
+      "state": "RUNNING",
+      "step": "加冰"
+    }
+  },
+  {
+    "t": 1795674835.6185799,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 33,
+      "state": "RUNNING",
+      "step": "加冰"
+    }
+  },
+  {
+    "t": 1795674835.7440245,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 35,
+      "state": "RUNNING",
+      "step": "注入饮品"
+    }
+  },
+  {
+    "t": 1795674835.8711698,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 37,
+      "state": "RUNNING",
+      "step": "注入饮品"
+    }
+  },
+  {
+    "t": 1795674835.9959857,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 39,
+      "state": "RUNNING",
+      "step": "注入饮品"
+    }
+  },
+  {
+    "t": 1795674836.1214592,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 41,
+      "state": "RUNNING",
+      "step": "注入饮品"
+    }
+  },
+  {
+    "t": 1795674836.2422416,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 44,
+      "state": "RUNNING",
+      "step": "注入饮品"
+    }
+  },
+  {
+    "t": 1795674836.372044,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 46,
+      "state": "RUNNING",
+      "step": "注入饮品"
+    }
+  },
+  {
+    "t": 1795674836.4989114,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 48,
+      "state": "RUNNING",
+      "step": "注入饮品"
+    }
+  },
+  {
+    "t": 1795674836.6258955,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 50,
+      "state": "RUNNING",
+      "step": "加糖"
+    }
+  },
+  {
+    "t": 1795674836.7520075,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 52,
+      "state": "RUNNING",
+      "step": "加糖"
+    }
+  },
+  {
+    "t": 1795674836.8775647,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 54,
+      "state": "RUNNING",
+      "step": "加糖"
+    }
+  },
+  {
+    "t": 1795674837.0047164,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 56,
+      "state": "RUNNING",
+      "step": "加糖"
+    }
+  },
+  {
+    "t": 1795674837.1303651,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 58,
+      "state": "RUNNING",
+      "step": "加糖"
+    }
+  },
+  {
+    "t": 1795674837.2591774,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 60,
+      "state": "RUNNING",
+      "step": "加糖"
+    }
+  },
+  {
+    "t": 1795674837.3861227,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 63,
+      "state": "RUNNING",
+      "step": "加糖"
+    }
+  },
+  {
+    "t": 1795674837.5111654,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 65,
+      "state": "RUNNING",
+      "step": "加糖"
+    }
+  },
+  {
+    "t": 1795674837.637633,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 67,
+      "state": "RUNNING",
+      "step": "加料"
+    }
+  },
+  {
+    "t": 1795674837.7621653,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 69,
+      "state": "RUNNING",
+      "step": "加料"
+    }
+  },
+  {
+    "t": 1795674837.8884635,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 71,
+      "state": "RUNNING",
+      "step": "加料"
+    }
+  },
+  {
+    "t": 1795674838.0160468,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 73,
+      "state": "RUNNING",
+      "step": "加料"
+    }
+  },
+  {
+    "t": 1795674838.1467776,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 75,
+      "state": "RUNNING",
+      "step": "加料"
+    }
+  },
+  {
+    "t": 1795674838.2710812,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 77,
+      "state": "RUNNING",
+      "step": "加料"
+    }
+  },
+  {
+    "t": 1795674838.3958445,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 79,
+      "state": "RUNNING",
+      "step": "加料"
+    }
+  },
+  {
+    "t": 1795674838.5220597,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 82,
+      "state": "RUNNING",
+      "step": "加料"
+    }
+  },
+  {
+    "t": 1795674838.6470003,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 84,
+      "state": "RUNNING",
+      "step": "封口"
+    }
+  },
+  {
+    "t": 1795674838.771871,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 86,
+      "state": "RUNNING",
+      "step": "封口"
+    }
+  },
+  {
+    "t": 1795674838.8975163,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 88,
+      "state": "RUNNING",
+      "step": "封口"
+    }
+  },
+  {
+    "t": 1795674839.023902,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 90,
+      "state": "RUNNING",
+      "step": "封口"
+    }
+  },
+  {
+    "t": 1795674839.1503453,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 92,
+      "state": "RUNNING",
+      "step": "封口"
+    }
+  },
+  {
+    "t": 1795674839.2771463,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 94,
+      "state": "RUNNING",
+      "step": "封口"
+    }
+  },
+  {
+    "t": 1795674839.402826,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 96,
+      "state": "RUNNING",
+      "step": "封口"
+    }
+  },
+  {
+    "t": 1795674839.528665,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 98,
+      "state": "RUNNING",
+      "step": "封口"
+    }
+  },
+  {
+    "t": 1795674839.6572073,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674839.7846737,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674839.91091,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674840.0363932,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674840.163606,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674840.2925348,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674840.4192681,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674840.545275,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674840.6699147,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674840.7954204,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674840.9221492,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674841.048466,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674841.1777906,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674841.3029842,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674841.4299617,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674841.556176,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674841.6824844,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674841.8099666,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674841.9353216,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674842.0625062,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674842.1891646,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674842.3150733,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674842.4403808,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674842.5686283,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674842.6942008,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674842.8217528,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674842.9463117,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674843.074034,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674843.205518,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674843.330622,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674843.457533,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674843.5842705,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674843.7098126,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674843.8330476,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674843.9609036,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674844.0860698,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674844.2068937,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674844.3348696,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674844.4611676,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674844.5876596,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674844.7138348,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674844.8366032,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674844.963602,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674845.0894074,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674845.2169225,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674845.341858,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674845.4708636,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674845.5982747,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674845.7246068,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674845.8515847,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674845.9788136,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674846.1064258,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674846.2318468,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674846.3578787,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674846.4860106,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674846.612601,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674846.7405145,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674846.8680642,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674846.9950664,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674847.1224573,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674847.2488391,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674847.3761902,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674847.5059218,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674847.633661,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674847.7619257,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674847.8899124,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674848.017074,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674848.1440418,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674848.271925,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674848.3986697,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674848.52405,
+    "path": "/api/orders/M001-1795674833594-6/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674833594-6",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674848.654537,
+    "path": "/api/orders/M001-1795674833594-6",
+    "request": null,
+    "response": {
+      "created_at": 1795674833594,
+      "expires_at": 1795674953594,
+      "failure_reason": null,
+      "lines": [
+        {
+          "label": "经典奶茶",
+          "price_fen": 1200
+        },
+        {
+          "label": "黑糖珍珠",
+          "price_fen": 200
+        },
+        {
+          "label": "大杯",
+          "price_fen": 300
+        }
+      ],
+      "machine_id": "M001",
+      "order_id": "M001-1795674833594-6",
+      "payment": {
+        "method": "mock",
+        "qr_content": "mock-pay://M001-1795674833594-6?amount_fen=1700",
+        "status": "SUCCESS"
+      },
+      "recipe": {
+        "addon_ids": [
+          "pearl"
+        ],
+        "base_id": "milk_tea",
+        "size": "L",
+        "sugar": "HALF",
+        "temperature": "ICED"
+      },
+      "status": "COMPLETED",
+      "total_fen": 1700,
+      "updated_at": 1795674839654
+    }
+  },
+  {
+    "t": 1795674848.6606376,
+    "path": "/api/orders",
+    "request": {
+      "base_id": "latte",
+      "addon_ids": [],
+      "size": "M",
+      "temperature": "HOT",
+      "sugar": "NONE"
+    },
+    "response": {
+      "created_at": 1795674848658,
+      "expires_at": 1795674968658,
+      "failure_reason": null,
+      "lines": [
+        {
+          "label": "醇香拿铁",
+          "price_fen": 1500
+        }
+      ],
+      "machine_id": "M001",
+      "order_id": "M001-1795674848658-7",
+      "payment": {
+        "method": "mock",
+        "qr_content": "mock-pay://M001-1795674848658-7?amount_fen=1500",
+        "status": "WAITING"
+      },
+      "recipe": {
+        "addon_ids": [],
+        "base_id": "latte",
+        "size": "M",
+        "sugar": "NONE",
+        "temperature": "HOT"
+      },
+      "status": "AWAITING_PAYMENT",
+      "total_fen": 1500,
+      "updated_at": 1795674848658
+    }
+  },
+  {
+    "t": 1795674848.6684976,
+    "path": "/api/dev/payments/M001-1795674848658-7/succeed",
+    "request": {},
+    "response": {
+      "created_at": 1795674848658,
+      "expires_at": 1795674968658,
+      "failure_reason": null,
+      "lines": [
+        {
+          "label": "醇香拿铁",
+          "price_fen": 1500
+        }
+      ],
+      "machine_id": "M001",
+      "order_id": "M001-1795674848658-7",
+      "payment": {
+        "method": "mock",
+        "qr_content": "mock-pay://M001-1795674848658-7?amount_fen=1500",
+        "status": "SUCCESS"
+      },
+      "recipe": {
+        "addon_ids": [],
+        "base_id": "latte",
+        "size": "M",
+        "sugar": "NONE",
+        "temperature": "HOT"
+      },
+      "status": "MAKING",
+      "total_fen": 1500,
+      "updated_at": 1795674848666
+    }
+  },
+  {
+    "t": 1795674848.6754673,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 0,
+      "state": "RUNNING",
+      "step": "落杯"
+    }
+  },
+  {
+    "t": 1795674848.8034508,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 2,
+      "state": "RUNNING",
+      "step": "落杯"
+    }
+  },
+  {
+    "t": 1795674848.9311607,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 4,
+      "state": "RUNNING",
+      "step": "落杯"
+    }
+  },
+  {
+    "t": 1795674849.0590482,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 6,
+      "state": "RUNNING",
+      "step": "落杯"
+    }
+  },
+  {
+    "t": 1795674849.1886199,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 8,
+      "state": "RUNNING",
+      "step": "落杯"
+    }
+  },
+  {
+    "t": 1795674849.314059,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 10,
+      "state": "RUNNING",
+      "step": "落杯"
+    }
+  },
+  {
+    "t": 1795674849.441533,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 12,
+      "state": "RUNNING",
+      "step": "落杯"
+    }
+  },
+  {
+    "t": 1795674849.5676005,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 14,
+      "state": "RUNNING",
+      "step": "落杯"
+    }
+  },
+  {
+    "t": 1795674849.693435,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 17,
+      "state": "RUNNING",
+      "step": "落杯"
+    }
+  },
+  {
+    "t": 1795674849.8205807,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 19,
+      "state": "RUNNING",
+      "step": "落杯"
+    }
+  },
+  {
+    "t": 1795674849.9463968,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 21,
+      "state": "RUNNING",
+      "step": "落杯"
+    }
+  },
+  {
+    "t": 1795674850.0734794,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 23,
+      "state": "RUNNING",
+      "step": "落杯"
+    }
+  },
+  {
+    "t": 1795674850.2007236,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 25,
+      "state": "RUNNING",
+      "step": "加热"
+    }
+  },
+  {
+    "t": 1795674850.3251445,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 27,
+      "state": "RUNNING",
+      "step": "加热"
+    }
+  },
+  {
+    "t": 1795674850.451989,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 29,
+      "state": "RUNNING",
+      "step": "加热"
+    }
+  },
+  {
+    "t": 1795674850.5797253,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 31,
+      "state": "RUNNING",
+      "step": "加热"
+    }
+  },
+  {
+    "t": 1795674850.706336,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 33,
+      "state": "RUNNING",
+      "step": "加热"
+    }
+  },
+  {
+    "t": 1795674850.8335478,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 36,
+      "state": "RUNNING",
+      "step": "加热"
+    }
+  },
+  {
+    "t": 1795674850.9598804,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 38,
+      "state": "RUNNING",
+      "step": "加热"
+    }
+  },
+  {
+    "t": 1795674851.0865335,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 40,
+      "state": "RUNNING",
+      "step": "加热"
+    }
+  },
+  {
+    "t": 1795674851.2121723,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 42,
+      "state": "RUNNING",
+      "step": "加热"
+    }
+  },
+  {
+    "t": 1795674851.3401623,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 44,
+      "state": "RUNNING",
+      "step": "加热"
+    }
+  },
+  {
+    "t": 1795674851.4687028,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 46,
+      "state": "RUNNING",
+      "step": "加热"
+    }
+  },
+  {
+    "t": 1795674851.5942464,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 48,
+      "state": "RUNNING",
+      "step": "加热"
+    }
+  },
+  {
+    "t": 1795674851.7203913,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 50,
+      "state": "RUNNING",
+      "step": "注入饮品"
+    }
+  },
+  {
+    "t": 1795674851.8465605,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 52,
+      "state": "RUNNING",
+      "step": "注入饮品"
+    }
+  },
+  {
+    "t": 1795674851.971262,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 55,
+      "state": "RUNNING",
+      "step": "注入饮品"
+    }
+  },
+  {
+    "t": 1795674852.0972204,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 57,
+      "state": "RUNNING",
+      "step": "注入饮品"
+    }
+  },
+  {
+    "t": 1795674852.224391,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 59,
+      "state": "RUNNING",
+      "step": "注入饮品"
+    }
+  },
+  {
+    "t": 1795674852.3544524,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 61,
+      "state": "RUNNING",
+      "step": "注入饮品"
+    }
+  },
+  {
+    "t": 1795674852.4846907,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 63,
+      "state": "RUNNING",
+      "step": "注入饮品"
+    }
+  },
+  {
+    "t": 1795674852.6148078,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 65,
+      "state": "RUNNING",
+      "step": "注入饮品"
+    }
+  },
+  {
+    "t": 1795674852.7435513,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 67,
+      "state": "RUNNING",
+      "step": "注入饮品"
+    }
+  },
+  {
+    "t": 1795674852.8702881,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 70,
+      "state": "RUNNING",
+      "step": "注入饮品"
+    }
+  },
+  {
+    "t": 1795674852.9973533,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 72,
+      "state": "RUNNING",
+      "step": "注入饮品"
+    }
+  },
+  {
+    "t": 1795674853.1243045,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 74,
+      "state": "RUNNING",
+      "step": "注入饮品"
+    }
+  },
+  {
+    "t": 1795674853.252383,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 76,
+      "state": "RUNNING",
+      "step": "封口"
+    }
+  },
+  {
+    "t": 1795674853.381693,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 78,
+      "state": "RUNNING",
+      "step": "封口"
+    }
+  },
+  {
+    "t": 1795674853.5104322,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 80,
+      "state": "RUNNING",
+      "step": "封口"
+    }
+  },
+  {
+    "t": 1795674853.6378593,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 82,
+      "state": "RUNNING",
+      "step": "封口"
+    }
+  },
+  {
+    "t": 1795674853.7651675,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 84,
+      "state": "RUNNING",
+      "step": "封口"
+    }
+  },
+  {
+    "t": 1795674853.8935244,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 87,
+      "state": "RUNNING",
+      "step": "封口"
+    }
+  },
+  {
+    "t": 1795674854.0218022,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 89,
+      "state": "RUNNING",
+      "step": "封口"
+    }
+  },
+  {
+    "t": 1795674854.151709,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 91,
+      "state": "RUNNING",
+      "step": "封口"
+    }
+  },
+  {
+    "t": 1795674854.2807372,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 93,
+      "state": "RUNNING",
+      "step": "封口"
+    }
+  },
+  {
+    "t": 1795674854.4064121,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 95,
+      "state": "RUNNING",
+      "step": "封口"
+    }
+  },
+  {
+    "t": 1795674854.5331082,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 97,
+      "state": "RUNNING",
+      "step": "封口"
+    }
+  },
+  {
+    "t": 1795674854.6592104,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 99,
+      "state": "RUNNING",
+      "step": "封口"
+    }
+  },
+  {
+    "t": 1795674854.7863677,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674854.915215,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674855.0433187,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674855.1791952,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674855.3046732,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674855.4305575,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674855.5557737,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674855.6821306,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674855.807977,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674855.9346159,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674856.062169,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674856.1867309,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674856.3173313,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674856.4463198,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674856.573292,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674856.699236,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674856.8256013,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674856.9517221,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674857.0807495,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674857.2083414,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674857.3347726,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674857.4643912,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674857.588234,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674857.7149804,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674857.8441136,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674857.970999,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674858.0967932,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674858.222066,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674858.3470073,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674858.4739954,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674858.6001742,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674858.7258985,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674858.8517475,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674858.9727473,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674859.1042125,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674859.2312682,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674859.3577445,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674859.4828167,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674859.6089306,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674859.7326448,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674859.8569055,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674859.985499,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674860.1126156,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674860.2420025,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674860.370128,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674860.495499,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674860.6212535,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674860.7479627,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674860.8752344,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674861.0030842,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674861.1300414,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674861.2565658,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674861.384139,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674861.5106604,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674861.637376,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674861.7646155,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674861.891848,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674862.0187643,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674862.1462345,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674862.273192,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674862.4001944,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674862.5262296,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674862.6514196,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674862.7790346,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674862.904753,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674863.0323515,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674863.159586,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674863.2854846,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674863.4129536,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674863.5437603,
+    "path": "/api/orders/M001-1795674848658-7/progress",
+    "request": null,
+    "response": {
+      "fault": null,
+      "order_id": "M001-1795674848658-7",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  },
+  {
+    "t": 1795674863.6768765,
+    "path": "/api/orders/M001-1795674848658-7",
+    "request": null,
+    "response": {
+      "created_at": 1795674848658,
+      "expires_at": 1795674968658,
+      "failure_reason": null,
+      "lines": [
+        {
+          "label": "醇香拿铁",
+          "price_fen": 1500
+        }
+      ],
+      "machine_id": "M001",
+      "order_id": "M001-1795674848658-7",
+      "payment": {
+        "method": "mock",
+        "qr_content": "mock-pay://M001-1795674848658-7?amount_fen=1500",
+        "status": "SUCCESS"
+      },
+      "recipe": {
+        "addon_ids": [],
+        "base_id": "latte",
+        "size": "M",
+        "sugar": "NONE",
+        "temperature": "HOT"
+      },
+      "status": "COMPLETED",
+      "total_fen": 1500,
+      "updated_at": 1795674854783
+    }
+  }
+]

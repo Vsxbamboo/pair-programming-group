@@ -1,0 +1,20 @@
+[
+  {
+    "bodyWidth": 800,
+    "height": 1280,
+    "scrollWidth": 800,
+    "width": 800
+  },
+  {
+    "bodyWidth": 1080,
+    "height": 1920,
+    "scrollWidth": 1080,
+    "width": 1080
+  },
+  {
+    "bodyWidth": 1280,
+    "height": 800,
+    "scrollWidth": 1280,
+    "width": 1280
+  }
+]

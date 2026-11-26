@@ -1,0 +1,134 @@
+[
+  {
+    "material": {
+      "capacity": 5000,
+      "id": "black_tea",
+      "name": "红茶液",
+      "unit": "mL",
+      "warn_threshold": 800
+    },
+    "quantity": 4240,
+    "status": "OK"
+  },
+  {
+    "material": {
+      "capacity": 5000,
+      "id": "green_tea",
+      "name": "茉莉绿茶液",
+      "unit": "mL",
+      "warn_threshold": 800
+    },
+    "quantity": 5000,
+    "status": "OK"
+  },
+  {
+    "material": {
+      "capacity": 3000,
+      "id": "coffee",
+      "name": "咖啡液",
+      "unit": "mL",
+      "warn_threshold": 500
+    },
+    "quantity": 2760,
+    "status": "OK"
+  },
+  {
+    "material": {
+      "capacity": 5000,
+      "id": "milk",
+      "name": "牛奶",
+      "unit": "mL",
+      "warn_threshold": 800
+    },
+    "quantity": 4030,
+    "status": "OK"
+  },
+  {
+    "material": {
+      "capacity": 2000,
+      "id": "lemon_juice",
+      "name": "柠檬汁",
+      "unit": "mL",
+      "warn_threshold": 300
+    },
+    "quantity": 2000,
+    "status": "OK"
+  },
+  {
+    "material": {
+      "capacity": 5000,
+      "id": "soda",
+      "name": "气泡水",
+      "unit": "mL",
+      "warn_threshold": 800
+    },
+    "quantity": 5000,
+    "status": "OK"
+  },
+  {
+    "material": {
+      "capacity": 2000,
+      "id": "syrup",
+      "name": "糖浆",
+      "unit": "mL",
+      "warn_threshold": 300
+    },
+    "quantity": 1943,
+    "status": "OK"
+  },
+  {
+    "material": {
+      "capacity": 5000,
+      "id": "ice",
+      "name": "冰块",
+      "unit": "g",
+      "warn_threshold": 800
+    },
+    "quantity": 4696,
+    "status": "OK"
+  },
+  {
+    "material": {
+      "capacity": 2000,
+      "id": "pearl",
+      "name": "黑糖珍珠",
+      "unit": "g",
+      "warn_threshold": 300
+    },
+    "quantity": 1920,
+    "status": "OK"
+  },
+  {
+    "material": {
+      "capacity": 1500,
+      "id": "pudding",
+      "name": "布丁",
+      "unit": "g",
+      "warn_threshold": 200
+    },
+    "quantity": 150,
+    "status": "LOW"
+  },
+  {
+    "material": {
+      "capacity": 1500,
+      "id": "coconut",
+      "name": "椰果",
+      "unit": "g",
+      "warn_threshold": 200
+    },
+    "quantity": 500,
+    "status": "OK"
+  },
+  {
+    "material": {
+      "capacity": 200,
+      "id": "cup",
+      "name": "杯子",
+      "unit": "个",
+      "warn_threshold": 20
+    },
+    "quantity": 195,
+    "status": "OK"
+  }
+]

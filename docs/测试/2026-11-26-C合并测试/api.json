@@ -1,0 +1,1122 @@
+[
+  [
+    "POST",
+    "/orders",
+    201,
+    {
+      "created_at": 1795674281243,
+      "expires_at": 1795674401243,
+      "failure_reason": null,
+      "lines": [
+        {
+          "label": "经典奶茶",
+          "price_fen": 1200
+        },
+        {
+          "label": "黑糖珍珠",
+          "price_fen": 200
+        },
+        {
+          "label": "大杯",
+          "price_fen": 300
+        }
+      ],
+      "machine_id": "M001",
+      "order_id": "M001-1795674281243-1",
+      "payment": {
+        "method": "mock",
+        "qr_content": "mock-pay://M001-1795674281243-1?amount_fen=1700",
+        "status": "WAITING"
+      },
+      "recipe": {
+        "addon_ids": [
+          "pearl"
+        ],
+        "base_id": "milk_tea",
+        "size": "L",
+        "sugar": "HALF",
+        "temperature": "ICED"
+      },
+      "status": "AWAITING_PAYMENT",
+      "total_fen": 1700,
+      "updated_at": 1795674281243
+    }
+  ],
+  [
+    "POST",
+    "/dev/payments/M001-1795674281243-1/succeed",
+    200,
+    {
+      "created_at": 1795674281243,
+      "expires_at": 1795674401243,
+      "failure_reason": null,
+      "lines": [
+        {
+          "label": "经典奶茶",
+          "price_fen": 1200
+        },
+        {
+          "label": "黑糖珍珠",
+          "price_fen": 200
+        },
+        {
+          "label": "大杯",
+          "price_fen": 300
+        }
+      ],
+      "machine_id": "M001",
+      "order_id": "M001-1795674281243-1",
+      "payment": {
+        "method": "mock",
+        "qr_content": "mock-pay://M001-1795674281243-1?amount_fen=1700",
+        "status": "SUCCESS"
+      },
+      "recipe": {
+        "addon_ids": [
+          "pearl"
+        ],
+        "base_id": "milk_tea",
+        "size": "L",
+        "sugar": "HALF",
+        "temperature": "ICED"
+      },
+      "status": "MAKING",
+      "total_fen": 1700,
+      "updated_at": 1795674281254
+    }
+  ],
+  [
+    "GET",
+    "/orders/M001-1795674281243-1/progress",
+    200,
+    {
+      "fault": null,
+      "order_id": "M001-1795674281243-1",
+      "progress": 0,
+      "state": "RUNNING",
+      "step": "落杯"
+    }
+  ],
+  [
+    "GET",
+    "/orders/M001-1795674281243-1/progress",
+    200,
+    {
+      "fault": null,
+      "order_id": "M001-1795674281243-1",
+      "progress": 16,
+      "state": "RUNNING",
+      "step": "落杯"
+    }
+  ],
+  [
+    "GET",
+    "/orders/M001-1795674281243-1/progress",
+    200,
+    {
+      "fault": null,
+      "order_id": "M001-1795674281243-1",
+      "progress": 33,
+      "state": "RUNNING",
+      "step": "加冰"
+    }
+  ],
+  [
+    "GET",
+    "/orders/M001-1795674281243-1/progress",
+    200,
+    {
+      "fault": null,
+      "order_id": "M001-1795674281243-1",
+      "progress": 50,
+      "state": "RUNNING",
+      "step": "加糖"
+    }
+  ],
+  [
+    "GET",
+    "/orders/M001-1795674281243-1/progress",
+    200,
+    {
+      "fault": null,
+      "order_id": "M001-1795674281243-1",
+      "progress": 67,
+      "state": "RUNNING",
+      "step": "加料"
+    }
+  ],
+  [
+    "GET",
+    "/orders/M001-1795674281243-1/progress",
+    200,
+    {
+      "fault": null,
+      "order_id": "M001-1795674281243-1",
+      "progress": 83,
+      "state": "RUNNING",
+      "step": "加料"
+    }
+  ],
+  [
+    "GET",
+    "/orders/M001-1795674281243-1/progress",
+    200,
+    {
+      "fault": null,
+      "order_id": "M001-1795674281243-1",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  ],
+  [
+    "GET",
+    "/orders/M001-1795674281243-1",
+    200,
+    {
+      "created_at": 1795674281243,
+      "expires_at": 1795674401243,
+      "failure_reason": null,
+      "lines": [
+        {
+          "label": "经典奶茶",
+          "price_fen": 1200
+        },
+        {
+          "label": "黑糖珍珠",
+          "price_fen": 200
+        },
+        {
+          "label": "大杯",
+          "price_fen": 300
+        }
+      ],
+      "machine_id": "M001",
+      "order_id": "M001-1795674281243-1",
+      "payment": {
+        "method": "mock",
+        "qr_content": "mock-pay://M001-1795674281243-1?amount_fen=1700",
+        "status": "SUCCESS"
+      },
+      "recipe": {
+        "addon_ids": [
+          "pearl"
+        ],
+        "base_id": "milk_tea",
+        "size": "L",
+        "sugar": "HALF",
+        "temperature": "ICED"
+      },
+      "status": "COMPLETED",
+      "total_fen": 1700,
+      "updated_at": 1795674287288
+    }
+  ],
+  [
+    "GET",
+    "/admin/stats",
+    200,
+    {
+      "by_hour": {
+        "14": 1
+      },
+      "by_sugar": {
+        "HALF": 1
+      },
+      "machine_id": null,
+      "order_count": 1,
+      "revenue_fen": 1700,
+      "since_ms": 0,
+      "top_combos": [
+        {
+          "count": 1,
+          "label": "经典奶茶 + 黑糖珍珠",
+          "recipe": {
+            "addon_ids": [
+              "pearl"
+            ],
+            "base_id": "milk_tea",
+            "size": "M",
+            "sugar": "HALF",
+            "temperature": "ICED"
+          }
+        }
+      ],
+      "until_ms": 1795674287302
+    }
+  ],
+  [
+    "POST",
+    "/orders",
+    201,
+    {
+      "created_at": 1795674287312,
+      "expires_at": 1795674407312,
+      "failure_reason": null,
+      "lines": [
+        {
+          "label": "醇香拿铁",
+          "price_fen": 1500
+        }
+      ],
+      "machine_id": "M001",
+      "order_id": "M001-1795674287312-2",
+      "payment": {
+        "method": "mock",
+        "qr_content": "mock-pay://M001-1795674287312-2?amount_fen=1500",
+        "status": "WAITING"
+      },
+      "recipe": {
+        "addon_ids": [],
+        "base_id": "latte",
+        "size": "M",
+        "sugar": "HALF",
+        "temperature": "HOT"
+      },
+      "status": "AWAITING_PAYMENT",
+      "total_fen": 1500,
+      "updated_at": 1795674287312
+    }
+  ],
+  [
+    "POST",
+    "/dev/payments/M001-1795674287312-2/succeed",
+    200,
+    {
+      "created_at": 1795674287312,
+      "expires_at": 1795674407312,
+      "failure_reason": null,
+      "lines": [
+        {
+          "label": "醇香拿铁",
+          "price_fen": 1500
+        }
+      ],
+      "machine_id": "M001",
+      "order_id": "M001-1795674287312-2",
+      "payment": {
+        "method": "mock",
+        "qr_content": "mock-pay://M001-1795674287312-2?amount_fen=1500",
+        "status": "SUCCESS"
+      },
+      "recipe": {
+        "addon_ids": [],
+        "base_id": "latte",
+        "size": "M",
+        "sugar": "HALF",
+        "temperature": "HOT"
+      },
+      "status": "MAKING",
+      "total_fen": 1500,
+      "updated_at": 1795674287314
+    }
+  ],
+  [
+    "GET",
+    "/orders/M001-1795674287312-2/progress",
+    200,
+    {
+      "fault": null,
+      "order_id": "M001-1795674287312-2",
+      "progress": 0,
+      "state": "RUNNING",
+      "step": "落杯"
+    }
+  ],
+  [
+    "GET",
+    "/orders/M001-1795674287312-2/progress",
+    200,
+    {
+      "fault": null,
+      "order_id": "M001-1795674287312-2",
+      "progress": 16,
+      "state": "RUNNING",
+      "step": "落杯"
+    }
+  ],
+  [
+    "GET",
+    "/orders/M001-1795674287312-2/progress",
+    200,
+    {
+      "fault": null,
+      "order_id": "M001-1795674287312-2",
+      "progress": 33,
+      "state": "RUNNING",
+      "step": "加热"
+    }
+  ],
+  [
+    "GET",
+    "/orders/M001-1795674287312-2/progress",
+    200,
+    {
+      "fault": null,
+      "order_id": "M001-1795674287312-2",
+      "progress": 50,
+      "state": "RUNNING",
+      "step": "注入饮品"
+    }
+  ],
+  [
+    "GET",
+    "/orders/M001-1795674287312-2/progress",
+    200,
+    {
+      "fault": null,
+      "order_id": "M001-1795674287312-2",
+      "progress": 67,
+      "state": "RUNNING",
+      "step": "加糖"
+    }
+  ],
+  [
+    "GET",
+    "/orders/M001-1795674287312-2/progress",
+    200,
+    {
+      "fault": null,
+      "order_id": "M001-1795674287312-2",
+      "progress": 83,
+      "state": "RUNNING",
+      "step": "封口"
+    }
+  ],
+  [
+    "GET",
+    "/orders/M001-1795674287312-2/progress",
+    200,
+    {
+      "fault": null,
+      "order_id": "M001-1795674287312-2",
+      "progress": 100,
+      "state": "DONE",
+      "step": "出杯完成"
+    }
+  ],
+  [
+    "GET",
+    "/admin/stats",
+    200,
+    {
+      "by_hour": {
+        "14": 2
+      },
+      "by_sugar": {
+        "HALF": 2
+      },
+      "machine_id": null,
+      "order_count": 2,
+      "revenue_fen": 3200,
+      "since_ms": 0,
+      "top_combos": [
+        {
+          "count": 1,
+          "label": "经典奶茶 + 黑糖珍珠",
+          "recipe": {
+            "addon_ids": [
+              "pearl"
+            ],
+            "base_id": "milk_tea",
+            "size": "M",
+            "sugar": "HALF",
+            "temperature": "ICED"
+          }
+        },
+        {
+          "count": 1,
+          "label": "醇香拿铁",
+          "recipe": {
+            "addon_ids": [],
+            "base_id": "latte",
+            "size": "M",
+            "sugar": "HALF",
+            "temperature": "ICED"
+          }
+        }
+      ],
+      "until_ms": 1795674293364
+    }
+  ],
+  [
+    "POST",
+    "/orders",
+    201,
+    {
+      "created_at": 1795674293369,
+      "expires_at": 1795674413369,
+      "failure_reason": null,
+      "lines": [
+        {
+          "label": "经典奶茶",
+          "price_fen": 1200
+        }
+      ],
+      "machine_id": "M001",
+      "order_id": "M001-1795674293369-3",
+      "payment": {
+        "method": "mock",
+        "qr_content": "mock-pay://M001-1795674293369-3?amount_fen=1200",
+        "status": "WAITING"
+      },
+      "recipe": {
+        "addon_ids": [],
+        "base_id": "milk_tea",
+        "size": "M",
+        "sugar": "HALF",
+        "temperature": "ICED"
+      },
+      "status": "AWAITING_PAYMENT",
+      "total_fen": 1200,
+      "updated_at": 1795674293369
+    }
+  ],
+  [
+    "POST",
+    "/dev/payments/M001-1795674293369-3/succeed",
+    200,
+    {
+      "created_at": 1795674293369,
+      "expires_at": 1795674413369,
+      "failure_reason": null,
+      "lines": [
+        {
+          "label": "经典奶茶",
+          "price_fen": 1200
+        }
+      ],
+      "machine_id": "M001",
+      "order_id": "M001-1795674293369-3",
+      "payment": {
+        "method": "mock",
+        "qr_content": "mock-pay://M001-1795674293369-3?amount_fen=1200",
+        "status": "SUCCESS"
+      },
+      "recipe": {
+        "addon_ids": [],
+        "base_id": "milk_tea",
+        "size": "M",
+        "sugar": "HALF",
+        "temperature": "ICED"
+      },
+      "status": "MAKING",
+      "total_fen": 1200,
+      "updated_at": 1795674293372
+    }
+  ],
+  [
+    "POST",
+    "/dev/machine/faults",
+    200,
+    {
+      "busy": false,
+      "faults": [
+        "PUMP_ERROR"
+      ],
+      "machine_id": "M001",
+      "online": false
+    }
+  ],
+  [
+    "GET",
+    "/orders/M001-1795674293369-3",
+    200,
+    {
+      "created_at": 1795674293369,
+      "expires_at": 1795674413369,
+      "failure_reason": "制作故障：PUMP_ERROR",
+      "lines": [
+        {
+          "label": "经典奶茶",
+          "price_fen": 1200
+        }
+      ],
+      "machine_id": "M001",
+      "order_id": "M001-1795674293369-3",
+      "payment": {
+        "method": "mock",
+        "qr_content": "mock-pay://M001-1795674293369-3?amount_fen=1200",
+        "status": "SUCCESS"
+      },
+      "recipe": {
+        "addon_ids": [],
+        "base_id": "milk_tea",
+        "size": "M",
+        "sugar": "HALF",
+        "temperature": "ICED"
+      },
+      "status": "PRODUCTION_FAILED",
+      "total_fen": 1200,
+      "updated_at": 1795674293384
+    }
+  ],
+  [
+    "POST",
+    "/admin/orders/M001-1795674293369-3/refund",
+    200,
+    {
+      "created_at": 1795674293369,
+      "expires_at": 1795674413369,
+      "failure_reason": "制作故障：PUMP_ERROR",
+      "lines": [
+        {
+          "label": "经典奶茶",
+          "price_fen": 1200
+        }
+      ],
+      "machine_id": "M001",
+      "order_id": "M001-1795674293369-3",
+      "payment": {
+        "method": "mock",
+        "qr_content": "mock-pay://M001-1795674293369-3?amount_fen=1200",
+        "status": "REFUNDED"
+      },
+      "recipe": {
+        "addon_ids": [],
+        "base_id": "milk_tea",
+        "size": "M",
+        "sugar": "HALF",
+        "temperature": "ICED"
+      },
+      "status": "REFUNDED",
+      "total_fen": 1200,
+      "updated_at": 1795674293390
+    }
+  ],
+  [
+    "POST",
+    "/admin/machine/clear-fault",
+    200,
+    {
+      "busy": false,
+      "faults": [],
+      "machine_id": "M001",
+      "online": true
+    }
+  ],
+  [
+    "GET",
+    "/admin/stock",
+    200,
+    [
+      {
+        "material": {
+          "capacity": 5000,
+          "id": "black_tea",
+          "name": "红茶液",
+          "unit": "mL",
+          "warn_threshold": 800
+        },
+        "quantity": 4520,
+        "status": "OK"
+      },
+      {
+        "material": {
+          "capacity": 5000,
+          "id": "green_tea",
+          "name": "茉莉绿茶液",
+          "unit": "mL",
+          "warn_threshold": 800
+        },
+        "quantity": 5000,
+        "status": "OK"
+      },
+      {
+        "material": {
+          "capacity": 3000,
+          "id": "coffee",
+          "name": "咖啡液",
+          "unit": "mL",
+          "warn_threshold": 500
+        },
+        "quantity": 2880,
+        "status": "OK"
+      },
+      {
+        "material": {
+          "capacity": 5000,
+          "id": "milk",
+          "name": "牛奶",
+          "unit": "mL",
+          "warn_threshold": 800
+        },
+        "quantity": 4440,
+        "status": "OK"
+      },
+      {
+        "material": {
+          "capacity": 2000,
+          "id": "lemon_juice",
+          "name": "柠檬汁",
+          "unit": "mL",
+          "warn_threshold": 300
+        },
+        "quantity": 2000,
+        "status": "OK"
+      },
+      {
+        "material": {
+          "capacity": 5000,
+          "id": "soda",
+          "name": "气泡水",
+          "unit": "mL",
+          "warn_threshold": 800
+        },
+        "quantity": 5000,
+        "status": "OK"
+      },
+      {
+        "material": {
+          "capacity": 2000,
+          "id": "syrup",
+          "name": "糖浆",
+          "unit": "mL",
+          "warn_threshold": 300
+        },
+        "quantity": 1949,
+        "status": "OK"
+      },
+      {
+        "material": {
+          "capacity": 5000,
+          "id": "ice",
+          "name": "冰块",
+          "unit": "g",
+          "warn_threshold": 800
+        },
+        "quantity": 4808,
+        "status": "OK"
+      },
+      {
+        "material": {
+          "capacity": 2000,
+          "id": "pearl",
+          "name": "黑糖珍珠",
+          "unit": "g",
+          "warn_threshold": 300
+        },
+        "quantity": 1960,
+        "status": "OK"
+      },
+      {
+        "material": {
+          "capacity": 1500,
+          "id": "pudding",
+          "name": "布丁",
+          "unit": "g",
+          "warn_threshold": 200
+        },
+        "quantity": 150,
+        "status": "LOW"
+      },
+      {
+        "material": {
+          "capacity": 1500,
+          "id": "coconut",
+          "name": "椰果",
+          "unit": "g",
+          "warn_threshold": 200
+        },
+        "quantity": 0,
+        "status": "EMPTY"
+      },
+      {
+        "material": {
+          "capacity": 200,
+          "id": "cup",
+          "name": "杯子",
+          "unit": "个",
+          "warn_threshold": 20
+        },
+        "quantity": 197,
+        "status": "OK"
+      }
+    ]
+  ],
+  [
+    "POST",
+    "/admin/restock",
+    400,
+    {
+      "error": {
+        "code": "INVALID_ARGUMENT",
+        "message": "补货数量必须是正整数"
+      }
+    }
+  ],
+  [
+    "GET",
+    "/admin/stock",
+    200,
+    [
+      {
+        "material": {
+          "capacity": 5000,
+          "id": "black_tea",
+          "name": "红茶液",
+          "unit": "mL",
+          "warn_threshold": 800
+        },
+        "quantity": 4520,
+        "status": "OK"
+      },
+      {
+        "material": {
+          "capacity": 5000,
+          "id": "green_tea",
+          "name": "茉莉绿茶液",
+          "unit": "mL",
+          "warn_threshold": 800
+        },
+        "quantity": 5000,
+        "status": "OK"
+      },
+      {
+        "material": {
+          "capacity": 3000,
+          "id": "coffee",
+          "name": "咖啡液",
+          "unit": "mL",
+          "warn_threshold": 500
+        },
+        "quantity": 2880,
+        "status": "OK"
+      },
+      {
+        "material": {
+          "capacity": 5000,
+          "id": "milk",
+          "name": "牛奶",
+          "unit": "mL",
+          "warn_threshold": 800
+        },
+        "quantity": 4440,
+        "status": "OK"
+      },
+      {
+        "material": {
+          "capacity": 2000,
+          "id": "lemon_juice",
+          "name": "柠檬汁",
+          "unit": "mL",
+          "warn_threshold": 300
+        },
+        "quantity": 2000,
+        "status": "OK"
+      },
+      {
+        "material": {
+          "capacity": 5000,
+          "id": "soda",
+          "name": "气泡水",
+          "unit": "mL",
+          "warn_threshold": 800
+        },
+        "quantity": 5000,
+        "status": "OK"
+      },
+      {
+        "material": {
+          "capacity": 2000,
+          "id": "syrup",
+          "name": "糖浆",
+          "unit": "mL",
+          "warn_threshold": 300
+        },
+        "quantity": 1949,
+        "status": "OK"
+      },
+      {
+        "material": {
+          "capacity": 5000,
+          "id": "ice",
+          "name": "冰块",
+          "unit": "g",
+          "warn_threshold": 800
+        },
+        "quantity": 4808,
+        "status": "OK"
+      },
+      {
+        "material": {
+          "capacity": 2000,
+          "id": "pearl",
+          "name": "黑糖珍珠",
+          "unit": "g",
+          "warn_threshold": 300
+        },
+        "quantity": 1960,
+        "status": "OK"
+      },
+      {
+        "material": {
+          "capacity": 1500,
+          "id": "pudding",
+          "name": "布丁",
+          "unit": "g",
+          "warn_threshold": 200
+        },
+        "quantity": 150,
+        "status": "LOW"
+      },
+      {
+        "material": {
+          "capacity": 1500,
+          "id": "coconut",
+          "name": "椰果",
+          "unit": "g",
+          "warn_threshold": 200
+        },
+        "quantity": 0,
+        "status": "EMPTY"
+      },
+      {
+        "material": {
+          "capacity": 200,
+          "id": "cup",
+          "name": "杯子",
+          "unit": "个",
+          "warn_threshold": 20
+        },
+        "quantity": 197,
+        "status": "OK"
+      }
+    ]
+  ],
+  [
+    "POST",
+    "/admin/restock",
+    200,
+    {
+      "material": {
+        "capacity": 1500,
+        "id": "coconut",
+        "name": "椰果",
+        "unit": "g",
+        "warn_threshold": 200
+      },
+      "quantity": 500,
+      "status": "OK"
+    }
+  ],
+  [
+    "GET",
+    "/admin/restocks",
+    200,
+    [
+      {
+        "created_at": 1795674293417,
+        "material_id": "coconut",
+        "operator": "tester",
+        "quantity": 500,
+        "record_id": 1
+      }
+    ]
+  ],
+  [
+    "GET",
+    "/admin/stock",
+    200,
+    [
+      {
+        "material": {
+          "capacity": 5000,
+          "id": "black_tea",
+          "name": "红茶液",
+          "unit": "mL",
+          "warn_threshold": 800
+        },
+        "quantity": 4520,
+        "status": "OK"
+      },
+      {
+        "material": {
+          "capacity": 5000,
+          "id": "green_tea",
+          "name": "茉莉绿茶液",
+          "unit": "mL",
+          "warn_threshold": 800
+        },
+        "quantity": 5000,
+        "status": "OK"
+      },
+      {
+        "material": {
+          "capacity": 3000,
+          "id": "coffee",
+          "name": "咖啡液",
+          "unit": "mL",
+          "warn_threshold": 500
+        },
+        "quantity": 2880,
+        "status": "OK"
+      },
+      {
+        "material": {
+          "capacity": 5000,
+          "id": "milk",
+          "name": "牛奶",
+          "unit": "mL",
+          "warn_threshold": 800
+        },
+        "quantity": 4440,
+        "status": "OK"
+      },
+      {
+        "material": {
+          "capacity": 2000,
+          "id": "lemon_juice",
+          "name": "柠檬汁",
+          "unit": "mL",
+          "warn_threshold": 300
+        },
+        "quantity": 2000,
+        "status": "OK"
+      },
+      {
+        "material": {
+          "capacity": 5000,
+          "id": "soda",
+          "name": "气泡水",
+          "unit": "mL",
+          "warn_threshold": 800
+        },
+        "quantity": 5000,
+        "status": "OK"
+      },
+      {
+        "material": {
+          "capacity": 2000,
+          "id": "syrup",
+          "name": "糖浆",
+          "unit": "mL",
+          "warn_threshold": 300
+        },
+        "quantity": 1949,
+        "status": "OK"
+      },
+      {
+        "material": {
+          "capacity": 5000,
+          "id": "ice",
+          "name": "冰块",
+          "unit": "g",
+          "warn_threshold": 800
+        },
+        "quantity": 4808,
+        "status": "OK"
+      },
+      {
+        "material": {
+          "capacity": 2000,
+          "id": "pearl",
+          "name": "黑糖珍珠",
+          "unit": "g",
+          "warn_threshold": 300
+        },
+        "quantity": 1960,
+        "status": "OK"
+      },
+      {
+        "material": {
+          "capacity": 1500,
+          "id": "pudding",
+          "name": "布丁",
+          "unit": "g",
+          "warn_threshold": 200
+        },
+        "quantity": 150,
+        "status": "LOW"
+      },
+      {
+        "material": {
+          "capacity": 1500,
+          "id": "coconut",
+          "name": "椰果",
+          "unit": "g",
+          "warn_threshold": 200
+        },
+        "quantity": 500,
+        "status": "OK"
+      },
+      {
+        "material": {
+          "capacity": 200,
+          "id": "cup",
+          "name": "杯子",
+          "unit": "个",
+          "warn_threshold": 20
+        },
+        "quantity": 197,
+        "status": "OK"
+      }
+    ]
+  ],
+  [
+    "POST",
+    "/orders",
+    201,
+    {
+      "created_at": 1795674293434,
+      "expires_at": 1795674413434,
+      "failure_reason": null,
+      "lines": [
+        {
+          "label": "经典奶茶",
+          "price_fen": 1200
+        }
+      ],
+      "machine_id": "M001",
+      "order_id": "M001-1795674293434-4",
+      "payment": {
+        "method": "mock",
+        "qr_content": "mock-pay://M001-1795674293434-4?amount_fen=1200",
+        "status": "WAITING"
+      },
+      "recipe": {
+        "addon_ids": [],
+        "base_id": "milk_tea",
+        "size": "M",
+        "sugar": "HALF",
+        "temperature": "ICED"
+      },
+      "status": "AWAITING_PAYMENT",
+      "total_fen": 1200,
+      "updated_at": 1795674293434
+    }
+  ],
+  [
+    "POST",
+    "/orders/M001-1795674293434-4/cancel",
+    200,
+    {
+      "created_at": 1795674293434,
+      "expires_at": 1795674413434,
+      "failure_reason": null,
+      "lines": [
+        {
+          "label": "经典奶茶",
+          "price_fen": 1200
+        }
+      ],
+      "machine_id": "M001",
+      "order_id": "M001-1795674293434-4",
+      "payment": {
+        "method": "mock",
+        "qr_content": "mock-pay://M001-1795674293434-4?amount_fen=1200",
+        "status": "CLOSED"
+      },
+      "recipe": {
+        "addon_ids": [],
+        "base_id": "milk_tea",
+        "size": "M",
+        "sugar": "HALF",
+        "temperature": "ICED"
+      },
+      "status": "CANCELLED",
+      "total_fen": 1200,
+      "updated_at": 1795674293439
+    }
+  ]
+]

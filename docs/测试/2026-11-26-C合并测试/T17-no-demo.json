@@ -1,0 +1,122 @@
+[
+  {
+    "method": "GET",
+    "path": "/api/config",
+    "request": null,
+    "status": 200,
+    "response": {
+      "demo": false,
+      "machine_id": "M001",
+      "pay_base_url": "http://127.0.0.1:3000",
+      "payment_method": "mock"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/admin/orders",
+    "request": null,
+    "status": 200,
+    "response": [
+      {
+        "created_at": 1795675125402,
+        "expires_at": 1795675245402,
+        "failure_reason": null,
+        "lines": [
+          {
+            "label": "经典奶茶",
+            "price_fen": 1200
+          }
+        ],
+        "machine_id": "M001",
+        "order_id": "M001-1795675125402-1",
+        "payment": {
+          "method": "mock",
+          "qr_content": "mock-pay://M001-1795675125402-1?amount_fen=1200",
+          "status": "WAITING"
+        },
+        "recipe": {
+          "addon_ids": [],
+          "base_id": "milk_tea",
+          "size": "M",
+          "sugar": "HALF",
+          "temperature": "ICED"
+        },
+        "status": "AWAITING_PAYMENT",
+        "total_fen": 1200,
+        "updated_at": 1795675125402
+      }
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/api/dev/payments/M001-1795675125402-1/succeed",
+    "request": {},
+    "status": 404,
+    "response": {
+      "error": {
+        "code": "NOT_FOUND",
+        "message": "没有这个地址"
+      }
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/dev/payments/M001-1795675125402-1/close",
+    "request": {},
+    "status": 404,
+    "response": {
+      "error": {
+        "code": "NOT_FOUND",
+        "message": "没有这个地址"
+      }
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/api/dev/machine/faults",
+    "request": {
+      "code": "PUMP_ERROR"
+    },
+    "status": 404,
+    "response": {
+      "error": {
+        "code": "NOT_FOUND",
+        "message": "没有这个地址"
+      }
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/api/orders/M001-1795675125402-1",
+    "request": null,
+    "status": 200,
+    "response": {
+      "created_at": 1795675125402,
+      "expires_at": 1795675245402,
+      "failure_reason": null,
+      "lines": [
+        {
+          "label": "经典奶茶",
+          "price_fen": 1200
+        }
+      ],
+      "machine_id": "M001",
+      "order_id": "M001-1795675125402-1",
+      "payment": {
+        "method": "mock",
+        "qr_content": "mock-pay://M001-1795675125402-1?amount_fen=1200",
+        "status": "WAITING"
+      },
+      "recipe": {
+        "addon_ids": [],
+        "base_id": "milk_tea",
+        "size": "M",
+        "sugar": "HALF",
+        "temperature": "ICED"
+      },
+      "status": "AWAITING_PAYMENT",
+      "total_fen": 1200,
+      "updated_at": 1795675125402
+    }
+  }
+]

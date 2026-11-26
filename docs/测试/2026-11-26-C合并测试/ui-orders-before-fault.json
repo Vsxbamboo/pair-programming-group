@@ -1,0 +1,162 @@
+[
+  {
+    "created_at": 1795674724544,
+    "expires_at": 1795674844544,
+    "failure_reason": null,
+    "lines": [
+      {
+        "label": "茉莉绿茶",
+        "price_fen": 800
+      }
+    ],
+    "machine_id": "M001",
+    "order_id": "M001-1795674724544-5",
+    "payment": {
+      "method": "mock",
+      "qr_content": "mock-pay://M001-1795674724544-5?amount_fen=800",
+      "status": "WAITING"
+    },
+    "recipe": {
+      "addon_ids": [],
+      "base_id": "jasmine",
+      "size": "M",
+      "sugar": "HALF",
+      "temperature": "ICED"
+    },
+    "status": "AWAITING_PAYMENT",
+    "total_fen": 800,
+    "updated_at": 1795674724544
+  },
+  {
+    "created_at": 1795674723473,
+    "expires_at": 1795674843473,
+    "failure_reason": null,
+    "lines": [
+      {
+        "label": "茉莉绿茶",
+        "price_fen": 800
+      }
+    ],
+    "machine_id": "M001",
+    "order_id": "M001-1795674723473-4",
+    "payment": {
+      "method": "mock",
+      "qr_content": "mock-pay://M001-1795674723473-4?amount_fen=800",
+      "status": "CLOSED"
+    },
+    "recipe": {
+      "addon_ids": [],
+      "base_id": "jasmine",
+      "size": "M",
+      "sugar": "HALF",
+      "temperature": "ICED"
+    },
+    "status": "CANCELLED",
+    "total_fen": 800,
+    "updated_at": 1795674723719
+  },
+  {
+    "created_at": 1795674706498,
+    "expires_at": 1795674826498,
+    "failure_reason": null,
+    "lines": [
+      {
+        "label": "醇香拿铁",
+        "price_fen": 1500
+      }
+    ],
+    "machine_id": "M001",
+    "order_id": "M001-1795674706498-3",
+    "payment": {
+      "method": "mock",
+      "qr_content": "mock-pay://M001-1795674706498-3?amount_fen=1500",
+      "status": "SUCCESS"
+    },
+    "recipe": {
+      "addon_ids": [],
+      "base_id": "latte",
+      "size": "M",
+      "sugar": "NONE",
+      "temperature": "HOT"
+    },
+    "status": "COMPLETED",
+    "total_fen": 1500,
+    "updated_at": 1795674713047
+  },
+  {
+    "created_at": 1795674650576,
+    "expires_at": 1795674770576,
+    "failure_reason": null,
+    "lines": [
+      {
+        "label": "经典奶茶",
+        "price_fen": 1200
+      },
+      {
+        "label": "黑糖珍珠",
+        "price_fen": 200
+      },
+      {
+        "label": "大杯",
+        "price_fen": 300
+      }
+    ],
+    "machine_id": "M001",
+    "order_id": "M001-1795674650576-2",
+    "payment": {
+      "method": "mock",
+      "qr_content": "mock-pay://M001-1795674650576-2?amount_fen=1700",
+      "status": "SUCCESS"
+    },
+    "recipe": {
+      "addon_ids": [
+        "pearl"
+      ],
+      "base_id": "milk_tea",
+      "size": "L",
+      "sugar": "HALF",
+      "temperature": "ICED"
+    },
+    "status": "COMPLETED",
+    "total_fen": 1700,
+    "updated_at": 1795674657465
+  },
+  {
+    "created_at": 1795674633635,
+    "expires_at": 1795674753635,
+    "failure_reason": null,
+    "lines": [
+      {
+        "label": "经典奶茶",
+        "price_fen": 1200
+      },
+      {
+        "label": "黑糖珍珠",
+        "price_fen": 200
+      },
+      {
+        "label": "大杯",
+        "price_fen": 300
+      }
+    ],
+    "machine_id": "M001",
+    "order_id": "M001-1795674633635-1",
+    "payment": {
+      "method": "mock",
+      "qr_content": "mock-pay://M001-1795674633635-1?amount_fen=1700",
+      "status": "CLOSED"
+    },
+    "recipe": {
+      "addon_ids": [
+        "pearl"
+      ],
+      "base_id": "milk_tea",
+      "size": "L",
+      "sugar": "HALF",
+      "temperature": "ICED"
+    },
+    "status": "CANCELLED",
+    "total_fen": 1700,
+    "updated_at": 1795674633754
+  }
+]
