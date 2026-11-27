@@ -120,14 +120,14 @@ def test_query_maps_status(pay, gw):
 
 def test_close_before_scan_and_after_pay_do_not_raise(pay, gw):
     pay.create("A", 1400, "x")
-    pay.close("A")                                            # 交易不存在
+    assert pay.close("A") == PaymentStatus.CLOSED             # 交易不存在
     pay.create("B", 1400, "x")
     gw.scan_only("B")
-    pay.close("B")
+    assert pay.close("B") == PaymentStatus.CLOSED
     assert pay.query("B") == PaymentStatus.CLOSED
     pay.create("C", 1400, "x")
     gw.scan_and_pay("C")
-    pay.close("C")                                            # 已付款关不掉，不报错
+    assert pay.close("C") == PaymentStatus.SUCCESS            # 已付款关不掉，不报错，返回实际状态
     assert pay.query("C") == PaymentStatus.SUCCESS
 
 

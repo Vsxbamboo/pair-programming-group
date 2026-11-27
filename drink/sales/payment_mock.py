@@ -43,6 +43,7 @@ class MockPayment(PaymentGateway):
             p = self._get(order_id)
             if p["status"] == PaymentStatus.WAITING:
                 p["status"] = PaymentStatus.CLOSED
+            return p["status"]
 
     def refund(self, order_id, amount_fen):
         with self._lock:

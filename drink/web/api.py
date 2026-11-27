@@ -44,7 +44,7 @@ def int_arg(name: str, default=None):
 def enum_arg(cls, raw, name):
     try:
         return cls(raw)
-    except ValueError:
+    except (ValueError, TypeError):     # TypeError：数组、对象等不可哈希的值
         raise DrinkError(ErrorCode.INVALID_ARGUMENT, f"{name} 取值不正确：{raw}") from None
 
 
@@ -163,8 +163,10 @@ def create_app(system: System, *, demo: bool = True, public_url: str | None = No
 
     @api.post("/admin/machine/clear-fault")
     def clear_fault():
-        raw = (request.get_json(silent=True) or {}).get("code")
-        return ok(s.machine.clear_fault(enum_arg(FaultCode, raw, "code") if raw else None))
+        # 必须是 JSON 对象：{} 清除全部故障，{"code": ...} 清除一种。
+        # 空 body、null、数组等不再被当成“清除全部”（BUG-04）
+        raw = body().get("code")
+        return ok(s.machine.clear_fault(enum_arg(FaultCode, raw, "code") if raw is not None else None))
 
     @api.get("/admin/stats")
     def stats():

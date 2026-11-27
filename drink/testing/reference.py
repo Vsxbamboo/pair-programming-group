@@ -25,6 +25,16 @@ from drink.model.repository import Repository
 from drink.sales.interfaces import IngredientService, OrderService
 
 
+def _check_operator(operator):
+    """校验补货/退款的操作人字段，返回 strip 后的字符串。"""
+    if not isinstance(operator, str) or not operator.strip():
+        raise DrinkError(ErrorCode.INVALID_ARGUMENT, "请填写操作人")
+    if len(operator.strip()) > seed.MAX_OPERATOR_LEN:
+        raise DrinkError(ErrorCode.INVALID_ARGUMENT,
+                         f"操作人最多 {seed.MAX_OPERATOR_LEN} 个字符")
+    return operator.strip()
+
+
 # ====================================================================== 数据结构（D）
 
 class MemoryRepository(Repository):
@@ -115,6 +125,7 @@ class RefInventoryService(InventoryService):
     def __init__(self, repo, clock):
         self.repo = repo
         self.clock = clock
+        self._lock = threading.Lock()
 
     def list_stock(self):
         return self.repo.list_stock()
@@ -124,21 +135,29 @@ class RefInventoryService(InventoryService):
         return sorted(k for k, need in consumption.items() if stock.get(k, 0) < need)
 
     def consume(self, consumption, order_id):
+        # 只接受正数用量；负数会增加库存，属于调用方错误（正常配方流程不会产生）
+        bad = sorted(k for k, v in consumption.items() if not isinstance(v, int) or v < 0)
+        if bad:
+            raise DrinkError(ErrorCode.INVALID_ARGUMENT,
+                             f"消费用量必须为非负整数：{', '.join(bad)}")
         self.repo.apply_stock_changes({k: -v for k, v in consumption.items() if v})
 
     def restock(self, material_id, quantity, operator):
+        if not isinstance(material_id, str) or not material_id:
+            raise DrinkError(ErrorCode.INVALID_ARGUMENT, "请选择要补货的原料")
         if not isinstance(quantity, int) or isinstance(quantity, bool) or quantity <= 0:
             raise DrinkError(ErrorCode.INVALID_ARGUMENT, "补货数量必须是正整数")
-        if not operator or not operator.strip():
-            raise DrinkError(ErrorCode.INVALID_ARGUMENT, "请填写操作人")
-        current = self.repo.get_stock(material_id)
-        if current.quantity + quantity > current.material.capacity:
-            room = current.material.capacity - current.quantity
-            raise DrinkError(ErrorCode.INVALID_ARGUMENT,
-                             f"超过料仓容量，最多还能补 {room}{current.material.unit}")
-        self.repo.apply_stock_changes({material_id: quantity})
-        self.repo.add_restock(material_id, quantity, operator.strip(), self.clock.now_ms())
-        return self.repo.get_stock(material_id)
+        operator = _check_operator(operator)
+        # 读库存、检查容量、写入必须作为一个整体，否则两个补货请求可能同时读到旧库存后都通过
+        with self._lock:
+            current = self.repo.get_stock(material_id)
+            if current.quantity + quantity > current.material.capacity:
+                room = current.material.capacity - current.quantity
+                raise DrinkError(ErrorCode.INVALID_ARGUMENT,
+                                 f"超过料仓容量，最多还能补 {room}{current.material.unit}")
+            self.repo.apply_stock_changes({material_id: quantity})
+            self.repo.add_restock(material_id, quantity, operator, self.clock.now_ms())
+            return self.repo.get_stock(material_id)
 
     def list_restocks(self, limit=50):
         return self.repo.list_restocks(limit)
@@ -363,8 +382,26 @@ class RefOrderService(OrderService):
         self._seq = 0
 
     def _new_id(self):
-        self._seq += 1
-        return f"{self.machine_id}-{self.clock.now_ms()}-{self._seq}"
+        # 序号只在本进程内递增；程序重启后可能和旧单撞号，所以到仓库查重（03 §4.4）
+        while True:
+            self._seq += 1
+            order_id = f"{self.machine_id}-{self.clock.now_ms()}-{self._seq}"
+            if self.repo.get_order(order_id) is None:
+                return order_id
+
+    def _close_unpaid(self, order, status):
+        """关闭 AWAITING_PAYMENT 订单的支付，记成 status（CANCELLED / EXPIRED）。
+        关单时发现顾客刚好付了款，就改记 PAID 并继续推进，钱不能落在已关闭的订单上。"""
+        ps = self.payment.close(order.order_id)
+        if ps == PaymentStatus.SUCCESS:
+            return self._advance(self._save(order, status=OrderStatus.PAID,
+                                            payment=self._with_payment_status(order, ps)))
+        if ps == PaymentStatus.CLOSED:
+            return self._save(order, status=status,
+                              payment=self._with_payment_status(order, PaymentStatus.CLOSED))
+        # 其他返回值（如 WAITING：渠道没关掉、顾客仍可能付款）都不能记成取消/超时。
+        # 订单保持 AWAITING_PAYMENT，下次查询或取消时再关一次。
+        raise DrinkError(ErrorCode.PAYMENT_ERROR, f"支付渠道未能关闭交易（当前状态 {ps}），请稍后重试")
 
     def _save(self, order, **changes):
         updated = dataclasses.replace(order, updated_at=self.clock.now_ms(), **changes)
@@ -385,12 +422,10 @@ class RefOrderService(OrderService):
                 statuses=[s for s in OrderStatus if s.is_active])
             for old in active:
                 old = self._advance(old)
+                if old.status == OrderStatus.AWAITING_PAYMENT:
+                    old = self._close_unpaid(old, OrderStatus.CANCELLED)
                 if old.status in (OrderStatus.PAID, OrderStatus.MAKING):
                     raise DrinkError(ErrorCode.MACHINE_UNAVAILABLE, "上一杯还在制作，请稍候")
-                if old.status == OrderStatus.AWAITING_PAYMENT:
-                    self.payment.close(old.order_id)
-                    self._save(old, status=OrderStatus.CANCELLED,
-                               payment=self._with_payment_status(old, PaymentStatus.CLOSED))
             missing = self.inventory.check(self.ingredient.consumption_of(recipe))
             if missing:
                 raise DrinkError(ErrorCode.OUT_OF_STOCK, "部分原料不足，请换一种配方",
@@ -416,9 +451,7 @@ class RefOrderService(OrderService):
                 return self._save(order, status=OrderStatus.CANCELLED,
                                   payment=self._with_payment_status(order, ps))
             elif self.clock.now_ms() >= order.expires_at:
-                self.payment.close(order.order_id)
-                return self._save(order, status=OrderStatus.EXPIRED,
-                                  payment=self._with_payment_status(order, PaymentStatus.CLOSED))
+                return self._close_unpaid(order, OrderStatus.EXPIRED)
             else:
                 return order
         if order.status == OrderStatus.PAID:
@@ -462,11 +495,11 @@ class RefOrderService(OrderService):
     def cancel_order(self, order_id):
         with self._lock:
             order = self._advance(self._load(order_id))
-            if order.status != OrderStatus.AWAITING_PAYMENT:
-                raise DrinkError(ErrorCode.INVALID_STATE, "订单已付款或已结束，不能取消")
-            self.payment.close(order_id)
-            return self._save(order, status=OrderStatus.CANCELLED,
-                              payment=self._with_payment_status(order, PaymentStatus.CLOSED))
+            if order.status == OrderStatus.AWAITING_PAYMENT:
+                order = self._close_unpaid(order, OrderStatus.CANCELLED)
+                if order.status == OrderStatus.CANCELLED:
+                    return order
+            raise DrinkError(ErrorCode.INVALID_STATE, "订单已付款或已结束，不能取消")
 
     def list_orders(self, status=None, limit=50):
         with self._lock:
@@ -481,8 +514,7 @@ class RefOrderService(OrderService):
             order = self._load(order_id)
             if order.status != OrderStatus.PRODUCTION_FAILED:
                 raise DrinkError(ErrorCode.INVALID_STATE, "只有制作失败的订单可以退款")
-            if not operator or not operator.strip():
-                raise DrinkError(ErrorCode.INVALID_ARGUMENT, "请填写操作人")
+            operator = _check_operator(operator)
             self.payment.refund(order_id, order.total_fen)
             return self._save(order, status=OrderStatus.REFUNDED,
                               payment=self._with_payment_status(order, PaymentStatus.REFUNDED))

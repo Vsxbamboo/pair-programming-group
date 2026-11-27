@@ -13,7 +13,10 @@ import { $, h, yuan, label, humanize, SIZE_ML } from './ui.js';
 const POLL_MS = 1000;
 const MENU_REFRESH_MS = 20000;
 const MACHINE_REFRESH_MS = 4000;
-const DONE_RESET_MS = 15000;
+// 结果页停留多久后自动回首页（不是付款期限，付款期限仍以订单 expires_at 为准，120 秒）
+const DONE_RESET_MS = 15000;      // 完成
+const CLOSED_RESET_MS = 15000;    // 取消 / 超时
+const FAILED_RESET_MS = 60000;    // 制作失败、订单丢失：顾客可能已付款，多留时间记订单号
 const IDLE_RESET_MS = 90000;
 const MAX_ADDONS = 3;
 const ACTIVE = ['AWAITING_PAYMENT', 'PAID', 'MAKING'];
@@ -30,7 +33,7 @@ const state = {
   order: null,
   progress: null,
   message: '',          // 底部操作栏的错误提示
-  payDeadline: 0,
+  payDeadline: 0,       // performance.now() 时间轴上的截止时刻，不受电脑系统时间调整影响
   payTotalMs: 1,
 };
 
@@ -247,7 +250,14 @@ function renderResult() {
     icon.className = 'result-icon bad';
     icon.textContent = '!';
     $('result-title').textContent = '抱歉，这杯没能做好';
-    $('result-text').textContent = `${humanize(order.failure_reason) || '机器故障'}。你已付款，请记下订单号并联系工作人员处理退款，不要重复付款。`;
+    $('result-text').textContent = `${humanize(order.failure_reason) || '机器故障'}。你已付款，请记下订单号并联系工作人员处理退款，不要重复付款。本页 60 秒后回到首页。`;
+    $('result-primary').textContent = '返回首页';
+    $('result-primary').onclick = goMenu;
+  } else if (view === 'lost') {
+    icon.className = 'result-icon bad';
+    icon.textContent = '?';
+    $('result-title').textContent = '查不到这笔订单';
+    $('result-text').textContent = '系统可能刚刚重启。如果你已经付款，请记下订单号并联系工作人员处理；还没付款就不会扣款，请不要再扫这个二维码。本页 60 秒后回到首页。';
     $('result-primary').textContent = '返回首页';
     $('result-primary').onclick = goMenu;
   } else {
@@ -264,7 +274,7 @@ function renderResult() {
 }
 
 function renderSteps() {
-  const current = { menu: 0, custom: 1, submitting: 1, paying: 2, making: 3, done: 3, failed: 3, closed: 2 }[state.view] ?? 0;
+  const current = { menu: 0, custom: 1, submitting: 1, paying: 2, making: 3, done: 3, failed: 3, closed: 2, lost: 2 }[state.view] ?? 0;
   document.querySelectorAll('[data-step]').forEach(li => {
     const n = Number(li.dataset.step);
     li.classList.toggle('active', n === current);
@@ -287,7 +297,7 @@ function renderMachine() {
 
 function render() {
   const screen = { menu: 'menu', custom: 'custom', submitting: 'custom', paying: 'pay', making: 'making',
-                   done: 'result', failed: 'result', closed: 'result' }[state.view] ?? 'loading';
+                   done: 'result', failed: 'result', closed: 'result', lost: 'result' }[state.view] ?? 'loading';
   for (const id of ['menu', 'custom', 'pay', 'making', 'result', 'loading']) $(`screen-${id}`).hidden = id !== screen;
   if (screen === 'menu') renderMenu();
   if (screen === 'custom') renderCustom();
@@ -328,6 +338,7 @@ function goMenu() {
 }
 
 function backToCustom() {
+  clearTimeout(resetTimer);
   state.order = null;
   state.message = '';
   setView('custom');
@@ -339,11 +350,14 @@ async function submitOrder() {
   if (state.view !== 'custom') return;
   state.message = '';
   setView('submitting');
+  // 以“请求发出时刻”为起点：服务端在收到请求之后才开始计时，所以页面显示的剩余时间
+  // 只会比服务端略少，不会因为响应慢而多显示（BUG-07）。用 performance.now() 避免系统时间被调整。
+  const sentAt = performance.now();
   try {
     const order = await api.createOrder(state.recipe);
     state.order = order;
     state.payTotalMs = Math.max(1, order.expires_at - order.created_at);
-    state.payDeadline = Date.now() + state.payTotalMs;
+    state.payDeadline = sentAt + state.payTotalMs;
     setView('paying');
     tickCountdown();
     schedulePoll(0);
@@ -365,12 +379,18 @@ async function submitOrder() {
 async function cancelOrder() {
   if (state.view !== 'paying' || !state.order) return;
   $('pay-cancel').disabled = true;
+  clearTimeout(pollTimer);   // 防止待触发的轮询在取消完成后到达，覆盖结果页状态（BUG-08 修复的一部分）
   try {
     state.order = await api.cancelOrder(state.order.order_id);
+    // 取消成功后立刻更新视图并启动回首页计时，不再等第二次轮询（BUG-08）
+    setView('closed');
+    armResetTimer('closed', CLOSED_RESET_MS);
+    loadMachine();
   } catch (err) {
+    // INVALID_STATE 表示顾客支付赶在取消前完成，订单已不可取消；让 poll() 发现新状态
     if (err.code !== 'INVALID_STATE') state.message = `取消失败：${friendly(err)}`;
+    await poll();
   }
-  await poll();
 }
 
 async function demoPay(ok) {
@@ -395,6 +415,13 @@ async function poll() {
   try {
     state.order = await api.getOrder(state.order.order_id);
   } catch (err) {
+    if (err.code === 'NOT_FOUND') {
+      // 服务端已经没有这笔订单（例如程序重启），重试也不会恢复：停止轮询，给出明确出口（BUG-10）
+      state.message = '';
+      setView('lost');
+      armResetTimer('lost', FAILED_RESET_MS);
+      return;
+    }
     state.message = `网络异常，正在重试…（${friendly(err)}）`;
     if (state.view === 'paying') renderPay(); else renderBar();
     schedulePoll();
@@ -411,19 +438,26 @@ async function poll() {
   } else if (s === 'COMPLETED') {
     state.progress = { progress: 100, step: '已完成' };
     setView('done');
-    clearTimeout(resetTimer);
-    resetTimer = setTimeout(() => { if (state.view === 'done') goMenu(); }, DONE_RESET_MS);
+    armResetTimer('done', DONE_RESET_MS);
   } else if (s === 'PRODUCTION_FAILED' || s === 'REFUNDED') {
     setView('failed');
+    armResetTimer('failed', FAILED_RESET_MS);
   } else {
     setView('closed');
+    armResetTimer('closed', CLOSED_RESET_MS);
   }
   loadMachine();
 }
 
+// 结果页自动回首页；只在仍停留在同一结果页时生效，用户已点了别的按钮就不打扰（BUG-08）
+function armResetTimer(view, ms) {
+  clearTimeout(resetTimer);
+  resetTimer = setTimeout(() => { if (state.view === view) goMenu(); }, ms);
+}
+
 function tickCountdown() {
   if (state.view !== 'paying') return;
-  const left = Math.max(0, state.payDeadline - Date.now());
+  const left = Math.max(0, state.payDeadline - performance.now());
   const sec = Math.ceil(left / 1000);
   $('countdown-sec').textContent = sec;
   $('countdown').classList.toggle('urgent', sec <= 20);

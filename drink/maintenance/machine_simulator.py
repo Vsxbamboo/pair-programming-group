@@ -94,6 +94,7 @@ class MachineSimulator(MachineDriver):
 
     def clear_fault(self, code=None):
         with self._lock:
+            self._refresh()     # 先按当前时间结算制作进度，返回的 busy 才与实际一致（BUG-06）
             if code is None:
                 self._faults = []
             else:

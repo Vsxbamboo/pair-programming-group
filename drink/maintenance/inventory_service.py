@@ -10,7 +10,9 @@
 """
 from __future__ import annotations
 
-from drink.model import Clock, DrinkError, ErrorCode, Repository
+import threading
+
+from drink.model import Clock, DrinkError, ErrorCode, Repository, seed
 
 from .interfaces import InventoryService
 
@@ -20,6 +22,7 @@ class InventoryServiceImpl(InventoryService):
     def __init__(self, repo: Repository, clock: Clock):
         self.repo = repo
         self.clock = clock
+        self._lock = threading.Lock()
 
     def list_stock(self):
         return self.repo.list_stock()
@@ -30,26 +33,39 @@ class InventoryServiceImpl(InventoryService):
                       if stock.get(material_id, 0) < need)
 
     def consume(self, consumption, order_id):
-        # order_id 用于出问题时排查；扣减本身由 Repository 保证原子性。
+        # 只接受正数用量；负数会增加库存，属于调用方错误（正常配方流程不会产生）
+        bad = sorted(k for k, v in consumption.items() if not isinstance(v, int) or v < 0)
+        if bad:
+            raise DrinkError(ErrorCode.INVALID_ARGUMENT,
+                             f"消费用量必须为非负整数：{', '.join(bad)}")
         deltas = {material_id: -quantity for material_id, quantity in consumption.items()
                   if quantity}
         self.repo.apply_stock_changes(deltas)
 
     def restock(self, material_id, quantity, operator):
+        if not isinstance(material_id, str) or not material_id:
+            raise DrinkError(ErrorCode.INVALID_ARGUMENT, "请选择要补货的原料")
         if not isinstance(quantity, int) or isinstance(quantity, bool) or quantity <= 0:
             raise DrinkError(ErrorCode.INVALID_ARGUMENT, "补货数量必须是正整数")
         if not isinstance(operator, str) or not operator.strip():
             raise DrinkError(ErrorCode.INVALID_ARGUMENT, "请填写操作人")
 
-        current = self.repo.get_stock(material_id)
-        room = current.material.capacity - current.quantity
-        if quantity > room:
+        if len(operator.strip()) > seed.MAX_OPERATOR_LEN:
             raise DrinkError(ErrorCode.INVALID_ARGUMENT,
-                             f"超过料仓容量，最多还能补 {room}{current.material.unit}")
+                             f"操作人最多 {seed.MAX_OPERATOR_LEN} 个字符")
 
-        self.repo.apply_stock_changes({material_id: quantity})
-        self.repo.add_restock(material_id, quantity, operator.strip(), self.clock.now_ms())
-        return self.repo.get_stock(material_id)
+        # 读库存、检查容量、写入作为一个整体：同一时间只服务一位顾客，
+        # 但维护页的补货请求仍可能并发到达（BUG-03）。锁只在本进程内有效。
+        with self._lock:
+            current = self.repo.get_stock(material_id)
+            room = current.material.capacity - current.quantity
+            if quantity > room:
+                raise DrinkError(ErrorCode.INVALID_ARGUMENT,
+                                 f"超过料仓容量，最多还能补 {room}{current.material.unit}")
+
+            self.repo.apply_stock_changes({material_id: quantity})
+            self.repo.add_restock(material_id, quantity, operator.strip(), self.clock.now_ms())
+            return self.repo.get_stock(material_id)
 
     def list_restocks(self, limit=50):
         return self.repo.list_restocks(limit)

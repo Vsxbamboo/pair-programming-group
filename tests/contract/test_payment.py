@@ -40,7 +40,8 @@ def test_unknown(pay):
 def test_success_then_refund(pay):
     pay.create("O1", 1400, "x")
     pay.simulate_success("O1")
-    pay.close("O1")                      # 已付款的支付关不掉，也不报错
+    # 已付款的支付关不掉，也不报错；返回 SUCCESS 让调用方按已付款处理
+    assert pay.close("O1") == PaymentStatus.SUCCESS
     assert pay.query("O1") == PaymentStatus.SUCCESS
     pay.refund("O1", 1400)
     assert pay.query("O1") == PaymentStatus.REFUNDED
@@ -48,7 +49,7 @@ def test_success_then_refund(pay):
 
 def test_close(pay):
     pay.create("O1", 1400, "x")
-    pay.close("O1")
+    assert pay.close("O1") == PaymentStatus.CLOSED
     assert pay.query("O1") == PaymentStatus.CLOSED
     assert err(pay.simulate_success, "O1") == ErrorCode.INVALID_STATE
 

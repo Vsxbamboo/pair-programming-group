@@ -1,6 +1,6 @@
 """S/T/D cases: same tests run reference, all-real or selected real components."""
 from concurrent.futures import ThreadPoolExecutor
-from threading import Barrier
+from threading import Barrier, BrokenBarrierError
 import pytest
 from drink.model import DrinkError, ErrorCode, Recipe, OrderStatus as O, PaymentStatus as P, FaultCode
 from drink.model import seed
@@ -60,7 +60,8 @@ def test_S3_payment_cancel_200_rounds(system):
 def test_S3_forced_payment_between_check_and_close(system,monkeypatch):
     s=system;o=s.orders.create_order(Recipe('milk_tea'));close=s.payment.close
     def raced(oid):
-        s.payment.simulate_success(oid);close(oid)
+        # 支付接口约定 close 返回关闭后的实际状态，包装时要原样传回
+        s.payment.simulate_success(oid);return close(oid)
     monkeypatch.setattr(s.payment,'close',raced)
     try:s.orders.cancel_order(o.order_id)
     except DrinkError as e:assert e.code==ErrorCode.INVALID_STATE
@@ -162,7 +163,11 @@ def test_D4_restock_capacity_race(system,monkeypatch):
     s=system;s.repo.apply_stock_changes({'milk':-100});original=s.repo.get_stock;bar=Barrier(2)
     def synchronized(mid):
         result=original(mid)
-        if result.quantity==4900:bar.wait(timeout=5)
+        if result.quantity==4900:
+            # 没有加锁时两个线程会在这里会合、都读到 4900；加锁后第二个线程进不来，
+            # 等待超时即说明补货已被串行化，继续执行即可
+            try:bar.wait(timeout=2)
+            except BrokenBarrierError:pass
         return result
     monkeypatch.setattr(s.repo,'get_stock',synchronized)
     def add(_):
@@ -189,7 +194,7 @@ def test_machine_clear_returns_fresh_busy_state(system):
 
 def test_T2_success_during_expiry_close(system,monkeypatch):
     s=system;o=s.orders.create_order(Recipe('jasmine'));s.clock.advance(120000);close=s.payment.close
-    def racing_close(oid):s.payment.simulate_success(oid);close(oid)
+    def racing_close(oid):s.payment.simulate_success(oid);return close(oid)
     monkeypatch.setattr(s.payment,'close',racing_close)
     final=s.orders.get_order(o.order_id)
     assert not(final.status==O.EXPIRED and s.payment.query(o.order_id)==P.SUCCESS)

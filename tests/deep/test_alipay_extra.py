@@ -45,7 +45,8 @@ def test_gateway_timeout(impl,method):
 @pytest.mark.parametrize('method',['query','close'])
 def test_trade_not_exist(impl,method):
     p=payment(lambda *_:signed({'code':'40004','sub_code':'ACQ.TRADE_NOT_EXIST'},method))
-    assert getattr(p,method)('O')==(P.WAITING if method=='query' else None)
+    # 交易不存在：查询按“等待付款”；关单视为已关闭（close 约定返回关闭后的实际状态）
+    assert getattr(p,method)('O')==(P.WAITING if method=='query' else P.CLOSED)
 
 @pytest.mark.parametrize('status',['WAIT_BUYER_PAY','TRADE_SUCCESS','TRADE_FINISHED','TRADE_CLOSED','UNKNOWN'])
 def test_close_gateway_states(impl,status):

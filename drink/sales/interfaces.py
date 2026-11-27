@@ -67,8 +67,13 @@ class PaymentGateway(ABC):
         """查询付款结果。未知 order_id → NOT_FOUND。"""
 
     @abstractmethod
-    def close(self, order_id: str) -> None:
-        """关闭未付款的支付；已成功的支付不受影响（不报错）。"""
+    def close(self, order_id: str) -> PaymentStatus:
+        """关闭未付款的支付，返回关闭后的实际状态。
+
+        - 还没付款 → 关闭，返回 CLOSED；
+        - 已经付款（顾客恰好在关单前付了）→ 关不掉，不报错，返回 SUCCESS。
+          调用方必须看返回值：返回 SUCCESS 时订单要按“已付款”继续，不能记成取消或超时。
+        """
 
     @abstractmethod
     def refund(self, order_id: str, amount_fen: int) -> None:

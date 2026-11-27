@@ -142,11 +142,17 @@ class AlipaySandboxPayment(PaymentGateway):
         marker = text.find(f'"{key}"')
         if marker < 0:
             raise DrinkError(ErrorCode.PAYMENT_ERROR, "支付宝返回格式不正确")
-        start = text.index(":", marker) + 1
-        while text[start] in " \t\r\n":
-            start += 1
-        body, end = json.JSONDecoder().raw_decode(text, start)
-        sign = json.loads(text).get("sign")
+        try:
+            start = text.index(":", marker) + 1
+            while text[start] in " \t\r\n":
+                start += 1
+            body, end = json.JSONDecoder().raw_decode(text, start)
+            sign = json.loads(text).get("sign")
+        except (ValueError, IndexError, AttributeError):
+            # 响应被截断或不是 JSON 对象（json.JSONDecodeError 是 ValueError 的子类）
+            raise DrinkError(ErrorCode.PAYMENT_ERROR, "支付宝返回格式不正确") from None
+        if not isinstance(body, dict):
+            raise DrinkError(ErrorCode.PAYMENT_ERROR, "支付宝返回格式不正确")
         if not sign or not self._verify(text[start:end], sign):
             raise DrinkError(ErrorCode.PAYMENT_ERROR, "支付宝返回验签失败，请检查“支付宝公钥”是否填对")
         return body
@@ -183,7 +189,10 @@ class AlipaySandboxPayment(PaymentGateway):
                 return PaymentStatus.SUCCESS
             if status == "TRADE_CLOSED":
                 return PaymentStatus.CLOSED
-            return PaymentStatus.WAITING
+            if status == "WAIT_BUYER_PAY":
+                return PaymentStatus.WAITING
+            # 文档只列了上面四种状态；遇到别的值宁可报错，也不要当成“未付款”去关单
+            raise DrinkError(ErrorCode.PAYMENT_ERROR, f"支付宝返回了未知的交易状态：{status}")
         if body.get("sub_code") == "ACQ.TRADE_NOT_EXIST":
             # 预下单后顾客还没扫码时，支付宝查不到这笔交易；程序重启后也无法区分，统一当作“等待付款”，
             # 超时后由 OrderService 关闭订单。
@@ -193,9 +202,12 @@ class AlipaySandboxPayment(PaymentGateway):
     def close(self, order_id):
         body = self._call("alipay.trade.close", {"out_trade_no": order_id})
         if body.get("code") == "10000":
-            return
-        if body.get("sub_code") in ("ACQ.TRADE_NOT_EXIST", "ACQ.TRADE_STATUS_ERROR"):
-            return      # 顾客还没扫码（交易不存在）或已付款（关不掉），都按约定不报错
+            return PaymentStatus.CLOSED
+        if body.get("sub_code") == "ACQ.TRADE_NOT_EXIST":
+            return PaymentStatus.CLOSED     # 顾客还没扫码，支付宝那边没有交易
+        if body.get("sub_code") == "ACQ.TRADE_STATUS_ERROR":
+            # 关不掉：通常是顾客刚好付了款。查一次实际状态，交给 OrderService 按已付款处理。
+            return self.query(order_id)
         raise self._fail(body, "关闭交易")
 
     def refund(self, order_id, amount_fen):
