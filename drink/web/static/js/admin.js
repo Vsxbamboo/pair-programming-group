@@ -190,17 +190,51 @@ function renderFailed(orders) {
     h('div', { class: 'reason' }, humanize(o.failure_reason)))) : [h('p', { class: 'empty' }, '没有待处理的订单')]));
 }
 
-async function refund(order) {
+// 退款：先在确认框里核对订单、金额、失败原因和操作人，再提交；提交中禁用按钮，防止重复退款
+let refundTarget = null;
+
+function refund(order) {
   const name = operator();
   if (!name) return message('refund-msg', '请先在右上角填写操作人', false);
-  if (!window.confirm(`确认给订单 ${order.order_id} 退款 ${yuan(order.total_fen)}？`)) return;
+  refundTarget = { order, name };
+  $('refund-msg').textContent = '';         // 清掉上一次“请先填写操作人”之类的提示
+  $('rd-order').textContent = order.order_id;
+  $('rd-recipe').textContent = recipeText(order.recipe);
+  $('rd-reason').textContent = humanize(order.failure_reason) || '—';
+  $('rd-operator').textContent = name;
+  $('rd-amount').textContent = yuan(order.total_fen);
+  $('rd-msg').textContent = '';
+  setRefundBusy(false);
+  $('refund-dialog').showModal();
+  $('rd-cancel').focus();          // 默认焦点放在“取消”，回车不会误退款
+}
+
+function setRefundBusy(busy) {
+  $('rd-confirm').disabled = busy;
+  $('rd-cancel').disabled = busy;
+  $('rd-confirm').textContent = busy ? '正在退款…' : '确认退款';
+}
+
+function closeRefund() {
+  if ($('rd-confirm').disabled) return;    // 请求进行中不允许关闭
+  refundTarget = null;
+  $('refund-dialog').close();
+}
+
+async function confirmRefund() {
+  if (!refundTarget || $('rd-confirm').disabled) return;
+  const { order, name } = refundTarget;
+  setRefundBusy(true);
   try {
     await api.refund(order.order_id, name);
-    message('refund-msg', `已退款 ${yuan(order.total_fen)}`, true);
-    await refresh();
+    setRefundBusy(false);
+    closeRefund();
+    message('refund-msg', `已给订单 ${order.order_id} 退款 ${yuan(order.total_fen)}`, true);
   } catch (err) {
-    message('refund-msg', errText(err), false);
+    setRefundBusy(false);
+    message('rd-msg', errText(err), false);   // 失败留在框里，可以重试或取消
   }
+  await refresh();
 }
 
 function renderRecent(orders) {
@@ -289,6 +323,9 @@ async function init() {
   $('material').addEventListener('change', updateRoom);
   $('fill').addEventListener('click', () => { $('qty').value = room().left || ''; });
   $('clear-all').addEventListener('click', () => clearFault());
+  $('rd-cancel').addEventListener('click', closeRefund);
+  $('rd-confirm').addEventListener('click', confirmRefund);
+  $('refund-dialog').addEventListener('cancel', e => { e.preventDefault(); closeRefund(); });  // Esc
   bindTabs('range-tabs', 'range', 'range');
   bindTabs('scope-tabs', 'scope', 'scope');
 

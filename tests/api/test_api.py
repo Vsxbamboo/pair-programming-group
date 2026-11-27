@@ -32,6 +32,7 @@ class TestCustomer:
     def test_pages(self, client):
         assert client.get("/").status_code == 200
         assert client.get("/admin").status_code == 200
+        assert client.get("/screen").status_code == 200
 
     def test_menu(self, client):
         m = client.get("/api/menu").get_json()

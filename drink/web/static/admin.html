@@ -106,6 +106,25 @@
       </div>
     </section>
   </main>
+
+  <dialog id="refund-dialog" class="confirm-dialog" aria-labelledby="refund-dialog-title">
+    <form method="dialog">
+      <h2 id="refund-dialog-title">确认退款</h2>
+      <p class="confirm-lead">退款会原路退回顾客，提交后不能撤销。</p>
+      <dl class="confirm-list">
+        <dt>订单号</dt><dd id="rd-order"></dd>
+        <dt>饮品</dt><dd id="rd-recipe"></dd>
+        <dt>失败原因</dt><dd id="rd-reason"></dd>
+        <dt>操作人</dt><dd id="rd-operator"></dd>
+        <dt>退款金额</dt><dd><b id="rd-amount"></b></dd>
+      </dl>
+      <p id="rd-msg" class="form-msg" role="status" aria-live="polite"></p>
+      <div class="confirm-actions">
+        <button type="button" id="rd-cancel" class="btn ghost">取消</button>
+        <button type="button" id="rd-confirm" class="btn danger-solid">确认退款</button>
+      </div>
+    </form>
+  </dialog>
   <noscript>请启用 JavaScript 以使用维护台。</noscript>
 </body>
 </html>

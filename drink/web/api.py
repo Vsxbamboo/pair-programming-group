@@ -78,6 +78,11 @@ def create_app(system: System, *, demo: bool = True, public_url: str | None = No
     def admin_page():
         return send_from_directory(STATIC_DIR, "admin.html")
 
+    @app.get("/screen")
+    def screen_page():
+        """开发/演示用：把点单页固定成 800×1280 竖屏，再等比缩放进当前窗口。"""
+        return send_from_directory(STATIC_DIR, "screen.html")
+
     @app.get("/pay/<order_id>")
     def demo_cashier_page(order_id):
         """手机扫演示二维码后打开的“演示收银台”。"""

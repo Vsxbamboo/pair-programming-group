@@ -3,7 +3,8 @@
     python run.py                          # 全部用参考实现（数据在内存里，重启即清空）
     python run.py --real inventory,stats   # 只把库存、统计换成正式实现
     python run.py --real all               # 全部正式实现（最终演示）
-    python run.py --open                   # 启动后用 Edge 应用模式打开点单页
+    python run.py --open                   # 启动后打开“模拟售货机屏幕”窗口（800×1280 竖屏等比缩放）
+    python run.py --open --kiosk           # 真机：全屏打开点单页
     python run.py --lan                    # 允许同一 Wi-Fi 的手机扫演示二维码付款
     python run.py --payment alipay         # 用支付宝沙箱收款（配置见 docs/07）
 
@@ -102,16 +103,50 @@ def make_payment(kind: str, config_path: str):
     sys.exit(f"未知支付方式 {kind}，可选 mock / alipay")
 
 
+SCREEN_W, SCREEN_H = 800, 1280      # 模拟的售货机屏幕：10 寸竖屏（NF-01 设计基准）
+
+
+def work_area() -> tuple[int, int, int, int]:
+    """主显示器可用区域（左、上、宽、高，按系统缩放后的尺寸）；拿不到时按 1366×728 估计。"""
+    if sys.platform == "win32":
+        try:
+            import ctypes
+            from ctypes import wintypes
+            rect = wintypes.RECT()
+            if ctypes.windll.user32.SystemParametersInfoW(0x30, 0, ctypes.byref(rect), 0):  # SPI_GETWORKAREA
+                return rect.left, rect.top, rect.right - rect.left, rect.bottom - rect.top
+        except (AttributeError, OSError):
+            pass
+    return 0, 0, 1366, 728
+
+
+def screen_window() -> tuple[int, int, int, int]:
+    """竖屏窗口的位置和大小：高度尽量用满屏幕，宽度按 800:1280 算，居中摆放。
+    页面 /screen 会把点单页等比缩放进窗口，所以这里差几像素也不会变形或出现滚动条。"""
+    left, top, width, height = work_area()
+    title_bar = 40                              # 应用窗口标题栏和边框，留一点余量
+    win_h = min(height - 20, SCREEN_H + title_bar)
+    win_w = min(width - 20, round((win_h - title_bar) * SCREEN_W / SCREEN_H) + 16)
+    return left + (width - win_w) // 2, top + (height - win_h) // 2, win_w, win_h
+
+
 def open_window(url: str, kiosk: bool) -> None:
+    """kiosk：真机全屏打开点单页；否则在电脑上打开固定比例的“模拟售货机屏幕”窗口。"""
     edge = shutil.which("msedge") or next((p for p in EDGE_PATHS if Path(p).exists()), None)
     chrome = shutil.which("google-chrome") or shutil.which("chrome") or shutil.which("chromium")
     browser = edge or chrome
-    if browser:
-        flag = "--kiosk" if kiosk else f"--app={url}"
-        args = [browser, flag, url, "--edge-kiosk-type=fullscreen"] if kiosk else [browser, flag]
-        subprocess.Popen(args)
-    else:
-        webbrowser.open(url)
+    if not browser:
+        webbrowser.open(url if kiosk else f"{url}/screen")
+        return
+    if kiosk:
+        subprocess.Popen([browser, "--kiosk", url, "--edge-kiosk-type=fullscreen"])
+        return
+    x, y, w, h = screen_window()
+    # 单独的浏览器配置目录：窗口大小每次都按上面算，不受平时浏览器记住的窗口位置影响
+    profile = ROOT / "data" / "screen-window-profile"
+    subprocess.Popen([browser, f"--app={url}/screen", f"--window-size={w},{h}",
+                      f"--window-position={x},{y}", f"--user-data-dir={profile}",
+                      "--no-first-run", "--no-default-browser-check"])
 
 
 def main() -> None:
@@ -120,8 +155,8 @@ def main() -> None:
     p.add_argument("--db", default="data/drink.db", help="SQLite 文件（repository 用正式实现时）")
     p.add_argument("--port", type=int, default=3000)
     p.add_argument("--no-demo", action="store_true", help="关闭 /api/dev 演示接口")
-    p.add_argument("--open", action="store_true", help="启动后打开点单窗口")
-    p.add_argument("--kiosk", action="store_true", help="全屏锁定（配合 --open）")
+    p.add_argument("--open", action="store_true", help="启动后打开模拟售货机屏幕窗口（固定 800×1280 比例）")
+    p.add_argument("--kiosk", action="store_true", help="配合 --open：全屏打开点单页（真机用）")
     p.add_argument("--payment", default="mock", choices=["mock", "alipay"], help="收款方式")
     p.add_argument("--alipay-config", default="alipay.json", help="支付宝配置文件")
     p.add_argument("--lan", action="store_true", help="监听局域网，手机可扫码打开演示收银台")
@@ -143,7 +178,7 @@ def main() -> None:
         print(f"  {c:<11} {'正式实现' if c in real else '参考实现':<6}  ({OWNERS[c]})")
     print(f"收款方式：{'支付宝沙箱' if args.payment == 'alipay' else '模拟支付'}")
     url = f"http://127.0.0.1:{args.port}"
-    print(f"点单页 {url}/    维护页 {url}/admin")
+    print(f"点单页 {url}/    模拟售货机屏幕 {url}/screen    维护页 {url}/admin")
     if public_url:
         print(f"手机扫码地址 {public_url}（手机和电脑需连同一个 Wi-Fi；Windows 首次运行可能要允许防火墙）")
         others = [ip for ip in candidates if ip not in public_url]

@@ -98,6 +98,19 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .hbar .track i { display: block; height: 100%; background: var(--olive); border-radius: 7px; }
 .hbar b { font-variant-numeric: tabular-nums; }
 
+/* 退款确认框 */
+.confirm-dialog { border: 1px solid var(--line-strong); border-radius: 14px; padding: 22px 24px 18px; width: min(420px, calc(100vw - 32px)); color: var(--ink); box-shadow: 0 20px 50px #2944312e; }
+.confirm-dialog::backdrop { background: #233b3466; }
+.confirm-dialog h2 { margin: 0 0 6px; font-size: 17px; }
+.confirm-lead { margin: 0 0 14px; font-size: 12px; color: var(--muted); }
+.confirm-list { display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; margin: 0 0 8px; font-size: 13px; }
+.confirm-list dt { color: var(--muted); }
+.confirm-list dd { margin: 0; word-break: break-all; }
+.confirm-list dd b { font-size: 20px; color: var(--bad); font-variant-numeric: tabular-nums; }
+.confirm-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 10px; }
+.btn.danger-solid { background: var(--bad); border-color: var(--bad); color: #fff; }
+.btn.danger-solid:hover:not(:disabled) { background: #8e4529; }
+
 @media (max-width: 1100px) {
   .kpis { grid-template-columns: repeat(3, 1fr); }
   .span-8, .span-7, .span-6, .span-5, .span-4 { grid-column: span 12; }

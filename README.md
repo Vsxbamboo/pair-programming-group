@@ -10,7 +10,7 @@ python -m venv .venv
                                    # MSYS2 的 Python 或 macOS / Linux：source .venv/bin/activate
 pip install -r requirements-dev.txt
 
-python run.py --open               # 打开点单窗口；维护页在 /admin
+python run.py --open               # 打开“模拟售货机屏幕”窗口；维护页在 /admin
 pytest                             # 跑测试，最后会打印每个人的进度
 ```
 
@@ -20,8 +20,12 @@ Windows 也可以直接双击 `start.bat`。
 
 ```bash
 python run.py                       # 然后浏览器打开 http://127.0.0.1:3000
-python run.py --open                # 同上，并自动弹出点单窗口
+python run.py --open                # 同上，并自动弹出“模拟售货机屏幕”窗口
 ```
+
+`--open` 打开的是 `/screen`：点单页固定按 10 寸竖屏 800×1280 排版，再等比缩小放进一个竖屏窗口，
+所以在笔记本上看到的布局和真机一致，不会出现滚动条。窗口大小按屏幕可用高度自动计算，拖动窗口只会缩放。
+也可以在任意浏览器里直接打开 `http://127.0.0.1:3000/screen`。
 
 其余参数都是可选的，需要时再加：
 
@@ -30,7 +34,7 @@ python run.py --lan                 # 手机和电脑连同一 Wi-Fi，可扫付
 python run.py --public-url http://10.0.0.5:3000   # 自动检测的 IP 不对时（开了代理 / 虚拟机网卡），手动指定
 python run.py --payment alipay      # 用支付宝沙箱收款（先按 docs/07 配置）
 python run.py --real all            # 全部使用组员的正式实现
-python run.py --open --kiosk        # 全屏，模拟售货机屏幕
+python run.py --open --kiosk        # 真机：全屏打开点单页（不经过 /screen 缩放）
 ```
 
 ## 分工

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>一杯 · 模拟售货机屏幕（800×1280）</title>
+  <!-- 开发和演示用：点单页固定按 10 寸竖屏 800×1280（NF-01 设计基准）排版，
+       再整体等比缩放到当前窗口里，所以在笔记本上看到的布局与真机一致，也不会出现滚动条。
+       真机全屏请用 python run.py --open --kiosk（直接打开点单页，不经过这里）。 -->
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #26332e; }
+    #machine {
+      position: absolute; left: 50%; top: 50%; width: 800px; height: 1280px;
+      border: 0; background: #f7f7f1; transform-origin: center;
+    }
+  </style>
+</head>
+<body>
+  <iframe id="machine" src="/" title="售货机点单屏"></iframe>
+  <script>
+    const SCREEN_W = 800, SCREEN_H = 1280;
+    const frame = document.getElementById('machine');
+    function fit() {
+      const scale = Math.min(innerWidth / SCREEN_W, innerHeight / SCREEN_H);
+      frame.style.transform = `translate(-50%, -50%) scale(${scale})`;
+    }
+    addEventListener('resize', fit);
+    fit();
+  </script>
+</body>
+</html>
