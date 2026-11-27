@@ -1,0 +1,18 @@
+{
+  "results": [
+    {
+      "id": "T4-delayed-create-response",
+      "status": "通过",
+      "detail": {
+        "displayed": 117,
+        "real": 117
+      }
+    },
+    {
+      "id": "F8-service-restart",
+      "status": "通过",
+      "detail": "网络异常，正在重试…（网络连接中断，请稍后再试。） 提示：手机扫码需要用 python run.py --lan 启动，并和电脑连同一个 Wi-Fi。"
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,89 @@
+{
+ "screen": {
+  "496x770": {
+   "menu": {
+    "vw": 800,
+    "vh": 1280,
+    "page_overflow": 0,
+    "inner": []
+   },
+   "custom": {
+    "vw": 800,
+    "vh": 1280,
+    "page_overflow": 0,
+    "inner": []
+   },
+   "pay": {
+    "vw": 800,
+    "vh": 1280,
+    "page_overflow": 0,
+    "inner": []
+   },
+   "cancel_inside_frame": true,
+   "frame_box": {
+    "w": 481,
+    "h": 770
+   },
+   "result": {
+    "vw": 800,
+    "vh": 1280,
+    "page_overflow": 0,
+    "inner": []
+   }
+  },
+  "1440x770": {
+   "menu": {
+    "vw": 800,
+    "vh": 1280,
+    "page_overflow": 0,
+    "inner": []
+   },
+   "custom": {
+    "vw": 800,
+    "vh": 1280,
+    "page_overflow": 0,
+    "inner": []
+   },
+   "pay": {
+    "vw": 800,
+    "vh": 1280,
+    "page_overflow": 0,
+    "inner": []
+   },
+   "cancel_inside_frame": true,
+   "frame_box": {
+    "w": 481,
+    "h": 770
+   },
+   "result": {
+    "vw": 800,
+    "vh": 1280,
+    "page_overflow": 0,
+    "inner": []
+   }
+  }
+ },
+ "refund": {
+  "order_status": "PRODUCTION_FAILED",
+  "without_operator": "请先在右上角填写操作人",
+  "dialog_open_without_operator": false,
+  "dialog_open": true,
+  "fields": {
+   "order": "M001-1795766231163-23",
+   "recipe": "茉莉绿茶 · 中杯/冰/半糖",
+   "reason": "制作故障：落杯卡住",
+   "operator": "小王",
+   "amount": "¥8.00"
+  },
+  "focus": "rd-cancel",
+  "closed_by_esc": true,
+  "still_failed_after_cancel": "PRODUCTION_FAILED",
+  "busy_text": "正在退款…",
+  "busy_disabled": true,
+  "posts": 1,
+  "msg": "已给订单 M001-1795766231163-23 退款 ¥8.00",
+  "final_status": "REFUNDED",
+  "list_after": "茉莉绿茶 · 中杯/冰/半糖M001-1795766219336-19 · 11-27 15:56:59¥8.00退款制作故障：落杯卡住"
+ },
+ "pageerrors": []
+}
