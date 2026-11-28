@@ -81,7 +81,9 @@ class Audit(RuleBasedStateMachine):
             snapshots.append({'orders':to_jsonable(orders),'stock':to_jsonable(levels),'stats':to_jsonable(stats)})
         if snapshots[0]!=snapshots[1]:self.note('differential-state','orders/stock/stats differ')
 
-    def teardown(self):self.report['examples_run']+=1
+    def teardown(self):
+        self.report['examples_run']+=1
+        for s in self.systems:s.close()      # 关掉本例的 SQLite 连接，2000 个例子才不会耗尽句柄
 
 @pytest.mark.slow
 def test_2000_sequences_50_steps(system,impl):

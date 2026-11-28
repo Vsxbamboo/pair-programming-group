@@ -1,4 +1,4 @@
-"""D8/D9 are prepared now; real setup remains NotImplementedError until D ships."""
+"""D8/D9：重开数据库后数据不丢；数据库损坏时明确报错。参考仓储与正式仓储都是 SQLite，各跑一遍。"""
 import os
 import sqlite3
 from pathlib import Path
@@ -15,10 +15,7 @@ def reopen(s):
     return repo
 
 def test_D8_reopen_keeps_order_stock_log(system,impl):
-    if 'repository' not in system.real:
-        fresh=type(system.repo)();fresh.initialize(seed.MATERIALS,seed.MENU_ITEMS,seed.INITIAL_STOCK)
-        system.repo.save_order(make_order());assert fresh.get_order('O1') is None
-        return
+    # 参考仓储和正式仓储都用 SQLite 文件，重开后数据必须都在
     r=system.repo;r.save_order(make_order());r.apply_stock_changes({'milk':-1})
     r.add_restock('coconut',1,'tester',system.clock.now_ms())
     fresh=reopen(system)
@@ -28,7 +25,6 @@ def test_D8_reopen_keeps_order_stock_log(system,impl):
 
 @pytest.mark.parametrize('corruption',['drop_table','invalid_stock','bad_file','readonly'])
 def test_D9_corruption_explicit_error_or_no_data_loss(system,impl,corruption):
-    if 'repository' not in system.real:pytest.skip('D9: memory repository has no SQLite file')
     repo=system.repo;repo.save_order(make_order());path=Path(repo.db_path)
     if corruption=='drop_table':
         with sqlite3.connect(path) as db:db.execute('DROP TABLE stock')

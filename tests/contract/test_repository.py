@@ -132,13 +132,11 @@ class TestRestocks:
 
 
 def test_data_survives_restart(impl, system, tmp_path):
-    """正式实现特有：换一个 SqliteRepository 实例（相当于重启程序），数据还在。"""
-    if impl == "reference":
-        pytest.skip("内存实现不持久化")
+    """换一个仓储实例（相当于重启程序），数据还在。参考仓储和正式仓储都要满足。"""
     system.repo.apply_stock_changes({"milk": -100})
     system.repo.save_order(make_order("P1"))
     system.repo.add_restock("milk", 1, "x", 1)
-    again = SqliteRepository(str(tmp_path / "test.db"))
+    again = type(system.repo)(str(tmp_path / "test.db"))
     again.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
     assert again.get_stock("milk").quantity == 4900
     assert again.get_order("P1") == make_order("P1")

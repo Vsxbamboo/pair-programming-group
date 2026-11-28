@@ -12,7 +12,7 @@ from pathlib import Path
 
 from flask import Blueprint, Flask, Response, jsonify, request, send_from_directory
 
-from drink.model import DrinkError, ErrorCode, FaultCode, OrderStatus
+from drink.model import DrinkError, ErrorCode, FaultCode, OrderStatus, seed
 from drink.model.errors import HTTP_STATUS
 from drink.model.serialize import recipe_from_dict, to_jsonable
 from drink.wiring import System
@@ -39,6 +39,12 @@ def int_arg(name: str, default=None):
         return int(raw)
     except ValueError:
         raise DrinkError(ErrorCode.INVALID_ARGUMENT, f"{name} 必须是整数") from None
+
+
+def limit_arg(default=50):
+    """列表接口的 limit：负数按 0，超过上限按上限。顾客和维护页都不需要一次取全部。"""
+    value = int_arg("limit", default)
+    return max(0, min(int(value), seed.MAX_LIST_LIMIT))
 
 
 def enum_arg(cls, raw, name):
@@ -114,7 +120,7 @@ def create_app(system: System, *, demo: bool = True, public_url: str | None = No
 
     @api.get("/recommendations")
     def recommendations():
-        return ok(s.ingredient.recommend(int_arg("limit", 3)))
+        return ok(s.ingredient.recommend(limit_arg(3)))
 
     @api.post("/quotes")
     def quote():
@@ -154,13 +160,13 @@ def create_app(system: System, *, demo: bool = True, public_url: str | None = No
 
     @api.get("/admin/restocks")
     def restocks():
-        return ok(s.inventory.list_restocks(int_arg("limit", 50)))
+        return ok(s.inventory.list_restocks(limit_arg()))
 
     @api.get("/admin/orders")
     def admin_orders():
         raw = request.args.get("status")
         status = enum_arg(OrderStatus, raw, "status") if raw else None
-        return ok(s.orders.list_orders(status, int_arg("limit", 50)))
+        return ok(s.orders.list_orders(status, limit_arg()))
 
     @api.post("/admin/orders/<order_id>/refund")
     def refund(order_id):

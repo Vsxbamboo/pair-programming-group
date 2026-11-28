@@ -7,6 +7,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from pathlib import Path
 
 from drink.maintenance.interfaces import InventoryService, MachineDriver, StatsService
 from drink.model import Clock, Repository, SystemClock, seed
@@ -35,8 +36,16 @@ class System:
     orders: OrderService
     real: frozenset[str]
 
+    def close(self) -> None:
+        """关闭数据库连接。程序正常运行时不用调用（进程退出即关闭），
+        但测试里反复 build() 时要调用，否则 SQLite 连接会一直累积。"""
+        for component, method in ((self.repo, "close"), (self.payment, "close_db")):
+            closer = getattr(component, method, None)
+            if closer is not None:
+                closer()
 
-def build(real=frozenset(), *, db_path: str = "drink.db", clock: Clock | None = None,
+
+def build(real=frozenset(), *, db_path: str = ":memory:", clock: Clock | None = None,
           payment: PaymentGateway | None = None, machine_job_ms: int | None = None) -> System:
     from drink.maintenance.inventory_service import InventoryServiceImpl
     from drink.maintenance.machine_simulator import MachineSimulator
@@ -53,10 +62,13 @@ def build(real=frozenset(), *, db_path: str = "drink.db", clock: Clock | None = 
         raise ValueError(f"未知组件：{', '.join(sorted(unknown))}；可选 {', '.join(COMPONENTS)}")
 
     clock = clock or SystemClock()
-    payment = payment or MockPayment()
+    # 模拟支付代表外部渠道，交易记录存在自己的文件里（和饮料机数据库分开），程序重启后仍在
+    if payment is None:
+        payment = MockPayment(":memory:" if db_path == ":memory:"
+                              else str(Path(db_path).with_suffix(".mock-pay.db")))
     mid = seed.MACHINE_ID
 
-    repo = SqliteRepository(db_path) if "repository" in real else ref.MemoryRepository()
+    repo = (SqliteRepository if "repository" in real else ref.RefSqliteRepository)(db_path)
     repo.initialize(seed.MATERIALS, seed.MENU_ITEMS, seed.INITIAL_STOCK)
 
     inventory = (InventoryServiceImpl if "inventory" in real else ref.RefInventoryService)(repo, clock)

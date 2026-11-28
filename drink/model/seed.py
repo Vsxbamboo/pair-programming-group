@@ -10,6 +10,7 @@ TZ_OFFSET_HOURS = 8              # 统计“按小时分布”时使用的时区
 PAYMENT_TIMEOUT_MS = 120_000     # 下单后 2 分钟内未付款自动关闭
 MAX_ADDONS = 3
 MAX_OPERATOR_LEN = 20            # 补货、退款的操作人最多 20 个字符（维护页输入框同样限制）
+MAX_LIST_LIMIT = 200             # 列表接口一次最多返回 200 条；超出按 200 处理，负数按 0
 
 MATERIALS: tuple[Material, ...] = (
     Material("black_tea", "红茶液", "mL", 5000, 800),

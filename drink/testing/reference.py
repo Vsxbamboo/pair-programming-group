@@ -1,25 +1,34 @@
-"""参考实现：全部接口的内存版本。
+"""参考实现：全部接口的一份可运行实现。
 
 用途：
 1. 证明契约测试本身是对的（参考实现必须 100% 通过）；
 2. 队友的模块还没写完时，用参考实现顶上，让整个程序先跑起来（python run.py 默认就用它）；
 3. 遇到“这个接口到底该怎么表现”的疑问时，可以读这里的代码。
 
-正式实现不要 import 这个文件。正式实现和这里的区别：数据要存进 SQLite（经由 Repository），
-重启不丢；机器模拟器要更像真机；支付可接支付宝沙箱。
+技术栈和正式实现一致：数据存进 SQLite，表结构共用 drink/model/schema.sql，重启不丢。
+所以“先检查再更新”“重开数据库数据还在”这类行为，在参考实现上就能真正测到，
+而不是只在内存字典里成立。
+
+正式实现不要 import 这个文件。正式实现和这里的区别是各人自己的写法和取舍
+（例如 D 可以调整表结构和索引、拆表），以及机器模拟器更像真机、支付可接支付宝沙箱。
 """
 from __future__ import annotations
 
 import dataclasses
+import json
+import sqlite3
 import threading
 from collections import Counter
+from contextlib import contextmanager
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 
 from drink.maintenance.interfaces import InventoryService, MachineDriver, StatsService
 from drink.model import (ComboCount, DrinkError, ErrorCode, FaultCode, ItemKind, JobState,
-                         JobStatus, MachineState, Menu, MenuEntry, Order, OrderLine,
-                         OrderStatus, PaymentStatus, Quote, Recipe, RestockRecord,
-                         SalesSummary, Size, StockLevel, Sugar, Temperature)
+                         JobStatus, MachineState, Material, Menu, MenuEntry, MenuItem, Order,
+                         OrderLine, OrderStatus, PaymentInfo, PaymentStatus, Quote, Recipe,
+                         RestockRecord, SalesSummary, Size, StockLevel, Sugar, Temperature)
+from drink.model.serialize import to_jsonable
 from drink.model import seed
 from drink.model.repository import Repository
 from drink.sales.interfaces import IngredientService, OrderService
@@ -37,85 +46,214 @@ def _check_operator(operator):
 
 # ====================================================================== 数据结构（D）
 
-class MemoryRepository(Repository):
+SCHEMA_PATH = Path(__file__).resolve().parents[1] / "model" / "schema.sql"
 
-    def __init__(self):
+
+def _dump(obj):
+    return json.dumps(to_jsonable(obj), ensure_ascii=False)
+
+
+def _material(row):
+    return Material(row["id"], row["name"], row["unit"], row["capacity"], row["warn_threshold"])
+
+
+def _menu_item(row):
+    return MenuItem(row["id"], row["name"], ItemKind(row["kind"]), row["price_fen"],
+                    row["description"], row["color"], json.loads(row["consumption"]),
+                    bool(row["hot_allowed"]), bool(row["iced_allowed"]))
+
+
+def _order(row):
+    r = json.loads(row["recipe"])
+    recipe = Recipe(r["base_id"], tuple(r["addon_ids"]), Size(r["size"]),
+                    Temperature(r["temperature"]), Sugar(r["sugar"]))
+    lines = tuple(OrderLine(x["label"], x["price_fen"]) for x in json.loads(row["lines"]))
+    p = json.loads(row["payment"]) if row["payment"] else None
+    payment = PaymentInfo(p["method"], p["qr_content"], PaymentStatus(p["status"])) if p else None
+    return Order(row["order_id"], row["machine_id"], recipe, lines, row["total_fen"],
+                 OrderStatus(row["status"]), row["created_at"], row["updated_at"],
+                 row["expires_at"], payment, row["failure_reason"])
+
+
+class RefSqliteRepository(Repository):
+    """参考仓储：SQLite，表结构与正式实现共用 drink/model/schema.sql。
+
+    - db_path 为文件路径时数据落盘，程序重启后订单、库存、补货记录都还在（run.py 用 data/drink.db）；
+      为 ":memory:" 时库只存在于本进程（测试默认）。
+    - 整个进程共用一个连接，所有读写在同一把锁内完成（Flask 多线程）。
+    - 嵌套字段（consumption、recipe、lines、payment）存 JSON 字符串，读回时还原成 tuple 和枚举。
+    """
+
+    def __init__(self, db_path):
+        self.db_path = db_path
         self._lock = threading.RLock()
-        self._materials = {}
-        self._menu = {}
-        self._stock = {}
-        self._orders = {}
-        self._restocks = []
+        # isolation_level=None：自己用 BEGIN IMMEDIATE 管事务，写操作一开始就拿到写锁，
+        # 即使另一个进程同时打开同一个库，“先检查再更新”之间也不会被插队
+        self._db = sqlite3.connect(db_path, check_same_thread=False, isolation_level=None)
+        self._db.row_factory = sqlite3.Row
+        self._db.execute("PRAGMA busy_timeout = 5000")
+
+    @contextmanager
+    def _write(self):
+        """一个写事务：全部成功才提交，任何异常都整体回滚。"""
+        with self._lock:
+            self._db.execute("BEGIN IMMEDIATE")
+            try:
+                yield
+            except BaseException:
+                self._db.execute("ROLLBACK")
+                raise
+            self._db.execute("COMMIT")
+
+    def close(self):
+        with self._lock:
+            self._db.close()
 
     def initialize(self, materials, menu_items, initial_stock):
+        materials, menu_items = list(materials), list(menu_items)
         with self._lock:
-            if self._materials:
-                return
-            self._materials = {m.id: m for m in materials}
-            self._menu = {i.id: i for i in menu_items}
-            self._stock = {m: int(initial_stock.get(m, 0)) for m in self._materials}
+            try:
+                self._db.executescript(SCHEMA_PATH.read_text(encoding="utf-8"))
+                self._db.execute("PRAGMA foreign_keys = ON")
+                if self._db.execute("SELECT COUNT(*) FROM materials").fetchone()[0]:
+                    self._check_stock_rows()      # 已有数据：不覆盖，但坏数据要明确报错
+                    return
+                with self._write():
+                    self._db.executemany(
+                        "INSERT INTO materials (id, name, unit, capacity, warn_threshold, sort_order)"
+                        " VALUES (?, ?, ?, ?, ?, ?)",
+                        [(m.id, m.name, m.unit, m.capacity, m.warn_threshold, i)
+                         for i, m in enumerate(materials)])
+                    self._db.executemany(
+                        "INSERT INTO menu_items (id, name, kind, price_fen, description, color,"
+                        " consumption, hot_allowed, iced_allowed, sort_order)"
+                        " VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                        [(x.id, x.name, x.kind.value, x.price_fen, x.description, x.color,
+                          _dump(x.consumption), int(x.hot_allowed), int(x.iced_allowed), i)
+                         for i, x in enumerate(menu_items)])
+                    self._db.executemany(
+                        "INSERT INTO stock (material_id, quantity) VALUES (?, ?)",
+                        [(m.id, int(initial_stock.get(m.id, 0))) for m in materials])
+            except sqlite3.DatabaseError as e:
+                raise DrinkError(ErrorCode.INVALID_STATE,
+                                 f"数据库 {self.db_path} 无法使用：{e}") from None
+
+    def _check_stock_rows(self):
+        bad = [r[0] for r in self._db.execute(
+            "SELECT m.id FROM materials m LEFT JOIN stock s ON s.material_id = m.id"
+            " WHERE s.quantity IS NULL OR s.quantity < 0 ORDER BY m.id")]
+        if bad:
+            raise DrinkError(ErrorCode.INVALID_STATE,
+                             f"数据库 {self.db_path} 的库存数据缺失或为负：{', '.join(bad)}。"
+                             "请从备份恢复，不要直接删除数据库")
 
     def list_materials(self):
-        return list(self._materials.values())
+        with self._lock:
+            return [_material(r) for r in self._db.execute(
+                "SELECT * FROM materials ORDER BY sort_order")]
 
     def list_menu_items(self):
-        return list(self._menu.values())
+        with self._lock:
+            return [_menu_item(r) for r in self._db.execute(
+                "SELECT * FROM menu_items ORDER BY sort_order")]
 
     def get_menu_item(self, item_id):
-        return self._menu.get(item_id)
+        with self._lock:
+            row = self._db.execute("SELECT * FROM menu_items WHERE id = ?", (item_id,)).fetchone()
+        return _menu_item(row) if row else None
 
     def list_stock(self):
         with self._lock:
-            return [StockLevel(m, self._stock[m.id]) for m in self._materials.values()]
+            return [StockLevel(_material(r), r["quantity"]) for r in self._db.execute(
+                "SELECT m.*, s.quantity FROM materials m JOIN stock s ON s.material_id = m.id"
+                " ORDER BY m.sort_order")]
 
     def get_stock(self, material_id):
         with self._lock:
-            if material_id not in self._materials:
-                raise DrinkError(ErrorCode.NOT_FOUND, f"没有原料 {material_id}")
-            return StockLevel(self._materials[material_id], self._stock[material_id])
+            row = self._db.execute(
+                "SELECT m.*, s.quantity FROM materials m JOIN stock s ON s.material_id = m.id"
+                " WHERE m.id = ?", (material_id,)).fetchone()
+        if row is None:
+            raise DrinkError(ErrorCode.NOT_FOUND, f"没有原料 {material_id}")
+        return StockLevel(_material(row), row["quantity"])
 
     def apply_stock_changes(self, deltas):
-        with self._lock:
-            unknown = sorted(k for k in deltas if k not in self._materials)
+        if not deltas:
+            return
+        ids = list(deltas)
+        with self._write():      # 一个事务：先全部检查，再全部更新；出错整体回滚
+            current = {r["material_id"]: r["quantity"] for r in self._db.execute(
+                f"SELECT material_id, quantity FROM stock WHERE material_id IN"
+                f" ({','.join('?' * len(ids))})", ids)}
+            unknown = sorted(k for k in ids if k not in current)
             if unknown:
                 raise DrinkError(ErrorCode.NOT_FOUND, f"没有原料 {', '.join(unknown)}")
-            missing = sorted(k for k, d in deltas.items() if self._stock[k] + d < 0)
+            missing = sorted(k for k, d in deltas.items() if current[k] + d < 0)
             if missing:
                 raise DrinkError(ErrorCode.OUT_OF_STOCK, "库存不足", missing=missing)
-            for k, d in deltas.items():
-                self._stock[k] += d
+            self._db.executemany("UPDATE stock SET quantity = quantity + ? WHERE material_id = ?",
+                                 [(d, k) for k, d in deltas.items()])
 
     def save_order(self, order):
-        with self._lock:
-            self._orders[order.order_id] = order
+        row = (order.order_id, order.machine_id, _dump(order.recipe), _dump(order.lines),
+               order.total_fen, order.status.value, order.created_at, order.updated_at,
+               order.expires_at, _dump(order.payment) if order.payment else None,
+               order.failure_reason)
+        with self._write():
+            # 用 UPSERT 而不是 INSERT OR REPLACE：保留原来的 rowid，同一毫秒内的排序不会变
+            self._db.execute(
+                "INSERT INTO orders (order_id, machine_id, recipe, lines, total_fen, status,"
+                " created_at, updated_at, expires_at, payment, failure_reason)"
+                " VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
+                " ON CONFLICT(order_id) DO UPDATE SET machine_id = excluded.machine_id,"
+                " recipe = excluded.recipe, lines = excluded.lines, total_fen = excluded.total_fen,"
+                " status = excluded.status, created_at = excluded.created_at,"
+                " updated_at = excluded.updated_at, expires_at = excluded.expires_at,"
+                " payment = excluded.payment, failure_reason = excluded.failure_reason", row)
 
     def get_order(self, order_id):
-        return self._orders.get(order_id)
+        with self._lock:
+            row = self._db.execute("SELECT * FROM orders WHERE order_id = ?", (order_id,)).fetchone()
+        return _order(row) if row else None
 
     def list_orders(self, *, machine_id=None, statuses=None, since_ms=None, until_ms=None,
                     limit=None):
-        statuses = set(statuses) if statuses is not None else None
+        sql, args = ["SELECT * FROM orders WHERE 1 = 1"], []
+        if machine_id is not None:
+            sql.append("AND machine_id = ?")
+            args.append(machine_id)
+        if statuses is not None:
+            values = [OrderStatus(s).value for s in statuses]
+            if not values:
+                return []
+            sql.append(f"AND status IN ({','.join('?' * len(values))})")
+            args += values
+        if since_ms is not None:
+            sql.append("AND created_at >= ?")
+            args.append(since_ms)
+        if until_ms is not None:
+            sql.append("AND created_at < ?")
+            args.append(until_ms)
+        sql.append("ORDER BY created_at DESC, rowid ASC")
+        if limit is not None:
+            sql.append("LIMIT ?")
+            args.append(limit)
         with self._lock:
-            result = [o for o in self._orders.values()
-                      if (machine_id is None or o.machine_id == machine_id)
-                      and (statuses is None or o.status in statuses)
-                      and (since_ms is None or o.created_at >= since_ms)
-                      and (until_ms is None or o.created_at < until_ms)]
-        result.sort(key=lambda o: o.created_at, reverse=True)
-        return result[:limit] if limit is not None else result
+            return [_order(r) for r in self._db.execute(" ".join(sql), args)]
 
     def add_restock(self, material_id, quantity, operator, created_at):
-        with self._lock:
-            record = RestockRecord(len(self._restocks) + 1, material_id, quantity, operator,
-                                   created_at)
-            self._restocks.append(record)
-            return record
+        with self._write():
+            cur = self._db.execute(
+                "INSERT INTO restocks (material_id, quantity, operator, created_at)"
+                " VALUES (?, ?, ?, ?)", (material_id, quantity, operator, created_at))
+            return RestockRecord(cur.lastrowid, material_id, quantity, operator, created_at)
 
     def list_restocks(self, limit=50):
         with self._lock:
-            ordered = sorted(self._restocks, key=lambda r: (r.created_at, r.record_id),
-                             reverse=True)
-        return ordered[:limit]
+            return [RestockRecord(r["record_id"], r["material_id"], r["quantity"], r["operator"],
+                                  r["created_at"]) for r in self._db.execute(
+                "SELECT * FROM restocks ORDER BY created_at DESC, record_id DESC LIMIT ?",
+                (limit,))]
 
 
 # ====================================================================== 数据维护（C）

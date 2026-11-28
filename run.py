@@ -1,6 +1,6 @@
 """启动饮料机。
 
-    python run.py                          # 全部用参考实现（数据在内存里，重启即清空）
+    python run.py                          # 全部用参考实现（数据存进 data/drink.db，重启不丢）
     python run.py --real inventory,stats   # 只把库存、统计换成正式实现
     python run.py --real all               # 全部正式实现（最终演示）
     python run.py --open                   # 启动后打开“模拟售货机屏幕”窗口（800×1280 竖屏等比缩放）
