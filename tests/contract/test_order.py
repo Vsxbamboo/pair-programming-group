@@ -157,6 +157,22 @@ class TestCancel:
         assert c.status == OrderStatus.CANCELLED
         assert system.payment.query(o.order_id) == PaymentStatus.CLOSED
 
+    def test_cancel_then_buy_again_uses_one_cup(self, system, svc, clock):
+        """B–C 讨论的路径：扫码时取消不扣库存；再买一杯，付款开做时扣一次，之后反复查询不再扣。"""
+        before = stock(system)
+        o = svc.create_order(TEA)
+        svc.cancel_order(o.order_id)
+        assert stock(system) == before
+        paid = paid_and_making(system, svc)
+        for _ in range(3):
+            svc.get_order(paid.order_id)
+        svc.list_orders()
+        clock.advance(JOB_MS)
+        assert svc.get_order(paid.order_id).status == OrderStatus.COMPLETED
+        after = stock(system)
+        assert after["cup"] == before["cup"] - 1
+        assert {k: before[k] - after[k] for k in before if before[k] != after[k]} == TEA_USE
+
     def test_cannot_cancel_after_paying(self, system, svc):
         o = svc.create_order(TEA)
         system.payment.simulate_success(o.order_id)   # 顾客已付款，但界面还没轮询到
