@@ -184,6 +184,20 @@ class TestRefundAndList:
         o = self.failed_order(system, svc, clock)
         assert err(svc.refund_order, o.order_id, " ").code == ErrorCode.INVALID_ARGUMENT
 
+    @pytest.mark.parametrize("operator", [123, None, True, ["小王"]])
+    def test_refund_operator_must_be_string(self, system, svc, clock, operator):
+        o = self.failed_order(system, svc, clock)
+        assert err(svc.refund_order, o.order_id, operator).code == ErrorCode.INVALID_ARGUMENT
+        assert svc.get_order(o.order_id).status == OrderStatus.PRODUCTION_FAILED
+        assert system.payment.query(o.order_id) == PaymentStatus.SUCCESS
+
+    def test_refund_operator_at_most_20_chars(self, system, svc, clock):
+        o = self.failed_order(system, svc, clock)
+        assert err(svc.refund_order, o.order_id, "王" * 21).code == ErrorCode.INVALID_ARGUMENT
+        assert system.payment.query(o.order_id) == PaymentStatus.SUCCESS
+        # 首尾空白不算长度：20 个字加两边空格可以退款
+        assert svc.refund_order(o.order_id, " " + "王" * 20 + " ").status == OrderStatus.REFUNDED
+
     def test_cannot_refund_completed(self, system, svc, clock):
         o = paid_and_making(system, svc)
         clock.advance(JOB_MS)

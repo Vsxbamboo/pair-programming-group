@@ -183,8 +183,12 @@ class OrderServiceImpl(OrderService):
             order = self._load(order_id)
             if order.status != OrderStatus.PRODUCTION_FAILED:
                 raise DrinkError(ErrorCode.INVALID_STATE, "只有制作失败的订单可以退款")
-            if not operator or not operator.strip():
+            # 和补货的操作人规则一致（接口契约 v0.4）：字符串，去掉首尾空白后 1–20 个字符
+            if not isinstance(operator, str) or not operator.strip():
                 raise DrinkError(ErrorCode.INVALID_ARGUMENT, "请填写操作人")
+            if len(operator.strip()) > seed.MAX_OPERATOR_LEN:
+                raise DrinkError(ErrorCode.INVALID_ARGUMENT,
+                                 f"操作人最多 {seed.MAX_OPERATOR_LEN} 个字符")
             try:
                 self.payment.refund(order_id, order.total_fen)
             except DrinkError as error:
