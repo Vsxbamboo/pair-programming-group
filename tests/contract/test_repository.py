@@ -80,6 +80,25 @@ class TestStock:
         assert repo.get_stock("pudding").status == StockStatus.EMPTY
 
 
+    def test_commit_timeout_rolls_back_and_later_writes_work(self, repo, tmp_path):
+        """另一个连接持有读锁时，写入在提交阶段等锁超时；这次写入要整体回滚，
+        读锁释放后下一次写入必须能正常开启事务（不能报“事务中不能开启新事务”）。
+        忙等待按 busy_timeout（5 秒）真实等待。"""
+        import sqlite3
+        reader = sqlite3.connect(str(tmp_path / "test.db"), isolation_level=None)
+        try:
+            reader.execute("BEGIN")
+            reader.execute("SELECT COUNT(*) FROM stock").fetchone()   # 持有读锁
+            with pytest.raises(Exception):
+                repo.apply_stock_changes({"milk": -150})
+        finally:
+            reader.execute("ROLLBACK")
+            reader.close()
+        assert stock_of(repo, "milk") == 5000                         # 超时的那次没有写进去
+        repo.apply_stock_changes({"milk": -150})                      # 锁释放后能正常写
+        assert stock_of(repo, "milk") == 4850
+
+
 class TestOrders:
     def test_round_trip_keeps_every_field(self, repo):
         order = make_order("A1", addons=("pearl", "pudding"), status=OrderStatus.PRODUCTION_FAILED,

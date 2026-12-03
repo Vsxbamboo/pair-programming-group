@@ -150,10 +150,13 @@ class SqliteRepository(Repository):
             self._db.execute("BEGIN IMMEDIATE")
             try:
                 yield
+                self._db.execute("COMMIT")
             except BaseException:
-                self._db.execute("ROLLBACK")
+                # COMMIT 本身也可能失败（等锁超时）。失败时事务仍开着，必须回滚，
+                # 否则这个连接之后的写入都会报“事务中不能开启新事务”。
+                if self._db.in_transaction:
+                    self._db.execute("ROLLBACK")
                 raise
-            self._db.execute("COMMIT")
 
     def close(self) -> None:
         """关闭数据库连接（测试里反复 build() 时由 System.close 调用）。"""

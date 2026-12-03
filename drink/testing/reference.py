@@ -100,10 +100,12 @@ class RefSqliteRepository(Repository):
             self._db.execute("BEGIN IMMEDIATE")
             try:
                 yield
+                self._db.execute("COMMIT")
             except BaseException:
-                self._db.execute("ROLLBACK")
+                # COMMIT 等锁超时时事务仍开着，回滚后连接才能继续使用
+                if self._db.in_transaction:
+                    self._db.execute("ROLLBACK")
                 raise
-            self._db.execute("COMMIT")
 
     def close(self):
         with self._lock:
