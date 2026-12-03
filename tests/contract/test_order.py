@@ -173,6 +173,29 @@ class TestCancel:
         assert after["cup"] == before["cup"] - 1
         assert {k: before[k] - after[k] for k in before if before[k] != after[k]} == TEA_USE
 
+    def test_close_not_confirmed_keeps_order_waiting(self, system, svc, monkeypatch):
+        """渠道没能关单（close 仍返回 WAITING）时，订单不能记成取消；顾客随后付款要能继续制作。"""
+        o = svc.create_order(TEA)
+        monkeypatch.setattr(system.payment, "close", lambda order_id: PaymentStatus.WAITING)
+        e = err(svc.cancel_order, o.order_id)
+        assert e.code == ErrorCode.PAYMENT_ERROR
+        assert svc.get_order(o.order_id).status == OrderStatus.AWAITING_PAYMENT
+        system.payment.simulate_success(o.order_id)
+        assert svc.get_order(o.order_id).status == OrderStatus.MAKING
+
+    def test_expiry_close_not_confirmed_keeps_order_waiting(self, system, svc, clock, monkeypatch):
+        o = svc.create_order(TEA)
+        monkeypatch.setattr(system.payment, "close", lambda order_id: PaymentStatus.WAITING)
+        clock.advance(seed.PAYMENT_TIMEOUT_MS + 1)
+        try:
+            status = svc.get_order(o.order_id).status
+        except DrinkError as e:
+            assert e.code == ErrorCode.PAYMENT_ERROR
+            status = system.repo.get_order(o.order_id).status
+        assert status == OrderStatus.AWAITING_PAYMENT
+        system.payment.simulate_success(o.order_id)
+        assert svc.get_order(o.order_id).status == OrderStatus.MAKING
+
     def test_cannot_cancel_after_paying(self, system, svc):
         o = svc.create_order(TEA)
         system.payment.simulate_success(o.order_id)   # 顾客已付款，但界面还没轮询到

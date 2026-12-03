@@ -100,11 +100,15 @@ class OrderServiceImpl(OrderService):
             return self._save(order)
 
     def _close_unpaid(self, order: Order, status: OrderStatus) -> Order:
-        self.payment.close(order.order_id)
-        # 付款可能在上次查询之后、关单之前到账。
-        if self.payment.query(order.order_id) == PaymentStatus.SUCCESS:
+        # close 返回关单后的实际状态（接口契约 v0.4）：付款可能在上次查询之后、关单之前到账。
+        closed = self.payment.close(order.order_id)
+        if closed == PaymentStatus.SUCCESS:
             return self._transition(order, OrderStatus.PAID, payment_status=PaymentStatus.SUCCESS)
-        return self._transition(order, status, payment_status=PaymentStatus.CLOSED)
+        if closed == PaymentStatus.CLOSED:
+            return self._transition(order, status, payment_status=PaymentStatus.CLOSED)
+        # 渠道没关掉（如仍是 WAITING），顾客还可能付款：不能记成取消或超时，
+        # 订单保持待付款，下次查询或取消时再关一次。
+        raise DrinkError(ErrorCode.PAYMENT_ERROR, "支付渠道未能关闭交易，请稍后重试")
 
     def _advance_payment(self, order: Order) -> Order:
         try:
