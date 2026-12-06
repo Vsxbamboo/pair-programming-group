@@ -12,6 +12,6 @@ AI 使用与代码审查的记录（用过哪些 AI、AI 提出的质疑和回�
 相关证据：
 
 - 需求与设计：`docs/01-需求规格.md` §3.2、`docs/03-详细设计.md` §3–5、`docs/04-接口契约.md` §1.2–1.4
-- B 的正式实现：`drink/sales/ingredient_service.py`、`order_service.py`（提交 `e8777af`，PR #1 于 2026-12-01 合并）；退款操作人校验（提交 `d32b493`）
+- B 的正式实现：`drink/sales/ingredient_service.py`、`order_service.py`（提交 `e8777af`，PR #1 于 2026-12-01 合并）；退款操作人校验和关单修复（提交 `d32b493`、`279a7b7`，A 提交、B 复核）
 - 契约测试：`tests/contract/test_ingredient.py`、`test_order.py`、`test_payment.py`
 - 测试报告：[2026-11-26 深入测试](../../测试/2026-11-26-深入测试/报告.md)、[2026-11-27 修复回归](../../测试/2026-11-27-修复回归/报告.md)
