@@ -376,6 +376,10 @@ async function submitOrder() {
   }
 }
 
+// 支付渠道没能关单（PAYMENT_ERROR）时订单仍是待付款：不能说成网络问题，也不能让顾客以为已经取消
+const CANCEL_NOT_CLOSED = '暂时没能取消：支付渠道没有关闭这笔订单，请稍后再点“取消订单”。如果你已经付款，会继续为你制作。';
+const PAYMENT_CLOSE_PENDING = '付款时间已到，支付渠道暂时没能关闭这笔订单，正在重试。如果你已经付款，会继续为你制作。';
+
 async function cancelOrder() {
   if (state.view !== 'paying' || !state.order) return;
   $('pay-cancel').disabled = true;
@@ -388,7 +392,8 @@ async function cancelOrder() {
     loadMachine();
   } catch (err) {
     // INVALID_STATE 表示顾客支付赶在取消前完成，订单已不可取消；让 poll() 发现新状态
-    if (err.code !== 'INVALID_STATE') state.message = `取消失败：${friendly(err)}`;
+    if (err.code === 'PAYMENT_ERROR') state.message = CANCEL_NOT_CLOSED;
+    else if (err.code !== 'INVALID_STATE') state.message = `取消失败：${friendly(err)}`;
     await poll();
   }
 }
@@ -422,7 +427,8 @@ async function poll() {
       armResetTimer('lost', FAILED_RESET_MS);
       return;
     }
-    state.message = `网络异常，正在重试…（${friendly(err)}）`;
+    // PAYMENT_ERROR：超时关单时渠道没关掉，订单仍是待付款，不是网络问题
+    state.message = err.code === 'PAYMENT_ERROR' ? PAYMENT_CLOSE_PENDING : `网络异常，正在重试…（${friendly(err)}）`;
     if (state.view === 'paying') renderPay(); else renderBar();
     schedulePoll();
     return;

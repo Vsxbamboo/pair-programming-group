@@ -80,6 +80,14 @@ class TestCustomer:
         r = client.post(f"/api/orders/{oid}/cancel")
         assert (r.status_code, error_code(r)) == (409, "INVALID_STATE")
 
+    def test_cancel_when_channel_cannot_close(self, client, system, monkeypatch):
+        """支付渠道没能关单：取消返回 502 PAYMENT_ERROR，订单仍是待付款，点单页据此提示顾客。"""
+        oid = client.post("/api/orders", json=TEA).get_json()["order_id"]
+        monkeypatch.setattr(system.payment, "close", lambda order_id: system.payment.query(order_id))
+        r = client.post(f"/api/orders/{oid}/cancel")
+        assert (r.status_code, error_code(r)) == (502, "PAYMENT_ERROR")
+        assert client.get(f"/api/orders/{oid}").get_json()["status"] == "AWAITING_PAYMENT"
+
     def test_config(self, client, system):
         assert client.get("/api/config").get_json() == {
             "demo": True, "machine_id": "M001", "payment_method": "mock",
